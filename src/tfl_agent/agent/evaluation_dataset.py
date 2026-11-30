@@ -118,6 +118,7 @@ def build_dataset(root, data_dir, out, legacy_dir=None, allow_download=True):
     audit = check_registry(root)
     inference, references, failures = [], [], []
     for s in STUDIES:
+        study_inference, study_references = [], []
         try:
             path, url = resolve_pdf(s,data_dir,legacy_dir,allow_download)
             with pymupdf.open(path) as pdf:
@@ -138,7 +139,7 @@ def build_dataset(root, data_dir, out, legacy_dir=None, allow_download=True):
                 # pass body_pages; reference pages must never enter the agent.
                 for entry,title,pages in s["targets"]:
                     cid=s["study_id"]+"__"+entry
-                    inference.append(dict(case_id=cid,study_id=s["study_id"],entry_id=entry,
+                    study_inference.append(dict(case_id=cid,study_id=s["study_id"],entry_id=entry,
                         target_title=title,sap_path=str(path),sap_sha256=s["sha256"],
                         body_pages=s["body_pages"],status="ready"))
                     texts=[pdf[p-1].get_text() for p in pages]
@@ -146,18 +147,20 @@ def build_dataset(root, data_dir, out, legacy_dir=None, allow_download=True):
                     hint=title_hint(title," ".join(texts))
                     # A page may contain neighboring shells even if not shared by
                     # selected cases. Always require target-region isolation before scoring.
-                    references.append(dict(case_id=cid,source_url=url,reference_pdf=str(path),
+                    study_references.append(dict(case_id=cid,source_url=url,reference_pdf=str(path),
                         source_sha256=s["sha256"],reference_shell_pages=pages,
                         title_locator=hint,shared_selected_target_pages=shared,
                         target_region_status="isolation_required_before_scoring",
                         has_selectable_text=any(t.strip() for t in texts)))
+            inference.extend(study_inference)
+            references.extend(study_references)
         except Exception as exc:
             for entry,title,_ in s["targets"]:
                 cid=s["study_id"]+"__"+entry
                 failures.append(dict(case_id=cid,error_type=type(exc).__name__,message=str(exc)))
     # Preserve fixed denominator: no replacement after failures.
     expected=[s["study_id"]+"__"+e for s in STUDIES for e,_,_ in s["targets"]]
-    if set(expected)!=({x["case_id"] for x in inference}|{x["case_id"] for x in failures}):
+    if sorted(expected)!=sorted([x["case_id"] for x in inference]+[x["case_id"] for x in failures]):
         raise RuntimeError("Incomplete accounting")
     audit.update(agent_commit=AGENT_PIN,cohort_status="external_post_compatibility_fix",
                  new_llm_attempts=0,selected_cases=len(expected),ready_cases=len(inference),
