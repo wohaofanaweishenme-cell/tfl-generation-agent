@@ -211,6 +211,8 @@ class LocalRelevanceJudge:
             if inp["input_ids"].shape[1]>2048:
                 raise ValueError("Judge prompt exceeds 2048 token evaluation limit; no truncation permitted")
             inp={k:v.to("cuda") for k,v in inp.items()}
+            pos=inp["attention_mask"].long().cumsum(-1)-1
+            inp["position_ids"]=pos.masked_fill(inp["attention_mask"]==0,0)
             # The base model returns hidden states. Project only final token,
             # avoiding an unnecessarily large full-sequence vocabulary tensor.
             with torch.inference_mode():
@@ -244,6 +246,14 @@ def judge_corpus(results,corpora,judge,out):
             print("JUDGE FAILED:",cid,str(exc)[:200],flush=True)
     write_json(Path(out)/"Local_Judge_Assessments.json",labels)
     write_json(Path(out)/"Judge_Failures.json",failures)
+    confidence=[]
+    for cid,rows in labels.items():
+        counts=Counter(x["label"] for x in rows)
+        confidence.append(dict(case_id=cid,judged_chunks=len(rows),direct=counts["A"],general=counts["B"],
+            other=counts["C"],low_margin_lt_0_2=sum(x["margin"]<0.2 for x in rows),
+            mean_margin=mean(x["margin"] for x in rows)))
+    if confidence:
+        write_csv(Path(out)/"Judge_Diagnostics.csv",confidence)
     write_json(Path(out)/"Judge_Metadata.json",dict(model=judge.model_name,revision=judge.revision,
         version=JUDGE_VERSION,system=JUDGE_SYSTEM,label_ids=judge.label_ids,
         mode="forced_choice_uncalibrated",remote_completion_calls=0))
@@ -275,7 +285,8 @@ def score_rankings(results,labels,out):
                     rows.append(dict(case_id=cid,study_id=r["study_id"],regime=regime,method=method,
                         definition=definition,budget=r["budget"] if regime=="matched" else None,
                         **metrics(ids,label_map,positive)))
-    write_csv(Path(out)/"Case_Metrics.csv",rows)
+    if rows:
+        write_csv(Path(out)/"Case_Metrics.csv",rows)
     aggregates=[]
     for regime in ("native","matched"):
         for method in METHODS:
@@ -294,6 +305,19 @@ def score_rankings(results,labels,out):
                          micro_estimated_chunk_f1=2*hit/(n+rel) if rel else None)
                 aggregates.append(a)
     write_csv(Path(out)/"Method_Metrics.csv",aggregates)
+    paired=[]
+    for cid in sorted(labels):
+        for definition in ("direct_or_applicable_general","direct_only"):
+            g={x["method"]:x for x in rows if x["case_id"]==cid and x["regime"]=="matched" and x["definition"]==definition}
+            for before,after in zip(METHODS,METHODS[1:]):
+                a,b=g.get(before),g.get(after)
+                if not a or not b or a["retrieved"]!=b["retrieved"] or a["retrieved"]!=a["budget"]:
+                    continue
+                paired.append(dict(case_id=cid,definition=definition,comparison=after+" minus "+before,
+                    budget=a["budget"],**{"delta_"+k:(b[k]-a[k] if a[k] is not None and b[k] is not None else None)
+                    for k in ("estimated_chunk_precision","estimated_chunk_recall","estimated_chunk_f1")}))
+    if paired:
+        write_csv(Path(out)/"Matched_Paired_Deltas.csv",paired)
     return rows,aggregates
 
 def run_contract_checks():
