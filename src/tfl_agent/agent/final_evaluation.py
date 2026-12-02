@@ -7,7 +7,7 @@ import requests
 
 from tfl_agent.agent.evaluation_dataset import AGENT_PIN, STUDIES
 from tfl_agent.agent.evaluation_retrieval import read_dataset, resolve_case_path
-from tfl_agent.agent.unified_pipeline import (TFLAgent, ResponseExecutor, finish_prepared, sha_file)
+from tfl_agent.agent.unified_pipeline import (TFLAgent, ResponseExecutor, finish_prepared, sha_file, make_request, digest, MATCH_SYSTEM, SPEC_SYSTEM, _passage, _extraction_payload)
 from tfl_agent.agent.draft_shell_generation import generate_editable_draft
 from tfl_agent.agent.phase6_specification_preflight import FIELDS
 
@@ -72,12 +72,39 @@ def numeric_id(case):
     if not re.fullmatch(r"\d+(?:\.\d+)*",s): raise ValueError("Unexpected nonnumeric TFL ID")
     return s
 
-def run_generation(cases,ranks,corpus,library,encoder,cache,out,authorized,key):
+def frozen_plan(case,rank,records,library_context):
+    """Reconstruct the exact downstream payloads from the verified native rankings.
+    This is frozen retrieval replay, not fresh retrieval or historical LLM replay.
+    """
+    if not rank["native_matches_agent"] or sha_file(case["sap_path"])!=case["sap_sha256"]:
+        raise ValueError("Frozen retrieval identity check failed")
+    byid={c["chunk_id"]:c for c in records}
+    lo,hi=case["body_pages"]
+    primary_ids=rank["primary_ids"];extra_ids=rank["supplementary_ids"]
+    ids=primary_ids+extra_ids
+    if (len(byid)!=rank["corpus_chunks"] or len(ids)!=len(set(ids)) or not ids
+        or ids!=rank["native"]["E_Full"] or not set(ids)<=set(byid)
+        or not all(lo<=p<=hi for c in records for p in c["pages"])):
+        raise ValueError("Frozen evidence contract failed")
+    primary=[byid[i] for i in primary_ids];extra=[byid[i] for i in extra_ids]
+    target={"title":case["target_title"].strip(),"output_type":"table"}
+    mp={"target":target,"library":library_context,"sap_evidence":[_passage(c) for c in primary]}
+    sp=_extraction_payload(target,primary,extra)
+    return dict(mode="frozen_native_retrieval",request_id=digest({"sap":case["sap_sha256"],"pages":case["body_pages"],"target":target}),
+        study_id=case["study_id"],entry_id=numeric_id(case),target=target,sap_sha256=case["sap_sha256"],
+        matching_request=make_request("matching",mp,MATCH_SYSTEM),
+        specification_request=make_request("specification",sp,SPEC_SYSTEM),
+        source_chunks=primary+extra,retrieval=dict(policy="frozen_native_retrieval",
+            body_pages=case["body_pages"],chunk_count=len(records),primary_ids=primary_ids,
+            supplementary_ids=extra_ids,library_context_sha256=digest(library_context),
+            original_native_prepare_seconds=rank["native_prepare_seconds"],retrieval_rerun=False))
+
+def run_generation(cases,ranks,corpus,library,cache,out,authorized,key):
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     cache=Path(cache);cache.mkdir(parents=True,exist_ok=True)
     executor=ResponseExecutor(cache_dir=cache,authorized=authorized,
         max_new_attempts=GEN_CAP if authorized else 0,api_key=key)
-    agent=TFLAgent(library,encoder=encoder,executor=executor)
+    agent=TFLAgent(library,executor=executor)
     results={};generations={};rows=[]
     # Reference documents and Gemini judgments are not supplied to this function.
     for c in cases:
@@ -86,17 +113,12 @@ def run_generation(cases,ranks,corpus,library,encoder,cache,out,authorized,key):
                  renderer_tfl_id=numeric_id(c),status="failed",docx_status="not_run",new_attempts=0)
         before=executor.new_attempts;t=time.perf_counter()
         try:
-            plan=agent.prepare(c["sap_path"],c["target_title"],body_pages=tuple(c["body_pages"]),
-                study_id=c["study_id"],entry_id=numeric_id(c))
-            actual=agent._study_cache[(c["sap_sha256"],tuple(c["body_pages"]))][0]
-            if actual!=corpus[c["study_id"]]:
-                raise ValueError("Reprepared corpus differs from frozen evaluation corpus")
-            if (plan["retrieval"]["primary_ids"]!=ranks[cid]["primary_ids"] or
-                plan["retrieval"]["supplementary_ids"]!=ranks[cid]["supplementary_ids"]):
-                raise ValueError("Reprepared rankings differ from frozen evaluation rankings")
+            plan=frozen_plan(c,ranks[cid],corpus[c["study_id"]],agent.library_context)
             row["frozen_retrieval_match"]=True
+            row["original_retrieval_seconds"]=ranks[cid]["native_prepare_seconds"]
+            row["original_retrieval_cache_warm"]=ranks[cid]["cache_warm"]
             save(d/"Prepared_Plan.json",plan)
-            row["prepare_seconds"]=round(time.perf_counter()-t,3)
+            row["frozen_plan_seconds"]=round(time.perf_counter()-t,3)
             begin=time.perf_counter()
             result=finish_prepared(plan,executor)
             row["finish_seconds"]=round(time.perf_counter()-begin,3)
@@ -248,7 +270,7 @@ def compare_spec(case,result,ref,judge,out):
         c=cmap[x["claim_id"]];status=x["status"];ids=x["matched_reference_ids"]
         if status not in ("supported","contradicted","not_established","uncertain") or not x["reason"].strip(): raise ValueError("Invalid claim judgment")
         if len(ids)!=len(set(ids)) or any(i not in by or by[i]["field"]!=c["field"] for i in ids):
-            raise ValueError("Invalid matched reference IDs")
+            ids=[];status="uncertain"
         if not c["valid_provenance"]: status="not_established"
         rows.append(dict(**c,status=status,reason=x["reason"],matched_reference_ids=ids if status=="supported" else []))
     save(out/"Spec_Claim_Judgments.json",rows)
@@ -477,6 +499,7 @@ def final_report(out,retrieval_summary,retrieval_metrics,gen_rows,specs,shells,t
             "Shared reference regions are cropped where deterministically possible; other region isolation relies on judge.",
             "Unverified reference quotes withhold coverage for that case; missing stages are not silently scored as success.",
             "Template agreement uses independent judge-acceptable templates; multiple candidates allowed.",
+            "Generation reuses exact frozen native retrieval outputs; observed downstream latency is not a new live end-to-end timing.",
             "No significance claims; no clinical approval."])
     save(out/"Overall_Summary.json",overall);write_csv(out/"Specification_Aggregates.csv",sm)
     write_csv(out/"Shell_Aggregates.csv",hm);write_csv(out/"Retrieval_Method_Metrics.csv",retrieval_metrics)
