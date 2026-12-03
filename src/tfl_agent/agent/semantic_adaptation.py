@@ -83,6 +83,8 @@ def validate_decisions(result,obj):
 
 def reviewed_result(result,decisions):
     r=copy.deepcopy(result)
+    eligible=eligible_claims(result)
+    if set(decisions)!=set(eligible):raise ValueError("Review decision identity mismatch")
     for c in r["claim_audit"]:
         d=decisions.get(c["claim_index"])
         c["original_rule_route"]=c["rule_route"]
@@ -104,7 +106,7 @@ def format_supported(kind,text,style):
     s=norm(text)
     # Narrow, transparent aliases for compound claims; no inference of a CI level.
     count=bool(re.search(r"\b(number|count|counts|frequency|frequencies|n)\b",s))
-    pct=bool(re.search(r"\b(percent|percentage|percentages|proportion|prevalence|rate|pct)\b",s) or "%" in text)
+    pct=bool(re.search(r"\b(percent|percentage|percentages|proportion|prevalence|rate|pct)\b",s) or re.fullmatch(r"\s*n\s*\(\s*%\s*\)\s*",text,re.I))
     ci=bool(re.search(r"\b95\b",s) and re.search(r"\b(ci|confidence interval|confidence intervals)\b",s))
     sd=bool(re.search(r"\b(sd|standard deviation|standard deviations)\b",s))
     mean=bool(re.search(r"\bmean\b",s))
@@ -133,7 +135,7 @@ def compile_plan(result,library,raw_plan):
         if not isinstance(x,dict) or set(x)!={"claim_id","text"} or type(x["claim_id"]) is not int:
             reject(path,"invalid reference");return None
         c=by.get(x["claim_id"]);s=x["text"]
-        if not c or c["field"] not in FIELDS_FOR[role] or not isinstance(s,str) or not s.strip() or len(s)>limit or s not in c["value"]:
+        if not c or c["field"] not in FIELDS_FOR[role] or not isinstance(s,str) or not s.strip() or len(s)>limit or s not in c["value"] or re.fullmatch(r"[\d\s.,%+-]+",s):
             reject(path,"unretained claim, wrong field, or nonliteral/overlong value");return None
         return (s,c)
     def refs(xs,role,path,limit=20):
