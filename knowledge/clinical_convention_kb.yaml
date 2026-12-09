@@ -63,15 +63,16 @@ entries:
   # ---------------------------------------------------------------- VARIABLE_SUMMARY
   - family: TBL_VARIABLE_SUMMARY
     topic: demographics_baseline
+    stub_header: "Characteristic"
     triggers: ["demograph", "baseline characteristic", "baseline disease", "subject characteristic"]
     population: {default: "Safety Analysis Set", alt: ["Full Analysis Set", "Randomized Set"], strength: common}
     columns: {layout: "{groups} + Total", header_n: true, strength: standard}
     rows:
       - {label: "Age (years)", kind: continuous, strength: standard}
-      - {label: "Age group (years)", kind: categorical, categories: ["<65", ">=65"], categories_from_sap: true, strength: common}
+      - {label: "Age group (years)", kind: categorical, categories: ["<65", ">=65"], categories_from_sap: true, strength: optional}
       - {label: "Sex", kind: categorical, categories: ["Male", "Female"], strength: standard}
       - {label: "Race", kind: categorical, categories: ["American Indian or Alaska Native", "Asian", "Black or African American", "Native Hawaiian or Other Pacific Islander", "White", "Multiple", "Other", "Not reported / Unknown"], categories_from_sap: true, strength: standard}
-      - {label: "Ethnicity", kind: categorical, categories: ["Hispanic or Latino", "Not Hispanic or Latino", "Not reported / Unknown"], strength: common}
+      - {label: "Ethnicity", kind: categorical, categories: ["Hispanic or Latino", "Not Hispanic or Latino", "Not reported / Unknown"], strength: optional}
       - {label: "Country / Region", kind: categorical, categories_from_sap: true, strength: common}
       - {label: "Weight (kg)", kind: continuous, strength: common}
       - {label: "Height (cm)", kind: continuous, strength: common}
@@ -86,6 +87,7 @@ entries:
 
   - family: TBL_VARIABLE_SUMMARY
     topic: exposure
+    stub_header: "Parameter"
     triggers: ["exposure", "duration of treatment", "extent of exposure", "compliance", "dose intensity"]
     population: {default: "Safety Analysis Set", strength: standard}
     columns: {layout: "{groups} + Total", header_n: true, strength: standard}
@@ -101,16 +103,12 @@ entries:
     override_by: [row_requirements, statistics]
     sources: [ICH_E3, FDA_STF_IG]
 
-  - family: TBL_VARIABLE_SUMMARY
-    topic: medical_history_conmed
-    triggers: ["medical history", "concomitant medication", "prior medication", "prior therap"]
-    note: "Usually displayed as a coded hierarchy; see TBL_CODED_TERM_HIERARCHY conmed entry."
-    strength: optional
-    sources: [ICH_E3]
 
   # ---------------------------------------------------------------- CRITERION_COUNTS
   - family: TBL_CRITERION_COUNTS
     topic: disposition
+    exclude_preset: ["Progressive disease"]
+    stub_header: "Participant Disposition"
     triggers: ["disposition", "subject accountability", "participant flow", "enrol", "discontinu", "completion status"]
     population: {default: "All Enrolled / Randomized Participants", strength: common}
     columns: {layout: "{groups} + Total", header_n: true, strength: standard}
@@ -131,11 +129,8 @@ entries:
       - {label: "Other", kind: count, indent: 2, strength: standard}
       - {label: "Completed study", kind: count, strength: standard}
       - {label: "Discontinued study (with reasons as above)", kind: count, strength: standard}
-      - {label: "Completed visit", kind: count, per_timepoint: true, strength: common, note: "one row per SAP timepoint, e.g. 'Completed Day 29 visit'; only rendered when timepoint claims exist"}
-      - {label: "Analysis sets", kind: header, strength: common}
-      - {label: "Safety Analysis Set", kind: count, indent: 1, strength: common}
-      - {label: "Full Analysis Set", kind: count, indent: 1, strength: common}
-      - {label: "Per-Protocol Set", kind: count, indent: 1, strength: common}
+      - {label: "Completed visit", kind: count, per_timepoint: true, strength: common, note: "one row per SAP timepoint or study-profile visit, e.g. 'Completed Visit 2'"}
+      - {label: "Analysis sets", kind: count, from_profile: analysis_sets, strength: optional, note: "header + one row per study-profile analysis set; skipped when the profile has none"}
     statistics: {count: ["n (%)"], screened: ["n"]}
     footnotes:
       - {text: "Percentages are based on the number of randomized (enrolled) participants in each group.", strength: standard}
@@ -147,12 +142,12 @@ entries:
     topic: analysis_populations
     triggers: ["analysis set", "analysis population", "populations analy", "protocol deviation"]
     columns: {layout: "{groups} + Total", header_n: true, strength: standard}
+    stub_header: "Analysis Set"
     rows:
-      - {label: "Randomized", kind: count, strength: standard}
-      - {label: "Safety Analysis Set", kind: count, strength: standard}
-      - {label: "Full Analysis Set / ITT / mITT", kind: count, strength: standard}
-      - {label: "Per-Protocol Set", kind: count, strength: common}
-      - {label: "Excluded from Per-Protocol Set, with reasons", kind: header, strength: common}
+      - {label: "Randomized / Enrolled", kind: count, strength: standard}
+      - {label: "Analysis sets", kind: count, from_profile: analysis_sets, strength: standard, note: "one row per study-profile analysis set, in SAP order"}
+      - {label: "Safety Analysis Set", kind: count, strength: optional}
+      - {label: "Full Analysis Set / ITT / mITT", kind: count, strength: optional}
     statistics: {count: ["n (%)"]}
     footnotes:
       - {text: "Percentages are based on the number of randomized participants.", strength: standard}
@@ -161,6 +156,7 @@ entries:
 
   - family: TBL_CRITERION_COUNTS
     topic: ae_overview
+    stub_header: "Category"
     triggers: ["overview of adverse", "summary of adverse", "overall summary", "teae summary", "adverse events? overview"]
     population: {default: "Safety Analysis Set", strength: standard}
     columns: {layout: "{groups} + Total", header_n: true, strength: standard, optional: "risk difference % (95% CI) vs control"}
@@ -185,6 +181,7 @@ entries:
   # ---------------------------------------------------------------- CODED_TERM_HIERARCHY
   - family: TBL_CODED_TERM_HIERARCHY
     topic: ae_by_soc_pt
+    stub_header: "System Organ Class / Preferred Term"
     triggers: ["system organ class", "soc", "preferred term", "adverse events? by", "teae by", "serious adverse", "leading to discontinuation", "related adverse"]
     population: {default: "Safety Analysis Set", strength: standard}
     columns: {layout: "{groups} + Total", header_n: true, strength: standard}
@@ -208,17 +205,33 @@ entries:
     sources: [FDA_STF_IG, ICH_E3]
 
   - family: TBL_CODED_TERM_HIERARCHY
-    topic: conmed_medical_history
-    triggers: ["concomitant medication", "prior medication", "medical history"]
+    topic: medical_history
+    triggers: ["medical history", "medical condition", "past medical", "surgical history"]
+    stub_header: "System Organ Class / Preferred Term"
     population: {default: "Safety Analysis Set", strength: standard}
-    columns: {layout: "{groups} + Total", header_n: true, strength: standard}
+    columns: {layout: "{groups} + Total", header_n: true, strength: common}
     rows:
-      - {label: "Participants with at least one medication / condition", kind: count, strength: standard}
-      - {label: "<ATC level 2 / SOC>", kind: count, strength: standard}
-      - {label: "<Preferred name / PT>", kind: count, indent: 1, strength: standard}
+      - {label: "Participants with at least one medical history condition", kind: count, strength: standard}
     statistics: {count: ["n (%)"]}
     footnotes:
-      - {text: "Medications are coded using WHO Drug Dictionary version xx; medical history using MedDRA version xx.x.", strength: standard}
+      - {text: "Medical history is coded using MedDRA version xx.x.", strength: standard}
+      - {text: "A participant with multiple conditions within a SOC or PT is counted once in that SOC or PT.", strength: standard}
+    override_by: [row_requirements, footnotes]
+    sources: [ICH_E3]
+
+  - family: TBL_CODED_TERM_HIERARCHY
+    topic: conmed
+    triggers: ["concomitant medication", "prior medication", "prior therap", "concomitant therap"]
+    population: {default: "Safety Analysis Set", strength: standard}
+    columns: {layout: "{groups} + Total", header_n: true, strength: standard}
+    stub_header: "ATC Class / Preferred Name"
+    rows:
+      - {label: "Participants with at least one medication", kind: count, strength: standard}
+      - {label: "<ATC level 2>", kind: count, strength: standard}
+      - {label: "<Preferred name>", kind: count, indent: 1, strength: standard}
+    statistics: {count: ["n (%)"]}
+    footnotes:
+      - {text: "Medications are coded using WHO Drug Dictionary version xx.", strength: standard}
       - {text: "Concomitant medications are those taken on or after the first dose of study treatment.", strength: common}
     override_by: [row_requirements, footnotes]
     sources: [ICH_E3]
@@ -226,6 +239,7 @@ entries:
   # ---------------------------------------------------------------- PARAMETER_BY_VISIT
   - family: TBL_PARAMETER_BY_VISIT
     topic: lab_vitals_by_visit
+    stub_header: "Parameter / Visit"
     triggers: ["laboratory", "chemistry", "hematology", "haematology", "urinalysis", "vital sign", "ecg", "by visit", "change from baseline"]
     population: {default: "Safety Analysis Set", strength: standard}
     columns: {layout: "{groups}; under each: Observed value | Change from baseline", header_n: true, strength: standard}
@@ -248,6 +262,7 @@ entries:
 
   - family: TBL_PARAMETER_BY_VISIT
     topic: immunogenicity
+    stub_header: "Assay / Visit"
     triggers: ["immunogenicity", "antibody", "gmt", "geometric mean", "titer", "titre", "neutraliz", "seroconver", "serorespon"]
     population: {default: "Per-Protocol Immunogenicity Set", alt: ["Immunogenicity Evaluable Set", "mITT"], strength: common}
     columns: {layout: "{groups}", header_n: true, strength: standard}
@@ -267,15 +282,17 @@ entries:
   # ---------------------------------------------------------------- CRITERION_COUNTS (vaccine reactogenicity)
   - family: TBL_CRITERION_COUNTS
     topic: vaccine_reactogenicity
+    stub_header: "Event"
     triggers: ["solicited", "reactogenicity", "local reaction", "systemic reaction", "injection site"]
     population: {default: "Safety Analysis Set (participants with diary data)", strength: common}
-    columns: {layout: "{groups}; optionally nested by dose number", header_n: true, strength: standard}
+    columns: {layout: "{groups} + Total; optionally nested by dose number", header_n: true, strength: common}
     rows:
       - {label: "Any solicited local reaction", kind: count, strength: standard}
       - {label: "Pain / Tenderness / Erythema (redness) / Induration (swelling)", kind: categorical, indent: 1, categories_from_sap: true, strength: standard}
       - {label: "Any solicited systemic reaction", kind: count, strength: standard}
       - {label: "Fever / Fatigue / Headache / Myalgia / Arthralgia / Chills / Nausea", kind: categorical, indent: 1, categories_from_sap: true, strength: standard}
-      - {label: "By maximum severity: Grade 1 / 2 / 3 / 4 (or Mild / Moderate / Severe)", kind: categorical, indent: 2, strength: standard}
+      - {label: "By maximum severity", kind: header, indent: 1, strength: standard}
+      - {label: "Grade 1 (mild) / Grade 2 (moderate) / Grade 3 (severe) / Grade 4 (potentially life-threatening)", kind: categorical, indent: 2, strength: standard}
     statistics: {count: ["n (%)"], optional: ["95% CI (Clopper-Pearson)"]}
     footnotes:
       - {text: "Solicited reactions are collected for 7 days (Day 1 to Day 7) after each vaccination.", strength: common}
@@ -287,6 +304,7 @@ entries:
   # ---------------------------------------------------------------- SHIFT_CROSSTAB
   - family: TBL_SHIFT_CROSSTAB
     topic: lab_shift
+    stub_header: "Parameter / Baseline"
     triggers: ["shift", "baseline vs", "cross-tab", "worst post-baseline"]
     population: {default: "Safety Analysis Set", strength: standard}
     columns: {layout: "within each group: post-baseline category Low | Normal | High | Missing | Total", strength: standard}
@@ -306,6 +324,7 @@ entries:
   # ---------------------------------------------------------------- TIME_TO_EVENT
   - family: TBL_TIME_TO_EVENT
     topic: survival
+    stub_header: "Statistic"
     triggers: ["time to", "survival", "progression-free", "overall survival", "kaplan", "event-free", "duration of response"]
     population: {default: "Full Analysis Set / ITT", strength: standard}
     columns: {layout: "{groups}", header_n: true, strength: standard}
@@ -330,6 +349,7 @@ entries:
   # ---------------------------------------------------------------- RESPONSE_RATE
   - family: TBL_RESPONSE_RATE
     topic: binary_response
+    stub_header: "Variable"
     triggers: ["response rate", "responder", "proportion of", "rate of", "remission", "cure", "success", "culture conversion"]
     population: {default: "Full Analysis Set / ITT", strength: standard}
     columns: {layout: "{groups}", header_n: true, strength: standard}
@@ -351,6 +371,7 @@ entries:
   # ---------------------------------------------------------------- CONTINUOUS_COMPARISON
   - family: TBL_CONTINUOUS_COMPARISON
     topic: ancova_mmrm
+    stub_header: "Variable"
     triggers: ["change from baseline in", "least squares", "ls mean", "ancova", "mmrm", "mean change", "primary endpoint"]
     population: {default: "Full Analysis Set / ITT", strength: standard}
     columns: {layout: "{groups}", header_n: true, strength: standard}
@@ -373,6 +394,7 @@ entries:
   # ---------------------------------------------------------------- TIMEPOINT_STATISTICS_COLUMNS
   - family: TBL_TIMEPOINT_STATISTICS_COLUMNS
     topic: descriptive_by_timepoint
+    stub_header: "Timepoint"
     triggers: ["summary statistics", "descriptive statistics", "by timepoint", "by time point", "pharmacokinetic", "concentration", "bactericidal", "log10 cfu", "time to positivity"]
     population: {default: "Evaluable / PK Analysis Set", strength: common}
     columns: {layout: "statistic columns: n | Mean | SD | Median | Min | Max (Q1, Q3, CV% / geometric mean for PK)", strength: standard}

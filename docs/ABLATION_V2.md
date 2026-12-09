@@ -8,10 +8,14 @@ What changed (all opt-in; default calls reproduce the formal baseline):
 | `agent/convention_kb.py` | Loader, title-trigger topic matching, default rows / footnotes, SAP-coverage check for footnotes. |
 | `agent/validation_v2.py` | Relaxed provenance gate (normalized value literal, repeated quotes allowed), one Gemini review call per target grading claims confirmed / likely / review / reject, verbatim reviewer group labels, token usage logged. |
 | `agent/draft_shell_generation.py` | `kb=` and `enhanced=` options: compound arm splitting, semantic Total column, fuzzy row-label binding, [DEFAULT] population / Total / rows / statistics / footnotes, per-timepoint completion rows. |
-| `agent/ablation_experiment.py` | A-D arms on the frozen 9 cases, replaying the formal retrieval snapshot and DeepSeek cache; unchanged Gemini judge per arm. |
+| `agent/study_profile.py` | Study-level profile: one Gemini call per SAP over lexically selected design / analysis-set / visit sections; extracts display groups, Total label, visits, analysis sets, coding versions; each item must be verbatim in its quoted chunk or it is dropped. |
+| `agent/ablation_experiment.py` | A-E arms (E = D + study profile) on the frozen 9 cases, replaying the formal retrieval snapshot and DeepSeek cache; unchanged Gemini judge per arm. |
 | `notebooks/33_Validation_v2_KB_Ablation_Colab.ipynb` | Colab runner for the ablation. |
 
 Design notes
+- Profile items render as [CANDIDATE] (study fact with page evidence, still unconfirmed). KB rows marked `from_profile` expand into one row per profile item; `stub_header` gives the first-column header per topic.
+- KB matching order: same-family title trigger > cross-family title trigger (preset rows without SAP evidence are then dropped) > sole family entry. `exclude_preset` removes preset rows that do not fit a topic (e.g. oncology reasons in disposition).
+- Judge budget is per run: `prepare_judge_cache` sets the cap to existing attempts + `NEW_JUDGE_BUDGET` and logs each run in `Ablation_Budget.json`.
 - Retrieval, matching and extraction are held fixed so arm differences come only from validation and adaptation.
 - The reviewer never sees templates, the KB, references or shells. Default reviewer model is `gemini-3.6-flash`, different from the judge (`gemini-3.8-flash`), but same family: report this as a limitation.
 - Every KB default is recorded in `Adaptation_Audit.json` (`convention_kb.defaults_used`) and shown with a [DEFAULT] marker in the DOCX.

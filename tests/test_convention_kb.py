@@ -119,3 +119,27 @@ def test_enhanced_kb_renders_all_families(tmp_path, library, kb, tid):
     info = generate_editable_draft(r, library, tmp_path/tid, kb=kb, enhanced=True)
     assert info["schema_valid"] and info["native_word_tables"] >= 1
     assert "Group A" in all_text(tmp_path/tid/info["file"])
+
+
+def _shell(template, preset, title):
+    lib = load_generic_library(Path(__file__).resolve().parents[1] / "generic_template_library")
+    r = {"complete_candidate_pipeline": True, "recommended_template": template, "proposed_preset": preset,
+         "generation_authorized": False, "confirmed_template": None, "matching_protocol_valid": True,
+         "matching": {"rank_prefix": []}, "entry_id": "14.1.1", "sap_sha256": "a" * 64,
+         "target": {"title": title, "output_type": "table"}, "source_chunks": [], "claim_audit": []}
+    spec, audit, _ = build_draft_spec(r, lib, kb=load_convention_kb(), enhanced=True)
+    items = [i["label"] for b in spec["row_blocks"] for i in (b.get("items") or {}).get("value", [])]
+    return items, audit
+
+
+def test_disposition_excludes_oncology_preset_row():
+    items, _ = _shell("TBL_CRITERION_COUNTS", "disposition", "Participant Disposition by Treatment Group")
+    assert not any("Progressive disease" in x for x in items)
+
+
+def test_cross_family_match_drops_unrelated_presets():
+    items, audit = _shell("TBL_RESPONSE_RATE", "binary_rate",
+                          "Number of Participants Reporting Solicited Local Adverse Reactions")
+    assert audit["convention_kb"]["match_basis"] == "cross_family_title_trigger"
+    assert not any("respon" in x.lower() for x in items)
+    assert any(x.startswith("[DEFAULT]") for x in items)

@@ -29,6 +29,7 @@ ARMS = {
     "B_validation": {"v2": True, "kb": False, "enhanced": True},
     "C_kb": {"v2": False, "kb": True, "enhanced": True},
     "D_full": {"v2": True, "kb": True, "enhanced": True},
+    "E_profile": {"v2": True, "kb": True, "enhanced": True, "profile": True},
 }
 SHELL_KINDS = ("ALL",) + tuple(ev.KINDS)
 
@@ -57,19 +58,35 @@ def prepare_judge_cache(src, dst, new_budget):
                 shutil.copy2(p, q)
                 copied += 1
     existing = len(list(dst.glob("*.attempt.json")))
+    # new_budget = maximum NEW judge attempts in this run; history kept for audit.
+    cap = existing + int(new_budget)
     marker = dst / "Ablation_Budget.json"
-    if marker.exists():
-        cap = ev.read(marker)["cap"]
-    else:
-        cap = existing + int(new_budget)
-        ev.save(marker, {"cap": cap, "existing_at_creation": existing, "new_budget": int(new_budget)})
+    history = ev.read(marker).get("runs", []) if marker.exists() else []
+    history.append({"existing_attempts": existing, "new_budget": int(new_budget), "cap": cap,
+                    "time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+    ev.save(marker, {"runs": history})
     ev.JUDGE_CAP = cap
     return {"copied": copied, "existing_attempts": existing, "cap": cap}
 
 
-def run_arms(cases, results, baseline_generations, library, kb, reviewer, out):
-    """Generate B-D drafts from the same Agent results. A comes from ev.run_generation."""
+def extract_profiles(cases, corpus, caller, out):
+    """One study-profile call per SAP (shared by all its tables)."""
+    from tfl_agent.agent.study_profile import extract_profile
+    profiles = {}
+    for sid in dict.fromkeys(c["study_id"] for c in cases):
+        prof = extract_profile(sid, corpus[sid], caller)
+        profiles[sid] = prof
+        ev.save(Path(out) / "Study_Profiles" / f"{sid}.json", prof)
+        print("Profile", sid, prof["status"], "| groups:", [g["label"] for g in prof["display_groups"]],
+              "| visits:", len(prof["visits"]), "| sets:", [a["label"] for a in prof["analysis_sets"]],
+              "| dropped:", prof["dropped_items"], flush=True)
+    return profiles
+
+
+def run_arms(cases, results, baseline_generations, library, kb, reviewer, out, profiles=None):
+    """Generate B-E drafts from the same Agent results. A comes from ev.run_generation."""
     out = Path(out)
+    profiles = profiles or {}
     v2_results, v2_reports = {}, {}
     gens = {"A_baseline": dict(baseline_generations)}
     rows = []
@@ -83,7 +100,7 @@ def run_arms(cases, results, baseline_generations, library, kb, reviewer, out):
         ev.save(out / "Validation_v2" / cid / "Agent_Result_v2.json", v2)
         ev.save(out / "Validation_v2" / cid / "Validation_Report.json", rep)
     for arm, cfg in ARMS.items():
-        if arm == "A_baseline":
+        if arm == "A_baseline" or (cfg.get("profile") and not profiles):
             continue
         gens[arm] = {}
         for c in cases:
@@ -96,7 +113,8 @@ def run_arms(cases, results, baseline_generations, library, kb, reviewer, out):
                 d = out / "Generation" / arm / cid
                 try:
                     g = generate_editable_draft(src, library, d, kb=kb if cfg["kb"] else None,
-                                                enhanced=cfg["enhanced"])
+                                                enhanced=cfg["enhanced"],
+                                                profile=profiles.get(c["study_id"]) if cfg.get("profile") else None)
                     ev.save(d / "Generation_Summary.json", g)
                     gens[arm][cid] = g
                     row.update(status=g["status"], bindings=g["mapped_evidence_bindings"],
@@ -115,6 +133,8 @@ def evaluate_arms(cases, corpus, context, results, v2_results, gens, gen_dirs, j
     out = Path(out)
     all_specs, all_shells, all_status = [], [], []
     for arm, cfg in ARMS.items():
+        if arm not in gens:
+            continue
         res = v2_results if cfg["v2"] else results
         specs, shells, _templates, status = ev.evaluate(cases, corpus, context, res, gens[arm], gen_dirs[arm],
                                                         judge, out / arm)
@@ -140,6 +160,8 @@ def summarize(all_specs, all_shells, gen_rows, v2_reports, out):
     out = Path(out)
     table = []
     for arm in ARMS:
+        if not any(r["ablation_arm"] == arm for r in all_shells) and not any(r.get("arm") == arm for r in gen_rows):
+            continue
         row = {"arm": arm}
         sh = [r for r in all_shells if r["ablation_arm"] == arm]
         for kind in SHELL_KINDS:

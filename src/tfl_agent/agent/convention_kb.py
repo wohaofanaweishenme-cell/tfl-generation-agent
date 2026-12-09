@@ -33,28 +33,36 @@ class ConventionKB:
             e.setdefault("id", f'{e["family"]}::{e["topic"]}')
 
     def match(self, family, title):
-        """Pick the entry for a template family by title trigger hits.
+        """Pick the entry by title trigger hits.
 
-        Returns (entry, basis). A family with one entry falls back to it; a family
-        with several entries and no trigger hit returns None (no guessing).
+        Order: same-family trigger hit > other-family trigger hit (e.g. a reactogenicity
+        title matched to a response-rate template) > sole family entry > None.
+        Returns (entry, basis).
         """
-        cands = [e for e in self.entries if e["family"] == family]
-        if not cands:
-            return None, "no_family_entry"
         t = str(title)
-        scored = []
-        for e in cands:
-            hits = [p for p in e.get("triggers", []) if re.search(p, t, re.I)]
-            if hits:
-                scored.append((len(hits), e))
-        if scored:
+
+        def best(entries):
+            scored = [(sum(bool(re.search(p, t, re.I)) for p in e.get("triggers", [])), e) for e in entries]
+            scored = [x for x in scored if x[0]]
+            if not scored:
+                return None, None
             scored.sort(key=lambda x: -x[0])
             if len(scored) > 1 and scored[0][0] == scored[1][0]:
                 return None, "ambiguous_title_triggers"
             return scored[0][1], "title_trigger"
+
+        cands = [e for e in self.entries if e["family"] == family]
+        e, basis = best(cands)
+        if e is not None:
+            return e, basis
+        if basis == "ambiguous_title_triggers":
+            return None, basis
+        e, basis2 = best([x for x in self.entries if x["family"] != family])
+        if e is not None:
+            return e, "cross_family_title_trigger"
         if len(cands) == 1:
             return cands[0], "sole_family_entry"
-        return None, "no_title_trigger"
+        return None, "no_family_entry" if not cands else "no_title_trigger"
 
 
 def load_convention_kb(path=None):
@@ -77,9 +85,16 @@ def kb_rows(entry, min_strength="common", comparative=False):
             continue
         if r.get("only_if") == "comparative design" and not comparative:
             continue
-        if r.get("kind") == "categorical" and " / " in label and r.get("indent", 0) >= 1:
-            for part in label.split(" / "):
-                out.append(dict(r, label=part.strip()))
+        head, _, body = label.rpartition(": ")
+        parts = body.split(" / ")
+        if (r.get("kind") == "categorical" and len(parts) > 1 and r.get("indent", 0) >= 1
+                and all(x.count("(") == x.count(")") for x in parts)):
+            ind = r.get("indent", 0)
+            if head:  # "Baseline: Low / Normal / High" -> header + indented categories
+                out.append(dict(r, label=head.strip(), kind="header"))
+                ind += 1
+            for part in parts:
+                out.append(dict(r, label=part.strip(), indent=ind))
         else:
             out.append(dict(r))
     return out

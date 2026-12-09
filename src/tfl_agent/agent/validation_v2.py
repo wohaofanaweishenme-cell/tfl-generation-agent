@@ -141,17 +141,17 @@ class GeminiReviewer:
         self.endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" + model
         self._session = None
 
-    def body(self, payload):
-        gen = {"responseMimeType": "application/json", "responseJsonSchema": SCHEMA, "maxOutputTokens": 8192,
+    def body(self, payload, system=None, schema=None):
+        gen = {"responseMimeType": "application/json", "responseJsonSchema": schema or SCHEMA, "maxOutputTokens": 8192,
                "temperature": 0}
         if self.thinking_level:
             gen["thinkingConfig"] = {"thinkingLevel": self.thinking_level}
-        return {"systemInstruction": {"parts": [{"text": SYSTEM}]},
+        return {"systemInstruction": {"parts": [{"text": system or SYSTEM}]},
                 "contents": [{"role": "user", "parts": [{"text": json.dumps(payload, ensure_ascii=False)}]}],
                 "generationConfig": gen}
 
-    def call(self, payload):
-        body = self.body(payload)
+    def call(self, payload, system=None, schema=None):
+        body = self.body(payload, system, schema)
         fp = hashlib.sha256(json.dumps({"model": self.model, "body": body}, sort_keys=True,
                                        ensure_ascii=False).encode()).hexdigest()
         a, r = self.root / (fp + ".attempt.json"), self.root / (fp + ".result.json")

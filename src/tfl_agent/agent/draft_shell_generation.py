@@ -145,12 +145,19 @@ def kb_kind(item, style):
             return k
     return UNKNOWN_KIND
 
-def build_draft_spec(result, library, *, kb=None, enhanced=False):
+def profile_claim(item, idx, field):
+    return {"claim_index": idx, "field": "study_profile." + field, "value": item["label"], "source": "sap",
+            "chunk_id": item["chunk_id"], "exact_quote": item["quote"],
+            "source_spans": [{"page": p} for p in (item.get("pages") or [])], "profile": True}
+
+def build_draft_spec(result, library, *, kb=None, enhanced=False, profile=None):
     """Bind only available candidate information. All uncertainty stays visible.
 
     enhanced=False and kb=None reproduce the frozen baseline adapter exactly.
     enhanced=True relaxes group/Total/row-label mapping; kb (a ConventionKB) adds
-    clearly marked clinical-convention defaults where no SAP candidate exists.
+    clearly marked clinical-convention defaults where no SAP candidate exists;
+    profile (study_profile.extract_profile output) supplies study-level arms, total
+    wording, visits and analysis sets, each bound to a verbatim SAP quote.
     """
     if not result.get("complete_candidate_pipeline"):
         raise ValueError("A complete candidate pipeline is required to render a draft")
@@ -255,6 +262,14 @@ def build_draft_spec(result, library, *, kb=None, enhanced=False):
                 elif c not in group_support[key]:
                     group_support[key].append(c)
         group_names=group_names[:10]
+    prof_groups=[profile_claim(it,30000+i,"display_groups") for i,it in enumerate((profile or {}).get("display_groups") or [])]
+    if len(prof_groups)>=2:
+        # Study-level arms (verbatim from the design section) replace table-level descriptions.
+        extra=[g for g in group_names if not any(same_label(g,p["value"],True) for p in prof_groups)]
+        group_names=[p["value"] for p in prof_groups]
+        group_support={p["value"]:[p] for p in prof_groups}
+        if extra:
+            issue("columns.groups","Table-level group text not among study arms: "+"; ".join(extra)[:300],"needs_review")
     groups=[]
     if 0<len(group_names)<=(10 if enhanced else 8):
         for i,g in enumerate(group_names,1):
@@ -279,13 +294,27 @@ def build_draft_spec(result, library, *, kb=None, enhanced=False):
         total=default("columns.total.enabled",kb_total_default(kb_entry))
     else:
         total=unresolved("columns.total.enabled","Total column on/off and membership")
+    tl=(profile or {}).get("total_label")
+    tl_claims=[profile_claim(tl,30900,"total_label")] if tl else []
+    if tl_claims and total.get("source")=="unresolved":
+        total=bound("columns.total.enabled",True,tl_claims)
+    total_label=approved("Total")
+    if total.get("value") is True:
+        phrase=[c for c in yes if re.search(r"\ball (?:participants|subjects|patients)\b",c["value"],re.I)] if enhanced else []
+        if tl_claims:
+            total_label=bound("columns.total.label",tl["label"],tl_claims)
+        elif phrase:
+            m=re.search(r"\ball (?:participants|subjects|patients)\b",phrase[0]["value"],re.I).group(0)
+            total_label=bound("columns.total.label",m.title(),phrase)
     stub=template.get("skeleton",{}).get("columns",{}).get("stub_header","Characteristic / statistic")
-    columns={"stub_header":approved(stub),"groups":groups,
-             "total":{"enabled":total,"label":approved("Total")}}
+    stub_slot=default("columns.stub_header",kb_entry["stub_header"]) if kb_entry is not None and kb_entry.get("stub_header") else approved(stub)
+    columns={"stub_header":stub_slot,"groups":groups,
+             "total":{"enabled":total,"label":total_label}}
     stats=select("statistics",100)
     row_claims=select("row_requirements",100)
     endpoints=select("endpoint",100)
     visits=select("timepoints",80)
+    prof_visits=[profile_claim(it,30200+i,"visits") for i,it in enumerate((profile or {}).get("visits") or [])]
     row_values=vals(row_claims)
     stat_keys=unique(k for c in stats if (k:=statistic_kind(c["value"],style)) and k!="header")
     def exact_claim(label, cs):
@@ -294,8 +323,26 @@ def build_draft_spec(result, library, *, kb=None, enhanced=False):
         key=tidy(label).casefold()
         return [c for c in cs if key and tidy(c["value"]).casefold()==key]
     comparative=len(groups)>=2
-    kb_all=kb_rows(kb_entry,comparative=comparative) if kb_entry else []
+    def expand_profile_rows(rows):
+        """KB rows marked from_profile become a header + one row per profile item."""
+        out=[]
+        for r in rows:
+            f=r.get("from_profile")
+            if not f:
+                out.append(r);continue
+            items=(profile or {}).get(f) or []
+            if not items:
+                continue
+            out.append(dict(r,kind="header",from_profile=None))
+            for i,it in enumerate(items):
+                out.append(dict(r,label=it["label"],indent=1,kind="count",from_profile=None,
+                                profile_item=profile_claim(it,30400+i,f)))
+        return out
+    kb_all=expand_profile_rows(kb_rows(kb_entry,comparative=comparative)) if kb_entry else []
+    profile_expanded=any(r.get("profile_item") for r in kb_all)
     def kb_row_for(label):
+        if "[" in str(label):
+            return None  # template placeholders like [Analysis set 1] are not convention rows
         return next((r for r in kb_all if same_label(label,r["label"],True)),None)
     def kb_items(used_labels):
         """Default criterion/endpoint rows not already present (fuzzy dedupe)."""
@@ -343,7 +390,15 @@ def build_draft_spec(result, library, *, kb=None, enhanced=False):
             if item.get("where") in ("comparison","both"):
                 continue
             lab=re.sub(r"\{settings:[^}]+\}","[UNRESOLVED]",item["label"])
+            if profile_expanded and re.fullmatch(r"\[[^\]]+\]",tidy(lab)):
+                continue  # placeholder rows replaced by verbatim study-profile rows
             hit=exact_claim(lab,row_claims+stats+endpoints)
+            if not hit and kb_entry is not None and (
+                    kb_basis=="cross_family_title_trigger"
+                    or any(same_label(lab,x,True) for x in kb_entry.get("exclude_preset",[]))):
+                # Topic-specific convention rows replace the generic layout of another family,
+                # and rows the convention marks as out of scope are dropped unless the SAP names them.
+                continue
             label=tidy(lab) if hit else "[REVIEW] "+tidy(lab)
             if not hit and "[UNRESOLVED]" not in lab and kb_row_for(lab):
                 default(field_path+f"[{len(items)}]",tidy(lab));label=DEFAULT_MARK+tidy(lab)
@@ -363,16 +418,19 @@ def build_draft_spec(result, library, *, kb=None, enhanced=False):
         for lab,r in kb_items([tidy(re.sub(r"^\[[A-Z ]+\]\s*","",i["label"])) for i in items]):
             hit=exact_claim(lab,row_claims+stats+endpoints)
             path=field_path+f"[{len(items)}]"
+            if r.get("profile_item"):
+                hit=hit or [r["profile_item"]]
             if hit:
                 bound(path,lab,hit);label="[CANDIDATE] "+lab
             else:
                 default(path,lab);label=DEFAULT_MARK+lab
             items.append({"label":label,"indent":r.get("indent",0),"kind":kb_kind(r,style),"where":"groups"})
             used.add(norm(lab))
+        tp=prof_visits or visits
         for r in kb_timepoint_rows(kb_entry) if kb_entry else []:
-            for v in vals(visits)[:12]:
+            for v in vals(tp)[:12]:
                 lab=tidy(r["label"].replace("visit",v) if "visit" in r["label"] else r["label"]+" "+v)
-                bound(field_path+f"[{len(items)}]",lab,[c for c in visits if tidy(c["value"])==v])
+                bound(field_path+f"[{len(items)}]",lab,[c for c in tp if tidy(c["value"])==v])
                 items.append({"label":"[CANDIDATE] "+lab,"indent":r.get("indent",0),"kind":kb_kind(r,style),"where":"groups"})
                 used.add(norm(lab))
         # Explicit unbound row/summary claims can be shown as candidate rows,
@@ -462,7 +520,7 @@ def build_draft_spec(result, library, *, kb=None, enhanced=False):
         raw=next(iter(defaults),{})
         params=evidence_list("row_blocks[0].parameters",row_claims,"Parameters to confirm") if row_values else proposed_list("row_blocks[0].parameters",raw.get("parameters") or ["Parameter to confirm"])
         if params["value"] is None: params["value"]=["[Parameter to confirm]"]
-        vs=evidence_list("row_blocks[0].visits",visits,"Visits to confirm")
+        vs=evidence_list("row_blocks[0].visits",visits or prof_visits,"Visits to confirm")
         if vs["value"] is None: vs["value"]=["[Visit to confirm]"]
         ct=raw.get("cell_type","continuous")
         extras={"parameters":params,"visits":vs,"cell_type":proposal("row_blocks[0].cell_type",ct),
@@ -483,7 +541,7 @@ def build_draft_spec(result, library, *, kb=None, enhanced=False):
         raw=next(iter(defaults),{})
         keys=stat_keys or [k for k in preset.get("columns",{}).get("statistic_columns",[]) if k in style["statistic_formats"]] or [UNKNOWN_KIND]
         columns["statistic_columns"]=proposal("columns.statistic_columns",keys,"Column statistic placement unconfirmed; confirm before use.")
-        ts=evidence_list("row_blocks[0].timepoints",visits,"Timepoints to confirm")
+        ts=evidence_list("row_blocks[0].timepoints",visits or prof_visits,"Timepoints to confirm")
         if ts["value"] is None: ts["value"]=["[Timepoint to confirm]"]
         block("timepoint_stats",proposal("row_blocks[0].label","[REVIEW] Timepoint summary"),
               parameters=proposed_list("row_blocks[0].parameters",raw.get("parameters") or ["Parameter to confirm"]),timepoints=ts)
@@ -499,6 +557,11 @@ def build_draft_spec(result, library, *, kb=None, enhanced=False):
             text=("[CANDIDATE] " if enhanced else "[CANDIDATE: "+f.replace("_"," ")+"] ")+" | ".join(vals(cs))
             footnotes.append({"id":"E_"+f,"marker":None,"text":bound("footnotes."+f,text,cs)})
     defaults=[t for t in kb_footnotes(kb_entry,comparative=comparative) if not footnote_covered(t,claims)] if kb_entry else []
+    for it in (profile or {}).get("coding") or []:
+        # Fill dictionary versions from the study profile (verbatim SAP label).
+        for key in ("MedDRA","WHO Drug"):
+            if key.casefold() in it["label"].casefold() and re.search(r"\d",it["label"]):
+                defaults=[re.sub(re.escape(key)+r"(?: Dictionary)? version xx(?:\.x)?",it["label"],t) for t in defaults]
     for i,t in enumerate(defaults,1):
         footnotes.append({"id":f"KB_{i}","marker":None,"text":dict(default(f"footnotes[KB_{i}]",t),value=DEFAULT_MARK+t)})
     for rule in template.get("skeleton",{}).get("footnotes",[]):
@@ -553,14 +616,17 @@ def build_draft_spec(result, library, *, kb=None, enhanced=False):
                     "Some extracted claims may remain only in this audit rather than in the table.",
                     "Comparison columns/rows are not automatically mapped in this initial adapter."],
            "clinical_confirmation":False,"generation_authorized":False,"new_llm_calls":0}
-    if enhanced or kb is not None:
-        audit["adaptation_mode"]={"enhanced_mapping":bool(enhanced),"convention_kb":kb is not None}
+    if enhanced or kb is not None or profile is not None:
+        audit["adaptation_mode"]={"enhanced_mapping":bool(enhanced),"convention_kb":kb is not None,
+                                  "study_profile":profile is not None}
+        audit["study_profile"]={k:(profile or {}).get(k) for k in ("version","study_id","display_groups","total_label",
+                                "visits","analysis_sets","coding")} if profile else None
         audit["convention_kb"]={"version":kb.version if kb else None,"sha256":kb.sha256 if kb else None,
                                 "entry":kb_entry["id"] if kb_entry else None,"match_basis":kb_basis,
                                 "defaults_used":kb_used}
     return spec,audit,style
 
-def generate_editable_draft(result, library, out, *, kb=None, enhanced=False):
+def generate_editable_draft(result, library, out, *, kb=None, enhanced=False, profile=None):
     """Validate the spec, call the existing renderer, and check native Word tables.
     No previous ZIPs and no paid calls. Failure does not fabricate a fallback DOCX.
     """
@@ -568,7 +634,7 @@ def generate_editable_draft(result, library, out, *, kb=None, enhanced=False):
     from docx import Document
     out=Path(out)
     out.mkdir(parents=True,exist_ok=True)
-    spec,audit,style=build_draft_spec(result,library,kb=kb,enhanced=enhanced)
+    spec,audit,style=build_draft_spec(result,library,kb=kb,enhanced=enhanced,profile=profile)
     sp=out/"Adapted_Shell_Spec.json"
     ap=out/"Adaptation_Audit.json"
     style_path=out/"Draft_Render_Style.json"

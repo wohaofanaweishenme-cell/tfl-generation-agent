@@ -1,4 +1,5 @@
 """Validation v2: relaxed provenance gate, graded review, derived group labels; offline."""
+import json
 from pathlib import Path
 import pytest
 from tfl_agent.tools.generic_library import load_generic_library
@@ -129,9 +130,24 @@ def test_ablation_run_arms_offline(tmp_path):
     lib = load_generic_library(Path(__file__).resolve().parents[1] / "generic_template_library")
     v2, reps, gens, rows = run_arms([{"case_id": "S__1"}], {"S__1": result()}, {}, lib, load_convention_kb(),
                                     FakeReviewer(ANSWER), tmp_path)
-    assert set(gens) == set(ARMS)
+    assert set(gens) == set(ARMS) - {"E_profile"}  # no profiles -> E skipped
     assert all(gens[a]["S__1"]["schema_valid"] for a in ("B_validation", "C_kb", "D_full"))
     assert gens["B_validation"]["S__1"]["convention_defaults_used"] == 0
     assert gens["D_full"]["S__1"]["convention_defaults_used"] > 0
     table, val = summarize([], [], rows, reps, tmp_path)
     assert val["v2_retained"] == 4 and (tmp_path / "Ablation_Summary.md").exists()
+
+
+def test_ablation_profile_arm(tmp_path):
+    from tfl_agent.agent.ablation_experiment import run_arms, extract_profiles
+    from tests.test_study_profile import CORPUS, Caller
+    lib = load_generic_library(Path(__file__).resolve().parents[1] / "generic_template_library")
+    cases = [{"case_id": "S__1", "study_id": "S"}]
+    profs = extract_profiles(cases, {"S": CORPUS}, Caller(), tmp_path)
+    assert (tmp_path / "Study_Profiles" / "S.json").exists()
+    _, _, gens, _ = run_arms(cases, {"S__1": result()}, {}, lib, load_convention_kb(), FakeReviewer(ANSWER),
+                             tmp_path, profiles=profs)
+    assert gens["E_profile"]["S__1"]["schema_valid"]
+    spec = json.loads(next((tmp_path / "Generation" / "E_profile" / "S__1").rglob("*Spec*.json")).read_text())
+    labels = [g["label"]["value"] for g in spec["columns"]["groups"]]
+    assert labels == ["Drug X 10 mg", "Drug X 20 mg", "Placebo"]
