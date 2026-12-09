@@ -65,3 +65,22 @@ def test_profile_drives_columns_visits_and_sets():
     spec, _, _ = build_draft_spec(r, lib, kb=load_convention_kb(), enhanced=True, profile=prof)
     items = [i["label"] for b in spec["row_blocks"] for i in (b.get("items") or {}).get("value", [])]
     assert "[CANDIDATE] Safety Set" in items and "[CANDIDATE] Per-Protocol Set" in items
+
+
+def test_tidy_drops_abbreviation_and_prefixes_bare_visits():
+    from tfl_agent.agent.study_profile import _tidy_lists
+    p = {"analysis_sets": [{"label": x} for x in ["Full Analysis Set 1", "FAS1", "FAS 3.1", "Safety Set"]],
+         "visits": [{"label": x} for x in ["7", "Visit S1", "1", "6 (Exit)", "Day 14"]]}
+    q = _tidy_lists(p)
+    assert [x["label"] for x in q["analysis_sets"]] == ["Full Analysis Set 1", "FAS 3.1", "Safety Set"]
+    assert [x["label"] for x in q["visits"]] == ["Visit S1", "Visit 1", "Visit 6 (Exit)", "Day 14"]
+    assert q["visits"][1]["raw_label"] == "1"
+
+
+def test_descriptive_sentences_feed_statistics_not_rows():
+    from tfl_agent.agent.draft_shell_generation import descriptive, phrase_stat_keys
+    assert descriptive("mean, standard deviation, median, 1st and 3rd quartiles, minimum and maximum")
+    assert descriptive("each safety event") and not descriptive("Any solicited local reaction")
+    assert phrase_stat_keys("mean, standard deviation, median, 1st and 3rd quartiles, minimum and maximum") == \
+        ["mean_sd", "median", "q1_q3", "min_max"]
+    assert phrase_stat_keys("95% exact Clopper-Pearson CI") == ["ci"]

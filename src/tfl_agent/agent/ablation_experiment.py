@@ -191,7 +191,7 @@ def summarize(all_specs, all_shells, gen_rows, v2_reports, out):
                   "reviewer_usage_this_run": dict(usage)}
     ev.save(out / "Ablation_Summary.json", {"arms": table, "validation_v2": validation})
     ev.write_csv(out / "Ablation_Summary.csv", table)
-    lines = ["# A-D ablation summary", "", "Macro over scored cases; Gemini-estimated coverage, not expert gold.", "",
+    lines = ["# Ablation summary (arms " + ", ".join(r["arm"] for r in table) + ")", "", "Macro over scored cases; Gemini-estimated coverage, not expert gold.", "",
              "| Arm | Overall strict | Overall partial | Row strict | Column strict | Statistic strict | Population strict | Footnote strict | Retained spec coverage | KB defaults | Extra findings |",
              "|---|---|---|---|---|---|---|---|---|---|---|"]
     f = lambda x: "-" if x is None else f"{100 * x:.1f}%"
@@ -202,3 +202,67 @@ def summarize(all_specs, all_shells, gen_rows, v2_reports, out):
     lines += ["", "Validation v2: " + json.dumps(validation, ensure_ascii=False)]
     (out / "Ablation_Summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return table, validation
+
+
+class RepeatJudge:
+    """Re-judges only the shell comparison with a fresh cache directory, so the same
+    generated shell is scored again against the same cached reference. References and
+    spec comparisons go to the main judge (cached). At most `cap` new calls."""
+    def __init__(self, base, cache, authorized, key, cap):
+        self.base, self.cap = base, cap
+        self.inner = ev.Judge(cache, authorized and not base.stop, key)
+        self.root = self.inner.root
+
+    @property
+    def new_attempts(self):
+        return self.inner.new_attempts + self.base.new_attempts
+
+    @property
+    def stop(self):
+        return self.inner.stop or self.base.stop
+
+    def call(self, task, payload, schema, images=()):
+        if schema is not ev.COMPARE_SHELL_SCHEMA:
+            return self.base.call(task, payload, schema, images)
+        if self.inner.new_attempts >= self.cap:
+            return None, dict(status="not_attempted", fingerprint=None, reason="repeat cap")
+        return self.inner.call(task, payload, schema, images)
+
+
+def repeat_stats(shell_runs, out):
+    """shell_runs: list of All_Shell_Metrics lists (run 0 = main). Per arm: macro overall
+    strict / partial per run, then mean, min, max and SD across runs; per case spread too."""
+    from statistics import pstdev
+    out = Path(out)
+    arms = [a for a in ARMS if any(r["ablation_arm"] == a for run in shell_runs for r in run)]
+    table, cases = [], []
+    for arm in arms:
+        row = {"arm": arm, "runs": len(shell_runs)}
+        for m, key in (("strict", "estimated_strict_coverage"), ("partial", "estimated_partial_credit_coverage")):
+            per_run = [_macro([r for r in run if r["ablation_arm"] == arm and r["kind"] == "ALL"], key) for run in shell_runs]
+            vals = [v for v in per_run if v is not None]
+            row[f"{m}_runs"] = per_run
+            row[f"{m}_mean"] = round(mean(vals), 4) if vals else None
+            row[f"{m}_min"] = min(vals) if vals else None
+            row[f"{m}_max"] = max(vals) if vals else None
+            row[f"{m}_sd"] = round(pstdev(vals), 4) if len(vals) > 1 else None
+        table.append(row)
+        for cid in dict.fromkeys(r["case_id"] for run in shell_runs for r in run if r["ablation_arm"] == arm):
+            v = [next((r["estimated_strict_coverage"] for r in run if r["ablation_arm"] == arm and r["kind"] == "ALL"
+                       and r["case_id"] == cid), None) for run in shell_runs]
+            got = [x for x in v if x is not None]
+            cases.append({"arm": arm, "case_id": cid, "strict_runs": v,
+                          "range": round(max(got) - min(got), 4) if got else None})
+    ev.save(out / "Judge_Repeat_Summary.json", {"arms": table, "cases": cases})
+    ev.write_csv(out / "Judge_Repeat_Cases.csv", cases)
+    f = lambda x: "-" if x is None else f"{100 * x:.1f}%"
+    lines = ["# Judge repeat summary", "", f"Same generated shells, same cached references; shell comparison judged {len(shell_runs)} times.", "",
+             "| Arm | Strict mean | Strict min-max | Strict SD | Partial mean | Partial min-max | Partial SD |", "|---|---|---|---|---|---|---|"]
+    for r in table:
+        lines.append(f"| {r['arm']} | {f(r['strict_mean'])} | {f(r['strict_min'])}-{f(r['strict_max'])} | {f(r['strict_sd'])} | "
+                     f"{f(r['partial_mean'])} | {f(r['partial_min'])}-{f(r['partial_max'])} | {f(r['partial_sd'])} |")
+    rng = [c["range"] for c in cases if c["range"] is not None]
+    if rng:
+        lines += ["", f"Per-case strict range across runs: mean {f(mean(rng))}, max {f(max(rng))}."]
+    (out / "Judge_Repeat_Summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return table, cases

@@ -154,3 +154,24 @@ def test_ablation_profile_arm(tmp_path):
     spec = json.loads(next((tmp_path / "Generation" / "E_profile" / "S__1").rglob("*Spec*.json")).read_text())
     labels = [g["label"]["value"] for g in spec["columns"]["groups"]]
     assert labels == ["Drug X 10 mg", "Drug X 20 mg", "Placebo"]
+
+
+def test_repeat_judge_routes_and_stats(tmp_path):
+    from tfl_agent.agent import final_evaluation as ev
+    from tfl_agent.agent.ablation_experiment import RepeatJudge, repeat_stats
+
+    class Base:
+        stop = None; new_attempts = 0; calls = []
+        def call(self, task, payload, schema, images=()):
+            self.calls.append(schema); return {"cached": True}, {"status": "response_received"}
+    base = Base()
+    rj = RepeatJudge(base, tmp_path / "r1", False, None, cap=3)
+    assert rj.call("t", {}, ev.REF_SHELL_SCHEMA)[0] == {"cached": True}
+    out, rec = rj.call("t", {}, ev.COMPARE_SHELL_SCHEMA)
+    assert out is None and rec["status"] == "not_attempted" and base.calls == [ev.REF_SHELL_SCHEMA]
+    row = lambda arm, cid, s: {"ablation_arm": arm, "kind": "ALL", "case_id": cid,
+                               "estimated_strict_coverage": s, "estimated_partial_credit_coverage": s}
+    runs = [[row("C_kb", "a", 0.5), row("C_kb", "b", 0.1)], [row("C_kb", "a", 0.3), row("C_kb", "b", 0.1)]]
+    table, cases = repeat_stats(runs, tmp_path)
+    assert table[0]["strict_runs"] == [0.3, 0.2] and table[0]["strict_mean"] == 0.25
+    assert cases[0]["range"] == 0.2 and (tmp_path / "Judge_Repeat_Summary.md").exists()

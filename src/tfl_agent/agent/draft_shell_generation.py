@@ -97,6 +97,26 @@ def statistic_kind(text, style):
             return k
     return aliases.get(key)
 
+# SAP sentences that describe statistics or methods, not a table row (enhanced mode only).
+DESCRIPTIVE_RE = re.compile(r"\b(?:mean|standard deviation|median|quartiles?|minimum|maximum|frequenc\w*|percentages?|"
+                            r"proportions?|confidence intervals?|descriptive statistics|imputation|non-missing|"
+                            r"filled and missing|overall and by subgroup|section \d)\b|^each\b", re.I)
+PHRASE_STATS = [(r"\bmean\b.*\b(?:standard deviation|sd)\b", "mean_sd"), (r"\bmedian\b", "median"),
+                (r"\bquartiles?\b|\bq1\b", "q1_q3"), (r"\bminimum\b.*\bmaximum\b|\bmin\b.*\bmax\b", "min_max"),
+                (r"\b(?:frequenc\w*|numbers?|counts?) and (?:percentages?|proportions?|percent)\b", "n_pct"),
+                (r"\b95\s*%\s*(?:exact\s+)?(?:clopper-pearson\s+)?(?:ci|confidence interval)\b", "ci")]
+
+
+def phrase_stat_keys(text):
+    """Statistic keys named inside a descriptive SAP sentence (enhanced mode)."""
+    t = tidy(text).casefold()
+    return [k for rx, k in PHRASE_STATS if re.search(rx, t)]
+
+
+def descriptive(text):
+    return bool(DESCRIPTIVE_RE.search(tidy(text)))
+
+
 GENERIC_GROUPS = {"treatment","treatment group","treatment groups","group","groups","cohort","cohorts",
                   "each group","each treatment group","by treatment group","overall","total","all subjects","all patients"}
 TOTAL_RE = re.compile(r"\b(?:total|overall|all (?:participants|subjects|patients|randomi[sz]ed)|combined)\b", re.I)
@@ -252,7 +272,8 @@ def build_draft_spec(result, library, *, kb=None, enhanced=False, profile=None):
             for part in GROUP_SPLIT.split(tidy(c["value"])):
                 part=part.strip(" .()")
                 if (not part or norm(part) in generic_groups or TOTAL_RE.search(part)
-                        or len(part.split())>8 or re.search(r"[:=]|\b(?:will|were|are|is|be|by|each)\b",part,re.I)):
+                        or len(part.split())>8 or re.search(r"[:=]|\b(?:will|were|are|is|be|by|each)\b",part,re.I)
+                        or re.match(r"(?:with|for|in|of|from|across|among)\b",part,re.I)):
                     continue
                 if c["field"]=="column_requirements" and not re.search(r"\b(?:group|arm|cohort|placebo|dose|vaccine|mg|control)\b",part,re.I):
                     continue
@@ -317,6 +338,12 @@ def build_draft_spec(result, library, *, kb=None, enhanced=False, profile=None):
     prof_visits=[profile_claim(it,30200+i,"visits") for i,it in enumerate((profile or {}).get("visits") or [])]
     row_values=vals(row_claims)
     stat_keys=unique(k for c in stats if (k:=statistic_kind(c["value"],style)) and k!="header")
+    if enhanced:
+        # Descriptive sentences ("mean, SD, median ...") feed statistics, never rows.
+        stat_keys=unique(stat_keys+[k for c in stats+row_claims for k in phrase_stat_keys(c["value"])
+                                    if k in style["statistic_formats"]])
+        row_claims=[c for c in row_claims if not descriptive(c["value"])]
+        row_values=vals(row_claims)
     def exact_claim(label, cs):
         if enhanced:
             return [c for c in cs if same_label(label,c["value"],True)]
@@ -382,7 +409,7 @@ def build_draft_spec(result, library, *, kb=None, enhanced=False, profile=None):
         b={"block_id":f"B{len(blocks)+1}","block_type":bt,"label":label,**extra}
         blocks.append(b)
         return b
-    def draft_items(raw, field_path):
+    def draft_items(raw, field_path, with_kb=True):
         items=[]
         used=set()
         for item in raw:
@@ -415,7 +442,7 @@ def build_draft_spec(result, library, *, kb=None, enhanced=False, profile=None):
             items.append({"label":label,"indent":item.get("indent",0),"kind":kind,"where":"groups"})
             used.add(norm(lab))
         # Clinical convention default rows (KB), each SAP-bound when a claim matches.
-        for lab,r in kb_items([tidy(re.sub(r"^\[[A-Z ]+\]\s*","",i["label"])) for i in items]):
+        for lab,r in (kb_items([tidy(re.sub(r"^\[[A-Z ]+\]\s*","",i["label"])) for i in items]) if with_kb else []):
             hit=exact_claim(lab,row_claims+stats+endpoints)
             path=field_path+f"[{len(items)}]"
             if r.get("profile_item"):
@@ -427,7 +454,7 @@ def build_draft_spec(result, library, *, kb=None, enhanced=False, profile=None):
             items.append({"label":label,"indent":r.get("indent",0),"kind":kb_kind(r,style),"where":"groups"})
             used.add(norm(lab))
         tp=prof_visits or visits
-        for r in kb_timepoint_rows(kb_entry) if kb_entry else []:
+        for r in kb_timepoint_rows(kb_entry) if kb_entry and with_kb else []:
             for v in vals(tp)[:12]:
                 lab=tidy(r["label"].replace("visit",v) if "visit" in r["label"] else r["label"]+" "+v)
                 bound(field_path+f"[{len(items)}]",lab,[c for c in tp if tidy(c["value"])==v])
@@ -435,7 +462,7 @@ def build_draft_spec(result, library, *, kb=None, enhanced=False, profile=None):
                 used.add(norm(lab))
         # Explicit unbound row/summary claims can be shown as candidate rows,
         # without pretending their statistic format is established.
-        for c in row_claims+stats:
+        for c in row_claims+([c for c in stats if not descriptive(c["value"])] if enhanced else stats):
             label=tidy(c["value"])
             if norm(label) in used or (enhanced and any(same_label(label,u,True) for u in used)):
                 continue
@@ -500,7 +527,7 @@ def build_draft_spec(result, library, *, kb=None, enhanced=False, profile=None):
         extras=[c for c in row_claims if norm(c["value"]) not in used and not (enhanced and any(same_label(c["value"],u,True) for u in used))]
         if extras or not blocks:
             block("criterion",approved("Additional candidate rows"),
-                  items=draft_items([],f"row_blocks[{len(blocks)}].items"))
+                  items=draft_items([],f"row_blocks[{len(blocks)}].items",with_kb=not enhanced))
     elif tid in ("TBL_CRITERION_COUNTS","TBL_TIME_TO_EVENT","TBL_RESPONSE_RATE","TBL_CONTINUOUS_COMPARISON"):
         raw=[item for b in defaults for item in b.get("items",[])]
         bt="criterion" if tid=="TBL_CRITERION_COUNTS" else "endpoint"

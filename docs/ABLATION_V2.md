@@ -20,3 +20,6 @@ Design notes
 - The reviewer never sees templates, the KB, references or shells. Default reviewer model is `gemini-3.6-flash`, different from the judge (`gemini-3.8-flash`), but same family: report this as a limitation.
 - Every KB default is recorded in `Adaptation_Audit.json` (`convention_kb.defaults_used`) and shown with a [DEFAULT] marker in the DOCX.
 - Known limitation: comparison rows (HR, p-value, differences) render under each group column because Shell Spec v3.0 comparison columns are not mapped yet.
+- Enhanced mapping routes descriptive SAP sentences ("mean, SD, median ...", "number and proportion of ...", "each safety event") to statistics instead of rows, and the "Additional candidate rows" block no longer repeats KB rows.
+- Study profile v2 prompt: descriptive arm names over bare identifiers, full visit designations, contextual quotes, defined analysis sets only; post-processing drops abbreviation duplicates (FAS1 vs Full Analysis Set 1) and prefixes bare visit numbers from the preceding visit word (raw label kept).
+- Judge variance: `RepeatJudge` re-judges only the shell comparison in a fresh cache directory (same cached reference), `repeat_stats` reports mean / min-max / SD per arm and per-case range (`Report/Judge_Repeat_Summary.md`).
