@@ -129,7 +129,8 @@ def review_payload(result, rows):
 
 
 class GeminiReviewer:
-    """Persistent, fingerprinted Gemini calls with an attempt cap. Records token usage."""
+    """Persistent, fingerprinted Gemini calls with a per-run cap on new attempts (cached
+    responses are free and never counted). Records token usage."""
     def __init__(self, cache, *, authorized=False, key=None, model=DEFAULT_REVIEW_MODEL, cap=12,
                  thinking_level="LOW"):
         self.root = Path(cache)
@@ -157,7 +158,7 @@ class GeminiReviewer:
         a, r = self.root / (fp + ".attempt.json"), self.root / (fp + ".result.json")
         if r.exists():
             record = json.loads(r.read_text(encoding="utf-8"))
-        elif a.exists() or not self.authorized or self.stop or len(list(self.root.glob("*.attempt.json"))) >= self.cap:
+        elif a.exists() or not self.authorized or self.stop or self.new_attempts >= self.cap:
             return None, {"status": "not_attempted", "fingerprint": fp,
                           "reason": self.stop or ("reserved_unknown" if a.exists() else "dry run or cap")}
         else:

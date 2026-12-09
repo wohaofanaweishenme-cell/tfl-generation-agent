@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-VERSION = "study-profile-v2"
+VERSION = "study-profile-v2.1"
 MAX_CHUNKS = 16
 MAX_CHARS = 30000
 KEYWORDS = {
@@ -96,6 +96,28 @@ def _ws(s):
     return " ".join(str(s).split())
 
 
+_DASHES = re.compile(r"[\u2010-\u2015\u2212]")
+_QUOTES = {"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"'}
+
+
+def _loose(s):
+    """Casefold, unify dashes/quotes, join line-break hyphenation, drop all whitespace.
+    Still a character-level verbatim check, only layout-insensitive (PDF tables)."""
+    import unicodedata
+    t = unicodedata.normalize("NFKC", str(s))
+    t = _DASHES.sub("-", t)
+    for k, v in _QUOTES.items():
+        t = t.replace(k, v)
+    t = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", t)
+    return re.sub(r"\s+", "", t).casefold()
+
+
+def _quote_in(quote, text):
+    """Quote found in text (layout-insensitive). Elided quotes ('a ... b') need every part."""
+    parts = [p for p in re.split(r"\.{3}|\u2026", quote) if p.strip()]
+    return bool(parts) and all(len(_loose(p)) >= 3 and _loose(p) in text for p in parts)
+
+
 BARE_NUMBER = re.compile(r"\d+[A-Za-z]?(?:\s*\([^)]*\))?")
 VISIT_PREFIX = re.compile(r"^((?:visit|day|week|month)\s+)", re.I)
 
@@ -137,7 +159,7 @@ def _tidy_lists(prof):
 
 def validate_profile(raw, chunks):
     """Keep only items whose quote is verbatim in its chunk and whose label is in the quote."""
-    texts = {c["chunk_id"]: _ws(c["text"]) for c in chunks}
+    texts = {c["chunk_id"]: _loose(c["text"]) for c in chunks}
     full = {c["chunk_id"]: c for c in chunks}
     dropped = []
 
@@ -145,7 +167,8 @@ def validate_profile(raw, chunks):
         if not isinstance(item, dict):
             return None
         label, cid, quote = _ws(item.get("label", "")), item.get("chunk_id"), _ws(item.get("quote", ""))
-        if not label or not quote or cid not in texts or quote not in texts[cid] or label not in quote:
+        if (not label or not quote or cid not in texts or not _quote_in(quote, texts[cid])
+                or _loose(label) not in _loose(quote)):
             dropped.append(item)
             return None
         if len(label.split()) > 10:

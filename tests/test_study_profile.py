@@ -84,3 +84,33 @@ def test_descriptive_sentences_feed_statistics_not_rows():
     assert phrase_stat_keys("mean, standard deviation, median, 1st and 3rd quartiles, minimum and maximum") == \
         ["mean_sd", "median", "q1_q3", "min_max"]
     assert phrase_stat_keys("95% exact Clopper-Pearson CI") == ["ci"]
+
+
+def test_validate_is_layout_insensitive_but_still_verbatim():
+    chunks = [{"chunk_id": "t", "section": "3.1 Design", "pages": [5],
+               "text": "Group 1   16  Full\nIHV01/A244  4 placebo\nImmuno-\ngenicity Population: all – vaccinated"}]
+    raw = {"display_groups": [{"label": "Full IHV01/A244", "chunk_id": "t", "quote": "Group 1 16 Full IHV01/A244 4 placebo"},
+                              {"label": "Half IHV01", "chunk_id": "t", "quote": "Group 2 16 Half IHV01"}],
+           "total_label": None, "visits": [],
+           "analysis_sets": [{"label": "Immunogenicity Population", "chunk_id": "t",
+                              "quote": "Immunogenicity Population: all - vaccinated"}], "coding": []}
+    prof = validate_profile(raw, chunks)
+    assert [g["label"] for g in prof["display_groups"]] == ["Full IHV01/A244"]
+    assert [a["label"] for a in prof["analysis_sets"]] == ["Immunogenicity Population"]
+    assert prof["dropped_items"] == 1
+
+
+def test_reviewer_cap_counts_this_run_only(tmp_path, monkeypatch):
+    import requests
+    from tfl_agent.agent.validation_v2 import GeminiReviewer
+    for i in range(5):
+        (tmp_path / f"old{i}.attempt.json").write_text("{}")
+    def boom(*a, **k):
+        raise RuntimeError("offline")
+    monkeypatch.setattr(requests.Session, "post", boom)
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    rv = GeminiReviewer(tmp_path, authorized=True, key="k", cap=1)
+    rv.call({"x": 1})
+    assert rv.new_attempts == 1  # five old attempts do not exhaust this run's cap
+    out, rec = rv.call({"x": 2})
+    assert rv.new_attempts == 1 and rec["status"] == "not_attempted"
