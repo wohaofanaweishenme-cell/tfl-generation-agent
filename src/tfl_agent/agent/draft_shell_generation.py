@@ -35,11 +35,13 @@ def candidate_claims(result):
     """Recheck literal support. Never promote review-only or rejected claims."""
     chunks = {c["chunk_id"]: c for c in result["source_chunks"]}
     out = []
-    for c in result["claim_audit"]:
+    # validation_v2 may add reviewer group labels (derived_claims) and accept
+    # normalized values (literal_relaxed); the quote must still be located verbatim.
+    for c in list(result["claim_audit"]) + list(result.get("derived_claims") or []):
         if c.get("rule_route") != "unverified_candidate" or not c.get("exact_match") or not c.get("literal_support"):
             continue
         v, q = c.get("value"), c.get("exact_quote")
-        if not isinstance(v, str) or not v.strip() or not isinstance(q, str) or v not in q:
+        if not isinstance(v, str) or not v.strip() or not isinstance(q, str) or (v not in q and not c.get("literal_relaxed")):
             continue
         if c.get("source") == "title":
             if q not in result["target"]["title"]:
