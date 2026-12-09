@@ -140,7 +140,10 @@ def test_ablation_run_arms_offline(tmp_path):
 
 def test_ablation_profile_arm(tmp_path):
     from tfl_agent.agent.ablation_experiment import run_arms, extract_profiles
-    from tests.test_study_profile import CORPUS, Caller
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("_sp_fixture", Path(__file__).with_name("test_study_profile.py"))
+    sp = importlib.util.module_from_spec(spec); spec.loader.exec_module(sp)
+    CORPUS, Caller = sp.CORPUS, sp.Caller
     lib = load_generic_library(Path(__file__).resolve().parents[1] / "generic_template_library")
     cases = [{"case_id": "S__1", "study_id": "S"}]
     profs = extract_profiles(cases, {"S": CORPUS}, Caller(), tmp_path)
