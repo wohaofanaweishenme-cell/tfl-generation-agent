@@ -136,19 +136,24 @@ def build_ui(backend: Backend):
                     export_btn = gr.Button("Export demo cache")
                     export_out = gr.Markdown()
 
-        def on_source(choice):
+        def on_source(choice, up):
             is_up = choice == UPLOAD_LABEL
-            return gr.update(visible=is_up), gr.update(visible=not is_up)
+            if is_up:
+                n = pdf_page_count(up if isinstance(up, str) else up.name) if up else None
+                pages = (gr.update(value=1), gr.update(value=n) if n else gr.update())
+            else:  # the example always uses its fixed body pages (no TOC, no mock shells)
+                pages = (gr.update(value=ex["body_pages"][0]), gr.update(value=ex["body_pages"][1]))
+            return gr.update(visible=is_up), gr.update(visible=not is_up), *pages
 
-        source.change(on_source, source, [upload, ex_targets])
+        source.change(on_source, [source, upload], [upload, ex_targets, first, last])
 
-        def on_upload(f):
-            if not f:
+        def on_upload(f, src):
+            if not f or src != UPLOAD_LABEL:
                 return gr.update(), gr.update()
             n = pdf_page_count(f if isinstance(f, str) else f.name)
             return gr.update(value=1), gr.update(value=n)
 
-        upload.change(on_upload, upload, [first, last])
+        upload.change(on_upload, [upload, source], [first, last])
 
         def on_run(src, up, lo, hi, picked, typed, md, k1, k2, progress=gr.Progress()):
             try:
@@ -159,6 +164,7 @@ def build_ui(backend: Backend):
                     pdf = find_example_pdf(backend.example_dirs, download_dir=backend.out_dir)
                     targets = [tuple(x.split(" | ", 1)) for x in (picked or [])] + typed_targets
                     study_id = ex["study_id"]
+                    lo, hi = ex["body_pages"]  # fixed for the example, whatever the page boxes say
                 else:
                     if not up:
                         raise ValueError("Upload a SAP PDF first.")
