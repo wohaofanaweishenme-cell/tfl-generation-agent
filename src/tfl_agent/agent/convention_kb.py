@@ -24,6 +24,7 @@ class ConventionKB:
         self.data = data
         self.entries = data["entries"]
         self.global_conventions = data.get("global_conventions", [])
+        self.global_footnotes = data.get("global_footnotes", [])
         self.version = str(data.get("version", "unknown"))
         self.sha256 = sha256
         self.path = str(path) if path else None
@@ -116,6 +117,20 @@ def kb_footnotes(entry, min_strength="common", comparative=False):
             # Conditional notes (e.g. severity) need an explicit cue; leave to review.
             continue
         out.append(f["text"])
+    return out
+
+
+def kb_global_footnotes(kb, family, population=None):
+    """Abbreviation footnotes for this table family, with the population name filled in."""
+    pop = re.sub(r"^\[[A-Z ]+\]\s*", "", str(population or "")).strip().rstrip(".")
+    if not pop or len(pop.split()) > 6:
+        pop = "analysis population"  # a long definition is not a set name
+    out = []
+    for f in getattr(kb, "global_footnotes", []) or []:
+        fams = f.get("only_families")
+        if fams and family not in fams:
+            continue
+        out.append(f["text"].replace("{population}", pop))
     return out
 
 

@@ -24,3 +24,10 @@ Design notes
 - Study profile v2 prompt: descriptive arm names over bare identifiers, full visit designations, contextual quotes, defined analysis sets only; post-processing drops abbreviation duplicates (FAS1 vs Full Analysis Set 1) and prefixes bare visit numbers from the preceding visit word (raw label kept).
 - Judge variance: `RepeatJudge` re-judges only the shell comparison in a fresh cache directory (same cached reference), `repeat_stats` reports mean / min-max / SD per arm and per-case range (`Report/Judge_Repeat_Summary.md`).
 - Gemini caps (reviewer, profile) count new attempts in the current run only; cached responses are never counted. Profile quotes are checked layout-insensitively (case, dashes, quotes, whitespace and line-break hyphenation), still character-verbatim; elided quotes need every part.
+
+## End-to-end round (notebook 34)
+- Diagnosis (formal run, 9 cases): of 72 reference requirements, 23 were extracted, 38 were in the passages the extractor saw but missed, 8 were never retrieved, 3 came from the title. Extraction, not retrieval, is the ceiling.
+- `agent/extraction_v2.py`: same DeepSeek call and output contract, new instructions: study-wide presentation rules whose stated scope covers the table (column structure, statistics lists, rounding, CI method, pooling) as `explicitly_applicable_study_rule`, prose row categories one claim each, conditional rules as `uncertain`.
+- Footnotes (enhanced mode): one note per SAP sentence (`sentence_of` expands the verbatim quote to its sentence) instead of concatenated fragments; KB `global_footnotes` add N / n / Events abbreviation notes with the population name.
+- `agent/e2e_experiment.py` + `notebooks/34_E2E_Full_Pipeline_Colab.ipynb`: fresh BGE retrieval, fresh DeepSeek calls in a new cache directory, validation v2, study profile, KB, judge with 2 repeat judgings. Judge reference extraction is reused from the formal cache when found (agent-independent).
+- Colab paths: notebooks look in `Colab Notebooks/agent/ultra` first, then `final presentation`; outputs go to `ultra/`.

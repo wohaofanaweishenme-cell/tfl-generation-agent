@@ -113,6 +113,24 @@ def phrase_stat_keys(text):
     return [k for rx, k in PHRASE_STATS if re.search(rx, t)]
 
 
+def sentence_of(claim, chunks):
+    """The whole SAP sentence around a claim's verbatim quote (falls back to the quote)."""
+    q = tidy(claim.get("exact_quote") or claim.get("value") or "")
+    text = next((c.get("text") for c in chunks if c.get("chunk_id") == claim.get("chunk_id")), None)
+    if not text or not q:
+        return q
+    flat = " ".join(str(text).split())
+    i = flat.find(q)
+    if i < 0:
+        return q
+    starts = [m.end() for m in re.finditer(r"(?:[.;:!?]\s+|^)(?=[A-Z(])", flat[:i + 1])]
+    start = max([s for s in starts if s <= i] or [0])
+    m = re.search(r"[.!?](?=\s+[A-Z(]|\s*$)", flat[i + len(q) - 1:])
+    end = i + len(q) - 1 + m.end() if m else len(flat)
+    sent = flat[start:end].strip()
+    return sent if len(sent) <= 260 else q
+
+
 def descriptive(text):
     return bool(DESCRIPTIVE_RE.search(tidy(text)))
 
@@ -229,15 +247,16 @@ def build_draft_spec(result, library, *, kb=None, enhanced=False, profile=None):
                 "status":"needs_review","note":"Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."}
 
     # Clinical convention defaults (only when a KB is supplied).
-    from tfl_agent.agent.convention_kb import (kb_rows, kb_footnotes, kb_total_default, kb_timepoint_rows,
+    from tfl_agent.agent.convention_kb import (kb_global_footnotes, kb_rows, kb_footnotes, kb_total_default, kb_timepoint_rows,
                                                kb_statistics, footnote_covered, DEFAULT_MARK)
     kb_entry, kb_basis = kb.match(tid, title) if kb is not None else (None, "kb_not_supplied")
     kb_used = []
     def default(path, value):
         issue(path, "Clinical convention default (not SAP evidence); confirm for this study.", "needs_review")
-        kb_used.append({"element_path": path, "value": value, "kb_entry": kb_entry["id"]})
+        eid = kb_entry["id"] if kb_entry is not None else "global_footnotes"
+        kb_used.append({"element_path": path, "value": value, "kb_entry": eid})
         return {"value": value, "source": "template_default", "status": "needs_review",
-                "note": "Clinical convention default from KB entry " + kb_entry["id"] + "; not SAP evidence."}
+                "note": "Clinical convention default from KB entry " + eid + "; not SAP evidence."}
 
     # A literal analysis-set suffix in the caller-provided target is title evidence only.
     # Enhanced mode needs a space before the dash, so 'Treatment-Emergent' is not a suffix.
@@ -578,10 +597,20 @@ def build_draft_spec(result, library, *, kb=None, enhanced=False, profile=None):
     # Render explicit candidate notes verbatim. Never construct analysis definitions
     # from placeholder syntax or transfer a preset's study-specific rule.
     footnotes=[]
+    seen_notes=set()
     for f in ("denominator","confidence_intervals","missing_data","analysis_methods","footnotes"):
         cs=select(f,350)
-        if cs:
-            text=("[CANDIDATE] " if enhanced else "[CANDIDATE: "+f.replace("_"," ")+"] ")+" | ".join(vals(cs))
+        if cs and enhanced:
+            # One readable note per SAP sentence (the verbatim quote), not a list of fragments.
+            for j,c in enumerate(cs):
+                q=sentence_of(c,result.get("source_chunks") or [])
+                if norm(q) in seen_notes or len(seen_notes)>=8:
+                    continue
+                seen_notes.add(norm(q))
+                q=q if len(q)<=220 else q[:217].rsplit(" ",1)[0]+"..."
+                footnotes.append({"id":f"E_{f}_{j}","marker":None,"text":bound(f"footnotes.{f}[{j}]","[CANDIDATE] "+q,[c])})
+        elif cs:
+            text="[CANDIDATE: "+f.replace("_"," ")+"] "+" | ".join(vals(cs))
             footnotes.append({"id":"E_"+f,"marker":None,"text":bound("footnotes."+f,text,cs)})
     defaults=[t for t in kb_footnotes(kb_entry,comparative=comparative) if not footnote_covered(t,claims)] if kb_entry else []
     for it in (profile or {}).get("coding") or []:
@@ -589,6 +618,13 @@ def build_draft_spec(result, library, *, kb=None, enhanced=False, profile=None):
         for key in ("MedDRA","WHO Drug"):
             if key.casefold() in it["label"].casefold() and re.search(r"\d",it["label"]):
                 defaults=[re.sub(re.escape(key)+r"(?: Dictionary)? version xx(?:\.x)?",it["label"],t) for t in defaults]
+    if kb is not None and enhanced:
+        # Abbreviation notes (N, n, Events) unless the SAP already defines them.
+        have=" ".join(str((f["text"] or {}).get("value") or "") for f in footnotes)
+        for t in kb_global_footnotes(kb,tid,(population or {}).get("value")):
+            if re.match(r"N =",t) and re.search(r"\bN\s*=",have):
+                continue
+            defaults.append(t)
     for i,t in enumerate(defaults,1):
         footnotes.append({"id":f"KB_{i}","marker":None,"text":dict(default(f"footnotes[KB_{i}]",t),value=DEFAULT_MARK+t)})
     for rule in template.get("skeleton",{}).get("footnotes",[]):

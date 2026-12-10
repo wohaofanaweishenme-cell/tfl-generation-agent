@@ -83,7 +83,7 @@ def extract_profiles(cases, corpus, caller, out):
     return profiles
 
 
-def run_arms(cases, results, baseline_generations, library, kb, reviewer, out, profiles=None):
+def run_arms(cases, results, baseline_generations, library, kb, reviewer, out, profiles=None, arms=None):
     """Generate B-E drafts from the same Agent results. A comes from ev.run_generation."""
     out = Path(out)
     profiles = profiles or {}
@@ -100,7 +100,7 @@ def run_arms(cases, results, baseline_generations, library, kb, reviewer, out, p
         ev.save(out / "Validation_v2" / cid / "Agent_Result_v2.json", v2)
         ev.save(out / "Validation_v2" / cid / "Validation_Report.json", rep)
     for arm, cfg in ARMS.items():
-        if arm == "A_baseline" or (cfg.get("profile") and not profiles):
+        if arm == "A_baseline" or (cfg.get("profile") and not profiles) or (arms and arm not in arms):
             continue
         gens[arm] = {}
         for c in cases:
@@ -174,6 +174,9 @@ def summarize(all_specs, all_shells, gen_rows, v2_reports, out):
         sp = [r for r in all_specs if r["ablation_arm"] == arm and r["field"] == "ALL" and r["arm"] == "retained"]
         row["retained_claim_precision"] = _macro(sp, "estimated_claim_precision")
         row["retained_reference_coverage"] = _macro(sp, "estimated_reference_coverage")
+        raw = [r for r in all_specs if r["ablation_arm"] == arm and r["field"] == "ALL" and r["arm"] == "raw"]
+        row["raw_reference_coverage"] = _macro(raw, "estimated_reference_coverage")
+        row["raw_claim_precision"] = _macro(raw, "estimated_claim_precision")
         g = [r for r in gen_rows if r.get("arm") == arm]
         row["kb_defaults_rendered"] = sum(r.get("kb_defaults") or 0 for r in g)
         row["evidence_bindings"] = sum(r.get("bindings") or 0 for r in g) if g else None

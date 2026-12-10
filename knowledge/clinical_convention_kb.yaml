@@ -58,6 +58,24 @@ global_conventions:
     strength: common
     sources: [FDA_STF_IG]
 
+# Abbreviation footnotes added to every table in enhanced mode (FDA ST&F / CDISC practice:
+# define N and n under the table). {population} is filled from the shell's population slot.
+global_footnotes:
+  - id: G_FN_BIG_N
+    text: "N = Number of participants in the {population}."
+    strength: standard
+    sources: [FDA_STF_IG]
+  - id: G_FN_SMALL_N
+    text: "n = Number of participants in the specified category."
+    strength: common
+    only_families: [TBL_VARIABLE_SUMMARY, TBL_CRITERION_COUNTS, TBL_RESPONSE_RATE, TBL_SHIFT_CROSSTAB]
+    sources: [FDA_STF_IG]
+  - id: G_FN_EVENTS
+    text: "n = Number of participants with at least one event; Events = number of events."
+    strength: common
+    only_families: [TBL_CODED_TERM_HIERARCHY]
+    sources: [FDA_STF_IG, VACCINE_SAP_EXAMPLE]
+
 entries:
 
   # ---------------------------------------------------------------- VARIABLE_SUMMARY

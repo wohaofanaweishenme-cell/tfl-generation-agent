@@ -143,3 +143,20 @@ def test_cross_family_match_drops_unrelated_presets():
     assert audit["convention_kb"]["match_basis"] == "cross_family_title_trigger"
     assert not any("respon" in x.lower() for x in items)
     assert any(x.startswith("[DEFAULT]") for x in items)
+
+
+def test_abbreviation_footnotes_and_sentence_notes():
+    from tfl_agent.agent.convention_kb import kb_global_footnotes
+    from tfl_agent.agent.draft_shell_generation import sentence_of
+    kb = load_convention_kb()
+    notes = kb_global_footnotes(kb, "TBL_VARIABLE_SUMMARY", "[DEFAULT] Safety Population")
+    assert notes[0] == "N = Number of participants in the Safety Population."
+    assert any(n.startswith("n = ") for n in notes)
+    long_def = "All participants who received the active vaccination or placebo, and for whom data exist"
+    assert "analysis population" in kb_global_footnotes(kb, "TBL_CODED_TERM_HIERARCHY", long_def)[0]
+    assert "Events" in kb_global_footnotes(kb, "TBL_CODED_TERM_HIERARCHY", "Safety Set")[1]
+    chunk = {"chunk_id": "c", "text": "Intro text. Qualitative variables will be described using\nfrequency and "
+             "percentage (referring to filled data). Next sentence."}
+    claim = {"chunk_id": "c", "exact_quote": "referring to filled data", "value": "filled data"}
+    assert sentence_of(claim, [chunk]) == ("Qualitative variables will be described using frequency and "
+                                           "percentage (referring to filled data).")
