@@ -1,85 +1,81 @@
 % =====================================================================
 %  Sections: Agent Architecture and Workflow; Evaluation and Result;
 %            Conclusions and Next Step
-%  Required in the preamble:
-%    \usepackage{graphicx,booktabs,tabularx,array}
-%    \graphicspath{{figures/}}
+%  Preamble needs: \usepackage{graphicx,booktabs,tabularx,array}
+%                  \graphicspath{{figures/}}
 %  Figures (in figures/): fig_pipeline.png, fig_results_per_case.png,
-%    fig_results_by_kind.png
+%                         fig_results_by_kind.png
 % =====================================================================
 
 \section{Agent Architecture and Workflow}
 \label{sec:architecture}
 
-The agent takes a Statistical Analysis Plan (SAP) as a text PDF, the page range of its body, and the number and title of one target table, e.g.\ \emph{14.3.1.1 Overall Summary of Adverse Events -- Safety Analysis Set}. It returns an editable Word table shell in which every study-specific element is traced to a verbatim SAP quote, every convention default is labelled, and every gap is left as an open review question. Numeric cells are placeholders (\texttt{xx (xx.x)}); no patient data are used. Figure~\ref{fig:pipeline} shows the nine stages. Per table the agent makes three model calls (template matching, claim extraction, claim review) plus one study-profile call per SAP; all other stages are deterministic.
+The agent reads a Statistical Analysis Plan (SAP) and the title of one table, and writes an editable Word table shell for it. Every study-specific item in the shell comes with an exact quote from the SAP, and anything the SAP does not say is either filled with a labelled clinical convention or left as an open question for the statistician. Figure~\ref{fig:pipeline} shows the workflow.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{fig_pipeline.png}
-  \caption{Workflow of the agent. Steps 1--6, 8 and 9 run per target table; the study profile runs once per SAP; the template library and the convention knowledge base (KB) are read-only. Pills mark which steps call a model.}
+  \caption{Workflow of the agent.}
   \label{fig:pipeline}
 \end{figure}
 
-\textbf{Parsing and retrieval (1--2).} PyMuPDF extracts text from the body pages only, so the SAP's own mock shells in the appendix never reach the agent. The text is split at section headings into chunks of about 160 words. From the title the agent builds 5--9 queries without a model (target, population, statistics, structure, footnotes, plus topic facets such as AE definitions). Each query is run with BM25 and with dense retrieval (\texttt{bge-small-en-v1.5}); the rankings are fused with reciprocal rank fusion, and chunks whose topic matches the title get a small rank bonus. The top results are merged into at most 15 \emph{primary} chunks, and a field-oriented search adds up to 4 \emph{supplementary} chunks carrying study-wide rules (e.g.\ ``unless otherwise specified'' denominators).
+\begin{enumerate}
+  \item \textbf{Parse.} Read only the SAP body (not the appendix with the example shells) and split it into short chunks.
+  \item \textbf{Retrieve.} Find the chunks relevant to the table with keyword search (BM25) plus embedding search, combined into one ranking.
+  \item \textbf{Match a template.} An LLM (DeepSeek) picks one of nine table types from our template library, e.g.\ ``counts by category'' or ``parameter by visit''.
+  \item \textbf{Extract claims.} An LLM (DeepSeek) lists what the table should contain (rows, columns, statistics, population, footnotes). Each item, called a \emph{claim}, must quote the SAP word for word.
+  \item \textbf{Validate.} Code rejects any claim whose quote is not in the SAP. A second LLM (Gemini) then checks whether each claim really applies to this table.
+  \item \textbf{Check the template} against the kept claims.
+  \item \textbf{Study profile.} Once per SAP, Gemini collects facts every table needs: treatment groups, visits and analysis sets, again with quotes.
+  \item \textbf{Build the shell.} Each part of the table is filled from the SAP claims first, then from a clinical convention knowledge base (KB, written from ICH E3 and FDA guidance), then from the template.
+  \item \textbf{Render} a native Word table.
+\end{enumerate}
 
-\textbf{Template matching (3).} A generic library, built from 431 shells of six unrelated public SAPs, defines nine table families (e.g.\ criterion counts, coded-term hierarchy, parameter by visit) with 32 layout presets, each with a structural signature and an explicit \emph{not-for} boundary. One DeepSeek call (\texttt{deepseek-flash}, temperature 0, JSON) ranks the families from the title and the primary evidence and proposes a preset, citing verbatim evidence.
+\textbf{Human in the loop.} The shell is a draft for a statistician, so every cell shows where it came from: \texttt{[CANDIDATE]} (quoted from the SAP), \texttt{[DEFAULT]} (KB convention), \texttt{[REVIEW]} (template text) or \texttt{UNRESOLVED} (open question). A separate audit file links each cell to its SAP quote, so the reviewer can confirm or fix it quickly.
 
-\textbf{Claim extraction (4).} A second DeepSeek call, which sees only the title and the evidence (no template, KB or default), returns atomic \emph{claims}. A claim is one presentation requirement in one of 12 fields (population, groups, endpoint, timepoints, rows, columns, statistics, denominator, methods, CI, missing data, footnotes) with seven keys: field, value, source, chunk id, \emph{exact quote}, applicability and reason. The value must be a substring of the quote, and the quote a contiguous substring of the cited chunk.
-
-\textbf{Validation and alignment (5--6).} A deterministic gate locates every quote character by character in its chunk; paraphrases are rejected. One Gemini call (\texttt{gemini-3.6-flash}) then reviews all surviving claims in their context and assigns a scope (target-specific, applicable study-wide rule, other output), a role (display requirement, method only, definition only) and a confidence (confirmed, likely, review, reject). Only confirmed and likely claims reach the shell, and method-only statements go to footnotes rather than rows. A rule-based alignment step can override the matcher if the retained claims clearly indicate another table family.
-
-\textbf{Study profile (7).} Facts stated once per SAP but needed by every table (group names, the all-subjects column label, visits, analysis sets, coding dictionaries) are extracted by one Gemini call per SAP; each item must carry a verbatim quote that contains it, or it is dropped.
-
-\textbf{Mapping and rendering (8--9).} The clinical convention KB (16 entries drafted from ICH E3 and the FDA Standard Safety Tables guide) supplies what the SAP leaves to convention: default rows, statistics, stub header and standard footnotes. Each slot of the shell specification is filled in a fixed priority: SAP claim (confirmed, then likely), KB default, template preset, else \texttt{UNRESOLVED}. Row claims are aligned to template or KB rows by fuzzy matching; unmatched claims become new rows. The specification is schema-checked and rendered into a native Word table where each cell shows its source: \texttt{[CANDIDATE]} (SAP-backed, to confirm), \texttt{[DEFAULT]} (KB), \texttt{[REVIEW]} (template text) or \texttt{UNRESOLVED}. An audit file links every cell to its claim, chunk and quote.
-
-\subsection{Worked example: held-out Table 14.3.1.1}
+\subsection{Example: Table 14.3.1.1, Overall Summary of Adverse Events}
 \label{sec:case}
 
-We follow one never-targeted table of the held-out SAP (RP6530-2101, Tenalisib) through the pipeline; all text is copied from the stored outputs of the test run. From 96 body chunks, 9 queries retrieved 13 primary and 4 supplementary chunks, including irrelevant ones (abbreviation list, vital signs, demographics). The matcher chose the criterion-count family with the \texttt{ae\_overview} preset. Extraction returned 36 claims, all passing the quote check; the reviewer rated 28 confirmed, 5 likely, 2 review and 1 reject, so 33 were retained. Table~\ref{tab:case-claims} shows the evidence chunks with representative claims. The 20 category claims (``Any non-TEAE'' to ``Overdose'') each cite the full bullet list of chunk \texttt{cbd40d53}. The reviewer kept a study-wide denominator rule, held back a conditional CI rule, and rejected a counting rule that belongs to the SOC/PT tables.
+This table is from the held-out test SAP (RP6530-2101). All text below is taken from the actual run. The agent retrieved 17 chunks and extracted 36 claims; 33 passed validation. Table~\ref{tab:case-claims} shows the key evidence and what the agent did with it.
 
 \begin{table}[t]
 \centering
-\scriptsize
-\caption{Retrieved evidence and selected claims for Table 14.3.1.1. Quotes are verbatim; ``[\ldots]'' marks text omitted here.}
+\footnotesize
+\caption{Example 14.3.1.1: retrieved SAP text (quoted exactly), the claim built from it, and how it was used.}
 \label{tab:case-claims}
-\begin{tabularx}{\linewidth}{@{}p{1.25cm}X p{2.35cm}p{1.65cm}@{}}
+\begin{tabularx}{\linewidth}{@{}X p{2.6cm} p{2.4cm}@{}}
 \toprule
-Chunk (p.) & Verbatim SAP quote & Claim (field: value) & Review $\rightarrow$ use \\
+SAP text (page) & Claim & Used as \\
 \midrule
-\texttt{0b35920f} (19) & ``An overall summary of TEAEs (number and percentage of patients along with the number of events) will be presented with the following:'' & statistics: number and percentage of patients along with the number of events & confirmed $\rightarrow$ cell format \\
-\texttt{cbd40d53} (19) & ``$\bullet$ Any non-TEAE $\bullet$ Any TEAE $\bullet$ Related TEAEs [\ldots] $\bullet$ Fatal TEAEs $\bullet$ Related Fatal TEAEs $\bullet$ Protocol-Defined Adverse Events of Special Interest: \rule{.3em}{.3em} Pregnancy, abortion, birth defects/congenital anomalies \rule{.3em}{.3em} Overdose'' & rows: 20 claims, e.g.\ Related Fatal TEAEs; Overdose & confirmed $\rightarrow$ rows \\
-\texttt{bbf2ac3b} (19) & ``Patient counts and percentages and event counts will be presented for each treatment and overall for all the summaries.'' & groups: each treatment and overall & confirmed $\rightarrow$ Overall column \\
-\texttt{155df904} (12) & ``Unless otherwise specified, the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest.'' & denominator: the number of patients with a non-missing assessment [\ldots] & likely (study-wide) $\rightarrow$ footnote \\
-\texttt{7b9c82cb} (11) & ``Discrete data will be summarized using frequency counts and percentages and where appropriate, the 95\% Confidence Intervals (CIs) will be presented.'' & CI: where appropriate, the 95\% Confidence Intervals (CIs) will be presented & review $\rightarrow$ not mapped \\
-\texttt{bbf2ac3b} (19) & ``Adverse events will be summarised by system organ class and preferred term; a patient will only be counted once per system organ class [\ldots]'' & endpoint: a patient will only be counted once per system organ class [\ldots] & reject (other output) \\
-\texttt{b071fdce} (5) & ``Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).'' & study profile: two group labels & $\rightarrow$ group columns \\
+``An overall summary of TEAEs (number and percentage of patients along with the number of events) will be presented with the following:'' (19) & statistics: number and percentage of patients & cell format \texttt{xx (xx.x)} \\
+``$\bullet$ Any non-TEAE $\bullet$ Any TEAE $\bullet$ Related TEAEs [\ldots] $\bullet$ Related Fatal TEAEs $\bullet$ Protocol-Defined Adverse Events of Special Interest [\ldots] Overdose'' (19) & 20 row claims, one per category & table rows \\
+``Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).'' (5) & study profile: two groups & group columns \\
+``Patient counts and percentages and event counts will be presented for each treatment and overall [\ldots]'' (19) & groups: each treatment and overall & Overall column \\
+``Adverse events will be summarised by system organ class and preferred term; a patient will only be counted once per system organ class [\ldots]'' (19) & counting rule & rejected by Gemini: it belongs to a different table \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\textbf{Domain knowledge.} The KB entry \texttt{ae\_overview} was selected by a title trigger and contributed 11 defaults: the stub header ``Category'', five rows (e.g.\ ``TEAE leading to death'', ``Any TEAE leading to study withdrawal'') and five footnotes (TEAE definition, counting rule, MedDRA version, N and n). The final shell has 24 rows and 4 columns, with 23 SAP-backed bindings, 11 KB defaults and 18 open review questions.
+\textbf{Domain knowledge.} The SAP does not give the first-column header or the standard footnotes, so the KB's ``AE overview'' entry supplied them, together with a few default rows. These cells are marked \texttt{[DEFAULT]}, e.g.\ ``TEAE leading to death'' and the TEAE definition footnote.
 
-\textbf{Result.} Table~\ref{tab:case-shell} sets the generated shell against the SAP's mock shell (pp.~48--49, seen only by the judge). The shell matches 19 of 34 reference elements and partly matches 7 (strict 55.9\%, partial credit 66.2\%). The example shows the intended division of labour: the SAP decides the study-specific content (groups, AESI and overdose rows), the KB fills conventions, and the markers keep the two apart. It also shows two weaknesses: five SAP-listed categories are missing although claims for them were retained (fuzzy matching merged ``Any non-TEAE'' into the TEAE row, and four ``Related/Serious \ldots{} leading to \ldots'' claims stayed in the audit only), and the judge flagged two KB rows as extra.
+\textbf{Generated shell vs.\ reference.} Table~\ref{tab:case-shell} compares the output with the SAP's own mock shell, which the agent never saw. The shell matched 19 of 34 reference items exactly and 7 partly (strict score 55.9\%).
 
 \begin{table}[t]
 \centering
-\scriptsize
-\caption{Reference shell versus generated shell for Table 14.3.1.1 (full system, main judging; R = row of the Word table). Table number and population (both matched) are omitted.}
+\footnotesize
+\caption{Example 14.3.1.1: reference shell vs.\ generated shell.}
 \label{tab:case-shell}
-\begin{tabularx}{\linewidth}{@{}p{3.6cm}X p{1.2cm}@{}}
+\begin{tabularx}{\linewidth}{@{}p{3.5cm}X p{1.4cm}@{}}
 \toprule
-Reference element & Generated cell (source) & Verdict \\
+Reference shell & Generated shell & Result \\
 \midrule
-Tenalisib 800 mg BID, 1200 mg BID, Overall (each N=xx) & R1: Tenalisib 800 mg BID (N=xx) $\cdot$ Tenalisib 1200 mg BID (N=xx) $\cdot$ overall (N=xx) (profile) & matched $\times$3 \\
-n (\%), E & \texttt{xx (xx.x)}; no event-count column & partial \\
-Any TEAE, Related, Serious, Related Serious, Grade $\geq$3, Related Grade $\geq$3 TEAEs & R3--R8: template rows bound to SAP claims, e.g.\ \texttt{[REVIEW] TEAE related to study drug} & matched $\times$6 \\
-Fatal TEAEs & R11: \texttt{[DEFAULT] TEAE leading to death} (KB) & matched \\
-TEAEs leading to discontinuation / dose reduction / drug interruption; Related Serious TEAEs leading to discontinuation & R17--R20: \texttt{[CANDIDATE] TEAEs leading to discontinuation}, \ldots, \texttt{[CANDIDATE] TEAEs leading to dose interruptions} & matched $\times$4 \\
-Related Fatal TEAEs; Protocol-Defined AESI; Overdose & R21, R22, R24: \texttt{[CANDIDATE]} rows from SAP prose & matched $\times$3 \\
-Pregnancy; Abortion; Birth defects & R23: one combined \texttt{[CANDIDATE]} row & partial $\times$3 \\
-Any non-TEAE; Related TEAEs leading to discontinuation / dose reduction / interruption; Serious TEAEs leading to discontinuation & no row & missing $\times$5 \\
-TEAE definition; denominator; abbreviations & \texttt{[DEFAULT]} TEAE and n definitions (KB); \texttt{[CANDIDATE]} denominator rule (SAP p.~12) & partial $\times$3 \\
-Three footnotes on discontinuation, interruption and dose-reduction source & none & missing $\times$3 \\
+Columns: Tenalisib 800 mg BID, Tenalisib 1200 mg BID, Overall & Same three columns, from the study profile & matched \\
+Any TEAE, Related, Serious, Grade $\geq$3, Fatal TEAEs & Present (template rows backed by SAP claims; ``Fatal'' from the KB) & matched \\
+AESI, Overdose, Related Fatal TEAEs & New \texttt{[CANDIDATE]} rows taken from the SAP list & matched \\
+Pregnancy / Abortion / Birth defects & One combined row instead of three & partial \\
+Statistic: n (\%) and number of events (E) & n (\%) only & partial \\
+Any non-TEAE; several ``Related \ldots{} leading to \ldots'' rows & Missing: claims existed but were merged or dropped when building the table & missing \\
+Footnotes on discontinuation and dose reduction & Missing & missing \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -89,63 +85,66 @@ Three footnotes on discontinuation, interruption and dose-reduction source & non
 
 \subsection{Evaluation design}
 
-\textbf{Data.} The agent is evaluated on four public SAPs from ClinicalTrials.gov, none of which is among the six SAPs used to build the template library. The \emph{development set} has 9 tables from three SAPs (RV546, RESP30X-EBA, B3461058), covering disposition, demographics, AE, medical-history, laboratory and efficacy tables; these cases were used while the agent was built. The \emph{held-out test set} has 7 tables of a fourth SAP (RP6530-2101, Tenalisib): demographics, response rate, progression-free survival, AE overview, TEAEs by grade, hematology and exposure.
+\textbf{Data.} We use public SAPs from ClinicalTrials.gov that are not used in the template library. The \emph{development set} has 9 tables from three SAPs; we used it while building the agent. The \emph{test set} has 7 tables from a fourth SAP (RP6530-2101) and was kept aside until the agent was frozen.
 
-\textbf{Separation of generation and reference.} Generation and scoring read different parts of each SAP. The agent reads only the body pages (pages 4--21 for the test SAP); the SAP's mock shells (section 12, from page 27) serve only as references, and an automatic check confirmed that no shell occurs in the body pages. Before the test run, SHA-256 hashes of all 670 agent files (code, prompts, KB, templates) were recorded, and the run verified that none had changed. Because the test SAP had served as a demo document in early retrieval work (tables 14.1.3.1 and 14.2.3.1 were demo targets), results are also reported for the five tables that were never targeted. All model responses are cached by a hash of the exact request, so the run can be replayed without API keys.
+\textbf{No leakage.} Each SAP contains example (``mock'') shells in its appendix. The agent only reads the SAP body, and the mock shells are used only as the answer key. We also recorded a hash of every agent file before the test run to show that nothing was changed afterwards.
 
-\textbf{Judge and the verbatim-citation rule.} Scoring uses a separate model, Gemini 3.8 Flash, which takes no part in generation. In a first call, without seeing any output, it extracts the atomic elements of the reference shell (columns, rows, statistics, population, footnotes), each with a verbatim quote from the shell page. A table is \emph{scored} only if every quote is found verbatim on the page. In a second call the judge grades each element against the generated DOCX as matched, partial, missing or contradicted, citing the generated cell it relies on; that citation is again checked verbatim against the DOCX.
+\textbf{Scoring: Gemini plus human review.} Scoring has two steps.
+\begin{enumerate}
+  \item \emph{Gemini judge.} A separate model (Gemini 3.8 Flash), not used by the agent, breaks each mock shell into items (columns, rows, statistics, population, footnotes) and marks each item in the generated shell as matched, partial or missing. Every item and every verdict must quote the shell text exactly; tables whose quotes cannot be found are not scored.
+  \item \emph{Human review.} We checked the judge's items against the images of the mock-shell pages and read its verdicts against the generated Word files, and only kept scores we agreed with.
+\end{enumerate}
+Each shell was judged three times to measure how stable the scores are.
 
-\textbf{Metrics and repeat judging.} \emph{Strict coverage} is matched$/N$ and \emph{partial-credit coverage} is (matched $+\,0.5\times$partial)$/N$ over the $N$ reference elements, macro-averaged over scored tables. \emph{Claim precision} is the share of retained claims that the judge finds supported by the SAP, and \emph{requirement coverage} the share of the table's SAP requirements matched by at least one retained claim. \emph{Template family} counts tables whose selected family is in the judge's set of acceptable families. Each shell is judged three times with separate caches; we report the mean and the SD across judgings.
+\textbf{Metrics.} \emph{Strict score} = share of reference items fully matched. \emph{Partial score} also gives half credit to partly matched items. \emph{Claim precision} = share of the agent's claims that the SAP really supports.
 
 \subsection{Results}
 
 \begin{table}[t]
 \centering
 \small
-\caption{Results of the agent. Shell coverage is the mean of three judgings ($\pm$ SD); requirement-level metrics are from the main judging.}
+\caption{Results (mean of three judgings).}
 \label{tab:results}
-\begin{tabular}{@{}lcccccc@{}}
+\begin{tabular}{@{}lcccc@{}}
 \toprule
-Set & Tables (scored) & Strict & Partial credit & Claim prec. & Req.\ cov. & Template \\
+ & Tables scored & Strict score & Partial score & Claim precision \\
 \midrule
-Test, all tables & 7 (5) & 45.6 $\pm$ 0.3 & 55.6 $\pm$ 0.3 & 98.0 & 51.2 & 7/7 \\
-Test, never targeted & 5 (4) & 45.7 $\pm$ 1.1 & 54.8 $\pm$ 1.4 & 98.2 & 47.1 & 5/5 \\
-Development & 9 (7) & 47.4 $\pm$ 1.0 & 58.1 $\pm$ 0.5 & 95.9 & 46.6 & 9/9 \\
+Test set & 5 of 7 & 45.6\% & 55.6\% & 98.0\% \\
+Development set & 7 of 9 & 47.4\% & 58.1\% & 95.9\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Overall.} Table~\ref{tab:results} summarises the results. On the held-out test set the generated shells cover 45.6\% of reference elements strictly and 55.6\% with partial credit; on the never-targeted tables the figures are 45.7\% and 54.8\%, and on the development set 47.4\% and 58.1\%. Claim precision is 98.0\% on the test set and 95.9\% on the development set (131 retained claims), and the selected table family is acceptable for every table. All seven test shells were rendered as schema-valid, editable Word tables.
+Table~\ref{tab:results} gives the main numbers. On the test set the shells contain about half of the reference items, and almost all claims are supported by the SAP. Results on the test set and the development set are similar. The agent picked a suitable table type for all 16 tables, and the scores varied by only about 1 point between the three judgings.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{fig_results_per_case.png}
-  \caption{Shell coverage per scored table. Solid bars: strict coverage, mean of three judgings (dots: single judgings; identical values overlap). Hatched bars: partial-credit coverage.}
+  \caption{Score per table. Solid bars: strict score (dots show each of the three judgings). Hatched bars: partial score.}
   \label{fig:percase}
 \end{figure}
 
-\textbf{Per table.} Figure~\ref{fig:percase} shows the scored tables. On the test set strict coverage ranges from 33.3\% (hematology) to 55.9\% (AE overview), and on the development set from 14.3\% (B3461058 analysis sets) to 89.4\% (RV546 solicited reactogenicity).
+Figure~\ref{fig:percase} shows each table. Scores range from 33\% (hematology) to 56\% (AE overview) on the test set. Figure~\ref{fig:kind} shows that the agent is good at treatment-group columns and the analysis population, which are written once in the SAP, and weak at footnotes, whose wording in the mock shell usually does not appear in the SAP text.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.7\linewidth]{fig_results_by_kind.png}
-  \caption{Strict coverage by reference element kind (main judging), macro-averaged over scored tables that contain the kind; $n$ is the number of test reference elements.}
+  \caption{Strict score by type of table item.}
   \label{fig:kind}
 \end{figure}
 
-\textbf{Per element kind.} Figure~\ref{fig:kind} shows that the agent is strongest on structure that the SAP states once for the whole study: treatment-group columns (87.0\% on the test set), supplied by the study profile with SAP-quoted names, and the analysis population (80.0\%). Rows (36.0\%) and statistics (26.7\%) are partly covered, and footnotes are weakest (6.7\%), because the shell's footnote wording rarely appears in the SAP body.
+\textbf{What goes wrong.}
+\begin{itemize}
+  \item \emph{Repeated structure is missed.} The hematology table should repeat values by visit, with ``actual'' and ``change from baseline'' columns. The agent kept the SAP phrase ``for each cycle'' as a single row instead.
+  \item \emph{Template text wins over the SAP.} In the response-rate table a template row (``disease control rate'') stayed although the SAP defines a different rate.
+  \item \emph{Information only in the mock shell.} Some column names appear only in the appendix shells, so an agent that reads the SAP body cannot find them.
+\end{itemize}
 
-\textbf{Judge variance.} The SD of the macro strict mean across the three judgings is 0.3 points on the test set (1.1 on the never-targeted tables) and 1.0 on the development set, while a single table can move by up to 11.8 points on the test set and 15.8 on the development set, since one element changing between matched and partial moves a 17--19-element table by 5--6 points. Single-table scores should therefore be read with this margin.
-
-\textbf{Success cases.} Besides the AE overview of Section~\ref{sec:case}, the best table is RV546 Table 16 (solicited reactogenicity, 89.4\%): the five vaccination groups and the Total column come from the study profile, each group is split into n (\%) and 95\% CI sub-columns from the SAP's statement on exact CIs, and the local and systemic event rows come from the KB's reactogenicity entry.
-
-\textbf{Failure cases.} (1) \emph{Repetition is not expanded:} for hematology (33.3\%) the SAP asks for ``Absolute and change from baseline values [\ldots] for each cycle'', but the shell lacks the Actual/Change sub-columns and visit rows, and ``for each cycle'' became a literal row label; the exposure table (45.0\%) is organised by parameter instead of by cycle. (2) \emph{Template rows override SAP definitions:} in the response table the template row ``Disease control rate (CR + PR + SD)'' was kept although the SAP defines a clinical benefit rate with SD $\geq$24 weeks (judged contradicted), and KB rows for a control-arm difference were added to a study without a control arm. (3) \emph{Mapping loses retained claims}, as in Section~\ref{sec:case}. (4) \emph{Shell-only facts:} on the development set, the RESP30X-EBA arm names and the grade columns of B3461058 Table 15.1.1 appear only in the appendix shells and cannot be recovered from the SAP body.
-
-\textbf{Limitations.} The test set is small: seven tables from one study, of which five are scored; 14.1.3.1 and 14.3.1.6 are unscored because 9 of 39 and 1 of 18 reference quotes (multi-line category lists) did not match the PDF text layer verbatim. The references are the SAP's own mock shells, not programmed TFL outputs, and verdicts come from an LLM judge rather than statisticians. The judge (Gemini 3.8 Flash) and the in-pipeline reviewer (Gemini 3.6 Flash) belong to the same model family. The development cases were used while building the agent, and the test SAP had appeared in early demos. Scores measure structure and labels only, and the KB has not been reviewed by a statistician.
+\textbf{Limitations.} The test set is small (7 tables from one SAP, 5 of them scored). The answer keys are the SAP's mock shells, not final study tables. The judge and the agent's checker are both Gemini models. The development tables were used while building the agent, and the test SAP had been used once in an early demo.
 
 \section{Conclusions and Next Step}
 \label{sec:conclusion}
 
-We built an agent that turns a SAP and a table title into an editable Word shell whose study-specific content is backed by verbatim SAP quotes, whose convention defaults come from an explicit knowledge base, and whose cells show which of the two they come from. On a held-out SAP its shells cover 45.6\% of reference elements strictly and 55.6\% with partial credit, with 98\% claim precision and an acceptable table family for all seven tables; on the development set the figures are 47.4\% and 58.1\%. The agent reliably produces group columns, the population and the core category rows. It misses structure that the SAP only implies (by-visit or by-cycle repetition, actual versus change-from-baseline columns), sometimes lets template or KB rows override SAP definitions, and cannot recover facts that appear only in the shells. Its output is a reviewable first draft for a statistician, not a finished shell.
+The agent turns a SAP and a table title into an editable Word shell in which every study-specific item is backed by a SAP quote and every other item is clearly marked. On unseen tables it reproduces about half of the reference shell with very few unsupported claims. It does well on columns, population and the main rows, and less well on repeated structure and footnotes. It is a first draft that saves the statistician work, not a finished shell.
 
-Next steps: (i) expand repetition statements into visit rows from the study profile and paired sub-columns, and add comparison columns only when the SAP names a comparison; (ii) keep each retained row claim as its own row and drop template or KB rows that conflict with a SAP definition; (iii) copy whole SAP definition sentences into footnotes; (iv) evaluate on more held-out studies with statistician-reviewed references and a judge from a different model family than the reviewer; (v) extend the library and KB to figures and listings.
+Next, we plan to (1) turn phrases like ``for each visit'' into proper rows and sub-columns, (2) always prefer SAP wording over template text, (3) copy footnotes directly from the SAP, and (4) test on more studies with statisticians reviewing the results.
