@@ -1,0 +1,1516 @@
+{
+  "version": "draft-shell-v1",
+  "status": "unconfirmed_draft",
+  "tfl_id": "14.2.3.1",
+  "sap_sha256": "01700c9d98314e587c49b1123a232b585c17b0046d0e27eefaadd7b0add9fe2a",
+  "template_id": "TBL_TIME_TO_EVENT",
+  "layout_preset": "event_time_summary",
+  "preset_basis": "agent_proposed_unconfirmed",
+  "matching_protocol_valid": true,
+  "source_claims": [
+    {
+      "request_id": "b437cc57fd846af7a5a74a03582e4fef68669d8851a89767d1e29b5dbb6eeae8",
+      "claim_index": 0,
+      "raw_claim": {
+        "field": "endpoint",
+        "value": "Progression Free Survival (PFS)",
+        "source": "sap",
+        "chunk_id": "chunk:58e8dec8ba6cffe5e121",
+        "exact_quote": "• Progression Free Survival (PFS): It is defined as time from the first dose of study drug to documented disease progression or death due to any cause.",
+        "applicability": "target_specific",
+        "reason": "Defines the PFS endpoint summarized in this table."
+      },
+      "field": "endpoint",
+      "value": "Progression Free Survival (PFS)",
+      "source": "sap",
+      "chunk_id": "chunk:58e8dec8ba6cffe5e121",
+      "exact_quote": "• Progression Free Survival (PFS): It is defined as time from the first dose of study drug to documented disease progression or death due to any cause.",
+      "applicability": "target_specific",
+      "reason": "Defines the PFS endpoint summarized in this table.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p17:b5",
+          "page": 17,
+          "start": 0,
+          "end": 151
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "definition_only",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Defines Progression Free Survival endpoint definition."
+    },
+    {
+      "request_id": "b437cc57fd846af7a5a74a03582e4fef68669d8851a89767d1e29b5dbb6eeae8",
+      "claim_index": 1,
+      "raw_claim": {
+        "field": "endpoint",
+        "value": "PFS is measured from the time of first dose of study drug to radiographic (or tumour marker as applicable) documentation of disease progression or death due to any cause",
+        "source": "sap",
+        "chunk_id": "chunk:58e8dec8ba6cffe5e121",
+        "exact_quote": "PFS is measured from the time of first dose of study drug to radiographic (or tumour marker as applicable) documentation of disease progression or death due to any cause.",
+        "applicability": "target_specific",
+        "reason": "Specifies measurement start and event definition for PFS."
+      },
+      "field": "endpoint",
+      "value": "PFS is measured from the time of first dose of study drug to radiographic (or tumour marker as applicable) documentation of disease progression or death due to any cause",
+      "source": "sap",
+      "chunk_id": "chunk:58e8dec8ba6cffe5e121",
+      "exact_quote": "PFS is measured from the time of first dose of study drug to radiographic (or tumour marker as applicable) documentation of disease progression or death due to any cause.",
+      "applicability": "target_specific",
+      "reason": "Specifies measurement start and event definition for PFS.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p17:b5",
+          "page": 17,
+          "start": 152,
+          "end": 322
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "method_only",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Describes measurement method and censoring definition for PFS."
+    },
+    {
+      "request_id": "b437cc57fd846af7a5a74a03582e4fef68669d8851a89767d1e29b5dbb6eeae8",
+      "claim_index": 2,
+      "raw_claim": {
+        "field": "analysis_methods",
+        "value": "analyzed via Kaplan-Meier methodology",
+        "source": "sap",
+        "chunk_id": "chunk:58e8dec8ba6cffe5e121",
+        "exact_quote": "This variable will be analyzed via Kaplan-Meier methodology and displayed graphically for each treatment group and overall.",
+        "applicability": "target_specific",
+        "reason": "States the analysis method for PFS."
+      },
+      "field": "analysis_methods",
+      "value": "analyzed via Kaplan-Meier methodology",
+      "source": "sap",
+      "chunk_id": "chunk:58e8dec8ba6cffe5e121",
+      "exact_quote": "This variable will be analyzed via Kaplan-Meier methodology and displayed graphically for each treatment group and overall.",
+      "applicability": "target_specific",
+      "reason": "States the analysis method for PFS.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p17:b5",
+          "page": 17,
+          "start": 549,
+          "end": 672
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "method_only",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Specifies Kaplan-Meier methodology used for analyzing PFS."
+    },
+    {
+      "request_id": "b437cc57fd846af7a5a74a03582e4fef68669d8851a89767d1e29b5dbb6eeae8",
+      "claim_index": 3,
+      "raw_claim": {
+        "field": "statistics",
+        "value": "The Q1, median and Q3 PFS time will be provided",
+        "source": "sap",
+        "chunk_id": "chunk:58e8dec8ba6cffe5e121",
+        "exact_quote": "The Q1, median and Q3 PFS time will be provided.",
+        "applicability": "target_specific",
+        "reason": "Lists the PFS time statistics to present."
+      },
+      "field": "statistics",
+      "value": "The Q1, median and Q3 PFS time will be provided",
+      "source": "sap",
+      "chunk_id": "chunk:58e8dec8ba6cffe5e121",
+      "exact_quote": "The Q1, median and Q3 PFS time will be provided.",
+      "applicability": "target_specific",
+      "reason": "Lists the PFS time statistics to present.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p17:b6",
+          "page": 17,
+          "start": 2,
+          "end": 50
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Explicitly specifies Q1, median, and Q3 PFS time summary rows for this table."
+    },
+    {
+      "request_id": "b437cc57fd846af7a5a74a03582e4fef68669d8851a89767d1e29b5dbb6eeae8",
+      "claim_index": 4,
+      "raw_claim": {
+        "field": "confidence_intervals",
+        "value": "The 95% CI for the Q1, median, and Q3 PFS time will be presented",
+        "source": "sap",
+        "chunk_id": "chunk:58e8dec8ba6cffe5e121",
+        "exact_quote": "The 95% CI for the Q1, median, and Q3 PFS time will be presented for each treatment group and metastasis group using Brookmeyer-Crowley method.",
+        "applicability": "target_specific",
+        "reason": "Specifies CI level and method for PFS quantiles."
+      },
+      "field": "confidence_intervals",
+      "value": "The 95% CI for the Q1, median, and Q3 PFS time will be presented",
+      "source": "sap",
+      "chunk_id": "chunk:58e8dec8ba6cffe5e121",
+      "exact_quote": "The 95% CI for the Q1, median, and Q3 PFS time will be presented for each treatment group and metastasis group using Brookmeyer-Crowley method.",
+      "applicability": "target_specific",
+      "reason": "Specifies CI level and method for PFS quantiles.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p17:b6",
+          "page": 17,
+          "start": 51,
+          "end": 194
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Specifies 95% CIs for Q1, median, and Q3 PFS time to be presented."
+    },
+    {
+      "request_id": "b437cc57fd846af7a5a74a03582e4fef68669d8851a89767d1e29b5dbb6eeae8",
+      "claim_index": 5,
+      "raw_claim": {
+        "field": "treatment_groups",
+        "value": "for each treatment group and metastasis group",
+        "source": "sap",
+        "chunk_id": "chunk:58e8dec8ba6cffe5e121",
+        "exact_quote": "The 95% CI for the Q1, median, and Q3 PFS time will be presented for each treatment group and metastasis group using Brookmeyer-Crowley method.",
+        "applicability": "target_specific",
+        "reason": "States grouping for PFS quantile presentation."
+      },
+      "field": "treatment_groups",
+      "value": "for each treatment group and metastasis group",
+      "source": "sap",
+      "chunk_id": "chunk:58e8dec8ba6cffe5e121",
+      "exact_quote": "The 95% CI for the Q1, median, and Q3 PFS time will be presented for each treatment group and metastasis group using Brookmeyer-Crowley method.",
+      "applicability": "target_specific",
+      "reason": "States grouping for PFS quantile presentation.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p17:b6",
+          "page": 17,
+          "start": 51,
+          "end": 194
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Specifies presentation by treatment group and metastasis group."
+    },
+    {
+      "request_id": "b437cc57fd846af7a5a74a03582e4fef68669d8851a89767d1e29b5dbb6eeae8",
+      "claim_index": 6,
+      "raw_claim": {
+        "field": "statistics",
+        "value": "The number and % of patients with disease progressive events (further divided into progression or death) will be provided",
+        "source": "sap",
+        "chunk_id": "chunk:fe2775bf1aad32a967c9",
+        "exact_quote": "• The number and % of patients with disease progressive events (further divided into progression or death) will be provided.",
+        "applicability": "target_specific",
+        "reason": "Specifies event counts and percentages for PFS."
+      },
+      "field": "statistics",
+      "value": "The number and % of patients with disease progressive events (further divided into progression or death) will be provided",
+      "source": "sap",
+      "chunk_id": "chunk:fe2775bf1aad32a967c9",
+      "exact_quote": "• The number and % of patients with disease progressive events (further divided into progression or death) will be provided.",
+      "applicability": "target_specific",
+      "reason": "Specifies event counts and percentages for PFS.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p17:b7",
+          "page": 17,
+          "start": 0,
+          "end": 124
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Specifies summary of counts and percentages of patients with disease progressive events."
+    },
+    {
+      "request_id": "b437cc57fd846af7a5a74a03582e4fef68669d8851a89767d1e29b5dbb6eeae8",
+      "claim_index": 7,
+      "raw_claim": {
+        "field": "row_requirements",
+        "value": "further divided into progression or death",
+        "source": "sap",
+        "chunk_id": "chunk:fe2775bf1aad32a967c9",
+        "exact_quote": "• The number and % of patients with disease progressive events (further divided into progression or death) will be provided.",
+        "applicability": "target_specific",
+        "reason": "Describes row subdivision of progressive events."
+      },
+      "field": "row_requirements",
+      "value": "further divided into progression or death",
+      "source": "sap",
+      "chunk_id": "chunk:fe2775bf1aad32a967c9",
+      "exact_quote": "• The number and % of patients with disease progressive events (further divided into progression or death) will be provided.",
+      "applicability": "target_specific",
+      "reason": "Describes row subdivision of progressive events.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p17:b7",
+          "page": 17,
+          "start": 0,
+          "end": 124
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Specifies breakdown rows for disease progression or death."
+    },
+    {
+      "request_id": "b437cc57fd846af7a5a74a03582e4fef68669d8851a89767d1e29b5dbb6eeae8",
+      "claim_index": 8,
+      "raw_claim": {
+        "field": "statistics",
+        "value": "The number and % of patients censored (further divided by reasons for censoring) will be provided",
+        "source": "sap",
+        "chunk_id": "chunk:fe2775bf1aad32a967c9",
+        "exact_quote": "• The number and % of patients censored (further divided by reasons for censoring) will be provided.",
+        "applicability": "target_specific",
+        "reason": "Specifies censoring counts and percentages for PFS."
+      },
+      "field": "statistics",
+      "value": "The number and % of patients censored (further divided by reasons for censoring) will be provided",
+      "source": "sap",
+      "chunk_id": "chunk:fe2775bf1aad32a967c9",
+      "exact_quote": "• The number and % of patients censored (further divided by reasons for censoring) will be provided.",
+      "applicability": "target_specific",
+      "reason": "Specifies censoring counts and percentages for PFS.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p17:b8",
+          "page": 17,
+          "start": 0,
+          "end": 100
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Specifies count and percentage of censored patients."
+    },
+    {
+      "request_id": "b437cc57fd846af7a5a74a03582e4fef68669d8851a89767d1e29b5dbb6eeae8",
+      "claim_index": 9,
+      "raw_claim": {
+        "field": "row_requirements",
+        "value": "further divided by reasons for censoring",
+        "source": "sap",
+        "chunk_id": "chunk:fe2775bf1aad32a967c9",
+        "exact_quote": "• The number and % of patients censored (further divided by reasons for censoring) will be provided.",
+        "applicability": "target_specific",
+        "reason": "Describes row subdivision of censored patients."
+      },
+      "field": "row_requirements",
+      "value": "further divided by reasons for censoring",
+      "source": "sap",
+      "chunk_id": "chunk:fe2775bf1aad32a967c9",
+      "exact_quote": "• The number and % of patients censored (further divided by reasons for censoring) will be provided.",
+      "applicability": "target_specific",
+      "reason": "Describes row subdivision of censored patients.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p17:b8",
+          "page": 17,
+          "start": 0,
+          "end": 100
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Specifies breakdown rows for censoring reasons."
+    },
+    {
+      "request_id": "b437cc57fd846af7a5a74a03582e4fef68669d8851a89767d1e29b5dbb6eeae8",
+      "claim_index": 10,
+      "raw_claim": {
+        "field": "missing_data",
+        "value": "Patients who did not progress or die will be censored on the last date the patient is known to be radiologically progression free",
+        "source": "sap",
+        "chunk_id": "chunk:58e8dec8ba6cffe5e121",
+        "exact_quote": "Patients who did not progress or die will be censored on the last date the patient is known to be radiologically progression free.",
+        "applicability": "target_specific",
+        "reason": "Specifies censoring rule for PFS."
+      },
+      "field": "missing_data",
+      "value": "Patients who did not progress or die will be censored on the last date the patient is known to be radiologically progression free",
+      "source": "sap",
+      "chunk_id": "chunk:58e8dec8ba6cffe5e121",
+      "exact_quote": "Patients who did not progress or die will be censored on the last date the patient is known to be radiologically progression free.",
+      "applicability": "target_specific",
+      "reason": "Specifies censoring rule for PFS.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p17:b5",
+          "page": 17,
+          "start": 323,
+          "end": 453
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "method_only",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Censoring rule detail suitable for footnotes/methodology."
+    },
+    {
+      "request_id": "b437cc57fd846af7a5a74a03582e4fef68669d8851a89767d1e29b5dbb6eeae8",
+      "claim_index": 11,
+      "raw_claim": {
+        "field": "analysis_population",
+        "value": "All efficacy parameters will be summarized using ITT and PP analysis set",
+        "source": "sap",
+        "chunk_id": "chunk:bf49da61cb7da6f86a01",
+        "exact_quote": "All efficacy parameters will be summarized using ITT and PP analysis set.",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Scope covers all efficacy parameters; PFS is an efficacy parameter."
+      },
+      "field": "analysis_population",
+      "value": "All efficacy parameters will be summarized using ITT and PP analysis set",
+      "source": "sap",
+      "chunk_id": "chunk:bf49da61cb7da6f86a01",
+      "exact_quote": "All efficacy parameters will be summarized using ITT and PP analysis set.",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Scope covers all efficacy parameters; PFS is an efficacy parameter.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p16:b6",
+          "page": 16,
+          "start": 36,
+          "end": 109
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "General rule covering all efficacy parameters; target title explicitly selects ITT Analysis Set."
+    },
+    {
+      "request_id": "b437cc57fd846af7a5a74a03582e4fef68669d8851a89767d1e29b5dbb6eeae8",
+      "claim_index": 12,
+      "raw_claim": {
+        "field": "analysis_population",
+        "value": "The ITT is the primary analysis population and will include data from patients who have received at least 1 dose of study medication",
+        "source": "sap",
+        "chunk_id": "chunk:f0d2178b6ba5b3713467",
+        "exact_quote": "The ITT is the primary analysis population and will include data from patients who have received at least 1 dose of study medication.",
+        "applicability": "target_specific",
+        "reason": "Defines ITT population named in the table title."
+      },
+      "field": "analysis_population",
+      "value": "The ITT is the primary analysis population and will include data from patients who have received at least 1 dose of study medication",
+      "source": "sap",
+      "chunk_id": "chunk:f0d2178b6ba5b3713467",
+      "exact_quote": "The ITT is the primary analysis population and will include data from patients who have received at least 1 dose of study medication.",
+      "applicability": "target_specific",
+      "reason": "Defines ITT population named in the table title.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p14:b13",
+          "page": 14,
+          "start": 39,
+          "end": 172
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "definition_only",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Defines the Intent-to-Treat population."
+    },
+    {
+      "request_id": "b437cc57fd846af7a5a74a03582e4fef68669d8851a89767d1e29b5dbb6eeae8",
+      "claim_index": 13,
+      "raw_claim": {
+        "field": "statistics",
+        "value": "Continuous data will be summarized using descriptive statistics (number of patients (n), mean, standard deviation (SD), median, minimum, and maximum)",
+        "source": "sap",
+        "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+        "exact_quote": "Continuous data will be summarized using descriptive statistics (number of patients (n), mean, standard deviation (SD), median, minimum, and maximum).",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Scope covers continuous data generally; PFS time is continuous."
+      },
+      "field": "statistics",
+      "value": "Continuous data will be summarized using descriptive statistics (number of patients (n), mean, standard deviation (SD), median, minimum, and maximum)",
+      "source": "sap",
+      "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+      "exact_quote": "Continuous data will be summarized using descriptive statistics (number of patients (n), mean, standard deviation (SD), median, minimum, and maximum).",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Scope covers continuous data generally; PFS time is continuous.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p11:b11",
+          "page": 11,
+          "start": 92,
+          "end": 242
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "display_requirement",
+      "v2_confidence": "likely",
+      "v2_reason": "General rule for continuous statistics applicable to time-to-event summary outputs."
+    },
+    {
+      "request_id": "b437cc57fd846af7a5a74a03582e4fef68669d8851a89767d1e29b5dbb6eeae8",
+      "claim_index": 14,
+      "raw_claim": {
+        "field": "statistics",
+        "value": "Discrete data will be summarized using frequency counts and percentages",
+        "source": "sap",
+        "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+        "exact_quote": "Discrete data will be summarized using frequency counts and percentages and where appropriate, the 95% Confidence Intervals (CIs) will be presented.",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Scope covers discrete data generally; event/censoring counts are discrete."
+      },
+      "field": "statistics",
+      "value": "Discrete data will be summarized using frequency counts and percentages",
+      "source": "sap",
+      "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+      "exact_quote": "Discrete data will be summarized using frequency counts and percentages and where appropriate, the 95% Confidence Intervals (CIs) will be presented.",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Scope covers discrete data generally; event/censoring counts are discrete.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p11:b11",
+          "page": 11,
+          "start": 432,
+          "end": 580
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "General rule for discrete counts and percentages applicable to event/censoring tabulations."
+    },
+    {
+      "request_id": "b437cc57fd846af7a5a74a03582e4fef68669d8851a89767d1e29b5dbb6eeae8",
+      "claim_index": 15,
+      "raw_claim": {
+        "field": "denominator",
+        "value": "the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest",
+        "source": "sap",
+        "chunk_id": "chunk:155df904e1679db814d8",
+        "exact_quote": "Unless otherwise specified, the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest.",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Default denominator rule unless otherwise specified."
+      },
+      "field": "denominator",
+      "value": "the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest",
+      "source": "sap",
+      "chunk_id": "chunk:155df904e1679db814d8",
+      "exact_quote": "Unless otherwise specified, the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest.",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Default denominator rule unless otherwise specified.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p12:b2",
+          "page": 12,
+          "start": 56,
+          "end": 247
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope",
+        "conditional_general_rule"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "method_only",
+      "v2_confidence": "likely",
+      "v2_reason": "General rule defining percentage denominators suitable for footnotes."
+    },
+    {
+      "request_id": "b437cc57fd846af7a5a74a03582e4fef68669d8851a89767d1e29b5dbb6eeae8",
+      "claim_index": 16,
+      "raw_claim": {
+        "field": "treatment_groups",
+        "value": "All the patient data will be summarized by treatment group and overall",
+        "source": "sap",
+        "chunk_id": "chunk:155df904e1679db814d8",
+        "exact_quote": "All the patient data will be summarized by treatment group and overall.",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Scope covers all patient data summaries."
+      },
+      "field": "treatment_groups",
+      "value": "All the patient data will be summarized by treatment group and overall",
+      "source": "sap",
+      "chunk_id": "chunk:155df904e1679db814d8",
+      "exact_quote": "All the patient data will be summarized by treatment group and overall.",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Scope covers all patient data summaries.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p12:b2",
+          "page": 12,
+          "start": 248,
+          "end": 319
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "General rule specifying treatment group and overall total columns."
+    },
+    {
+      "request_id": "b437cc57fd846af7a5a74a03582e4fef68669d8851a89767d1e29b5dbb6eeae8",
+      "claim_index": 17,
+      "raw_claim": {
+        "field": "footnotes",
+        "value": "When count data are presented, the percentage will be suppressed when the count is zero",
+        "source": "sap",
+        "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+        "exact_quote": "When count data are presented, the percentage will be suppressed when the count is zero in order to draw attention to the non-zero counts.",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Reporting convention for count data presentations."
+      },
+      "field": "footnotes",
+      "value": "When count data are presented, the percentage will be suppressed when the count is zero",
+      "source": "sap",
+      "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+      "exact_quote": "When count data are presented, the percentage will be suppressed when the count is zero in order to draw attention to the non-zero counts.",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Reporting convention for count data presentations.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p11:b11",
+          "page": 11,
+          "start": 581,
+          "end": 719
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "method_only",
+      "v2_confidence": "confirmed",
+      "v2_reason": "General footnote rule regarding suppression of zero percentages."
+    },
+    {
+      "request_id": "b437cc57fd846af7a5a74a03582e4fef68669d8851a89767d1e29b5dbb6eeae8",
+      "claim_index": 18,
+      "raw_claim": {
+        "field": "footnotes",
+        "value": "A row denoted “Missing” will be included in count tabulations",
+        "source": "sap",
+        "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+        "exact_quote": "A row denoted “Missing” will be included in count tabulations where",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Reporting convention for count tabulations."
+      },
+      "field": "footnotes",
+      "value": "A row denoted “Missing” will be included in count tabulations",
+      "source": "sap",
+      "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+      "exact_quote": "A row denoted “Missing” will be included in count tabulations where",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Reporting convention for count tabulations.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p11:b11",
+          "page": 11,
+          "start": 720,
+          "end": 787
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "display_requirement",
+      "v2_confidence": "likely",
+      "v2_reason": "General rule for including a missing row in count tabulations."
+    }
+  ],
+  "bindings": [
+    {
+      "element_path": "population",
+      "value": "ITT Analysis Set",
+      "status": "title_candidate_needs_review",
+      "evidence": [
+        {
+          "source": "title",
+          "exact_quote": "ITT Analysis Set"
+        }
+      ]
+    },
+    {
+      "element_path": "columns.groups[0].label",
+      "value": "Tenalisib 800 mg BID",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        30000
+      ],
+      "evidence": [
+        {
+          "claim_index": 30000,
+          "field": "study_profile.display_groups",
+          "value": "Tenalisib 800 mg BID",
+          "source": "sap",
+          "chunk_id": "chunk:b071fdce3a9fc77f68c6",
+          "exact_quote": "Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).",
+          "source_spans": [
+            {
+              "page": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "columns.groups[1].label",
+      "value": "Tenalisib 1200 mg BID",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        30001
+      ],
+      "evidence": [
+        {
+          "claim_index": 30001,
+          "field": "study_profile.display_groups",
+          "value": "Tenalisib 1200 mg BID",
+          "source": "sap",
+          "chunk_id": "chunk:b071fdce3a9fc77f68c6",
+          "exact_quote": "Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).",
+          "source_spans": [
+            {
+              "page": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "columns.total.enabled",
+      "value": true,
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        16
+      ],
+      "evidence": [
+        {
+          "claim_index": 16,
+          "field": "treatment_groups",
+          "value": "All the patient data will be summarized by treatment group and overall",
+          "source": "sap",
+          "chunk_id": "chunk:155df904e1679db814d8",
+          "exact_quote": "All the patient data will be summarized by treatment group and overall.",
+          "source_spans": [
+            {
+              "block_id": "sap:p12:b2",
+              "page": 12,
+              "start": 248,
+              "end": 319
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "columns.total.label",
+      "value": "overall",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        30900
+      ],
+      "evidence": [
+        {
+          "claim_index": 30900,
+          "field": "study_profile.total_label",
+          "value": "overall",
+          "source": "sap",
+          "chunk_id": "chunk:256e13176cee17ccffa8",
+          "exact_quote": "A tabular presentation of the patient disposition data will be provided by treatment group and overall.",
+          "source_spans": [
+            {
+              "page": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "row_blocks[0].items[10]",
+      "value": "further divided into progression or death",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        7
+      ],
+      "evidence": [
+        {
+          "claim_index": 7,
+          "field": "row_requirements",
+          "value": "further divided into progression or death",
+          "source": "sap",
+          "chunk_id": "chunk:fe2775bf1aad32a967c9",
+          "exact_quote": "• The number and % of patients with disease progressive events (further divided into progression or death) will be provided.",
+          "source_spans": [
+            {
+              "block_id": "sap:p17:b7",
+              "page": 17,
+              "start": 0,
+              "end": 124
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "row_blocks[0].items[11]",
+      "value": "further divided by reasons for censoring",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        9
+      ],
+      "evidence": [
+        {
+          "claim_index": 9,
+          "field": "row_requirements",
+          "value": "further divided by reasons for censoring",
+          "source": "sap",
+          "chunk_id": "chunk:fe2775bf1aad32a967c9",
+          "exact_quote": "• The number and % of patients censored (further divided by reasons for censoring) will be provided.",
+          "source_spans": [
+            {
+              "block_id": "sap:p17:b8",
+              "page": 17,
+              "start": 0,
+              "end": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "row_blocks[0].items[12]",
+      "value": "The number and % of patients censored (further divided by reasons for censoring) will be provided",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        8
+      ],
+      "evidence": [
+        {
+          "claim_index": 8,
+          "field": "statistics",
+          "value": "The number and % of patients censored (further divided by reasons for censoring) will be provided",
+          "source": "sap",
+          "chunk_id": "chunk:fe2775bf1aad32a967c9",
+          "exact_quote": "• The number and % of patients censored (further divided by reasons for censoring) will be provided.",
+          "source_spans": [
+            {
+              "block_id": "sap:p17:b8",
+              "page": 17,
+              "start": 0,
+              "end": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "footnotes.denominator[0]",
+      "value": "[CANDIDATE] Unless otherwise specified, the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest.",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        15
+      ],
+      "evidence": [
+        {
+          "claim_index": 15,
+          "field": "denominator",
+          "value": "the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest",
+          "source": "sap",
+          "chunk_id": "chunk:155df904e1679db814d8",
+          "exact_quote": "Unless otherwise specified, the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest.",
+          "source_spans": [
+            {
+              "block_id": "sap:p12:b2",
+              "page": 12,
+              "start": 56,
+              "end": 247
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "footnotes.confidence_intervals[0]",
+      "value": "[CANDIDATE] The 95% CI for the Q1, median, and Q3 PFS time will be presented for each treatment group and metastasis group using Brookmeyer-Crowley method.",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        4
+      ],
+      "evidence": [
+        {
+          "claim_index": 4,
+          "field": "confidence_intervals",
+          "value": "The 95% CI for the Q1, median, and Q3 PFS time will be presented",
+          "source": "sap",
+          "chunk_id": "chunk:58e8dec8ba6cffe5e121",
+          "exact_quote": "The 95% CI for the Q1, median, and Q3 PFS time will be presented for each treatment group and metastasis group using Brookmeyer-Crowley method.",
+          "source_spans": [
+            {
+              "block_id": "sap:p17:b6",
+              "page": 17,
+              "start": 51,
+              "end": 194
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "footnotes.missing_data[0]",
+      "value": "[CANDIDATE] Patients who did not progress or die will be censored on the last date the patient is known to be radiologically progression free.",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        10
+      ],
+      "evidence": [
+        {
+          "claim_index": 10,
+          "field": "missing_data",
+          "value": "Patients who did not progress or die will be censored on the last date the patient is known to be radiologically progression free",
+          "source": "sap",
+          "chunk_id": "chunk:58e8dec8ba6cffe5e121",
+          "exact_quote": "Patients who did not progress or die will be censored on the last date the patient is known to be radiologically progression free.",
+          "source_spans": [
+            {
+              "block_id": "sap:p17:b5",
+              "page": 17,
+              "start": 323,
+              "end": 453
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "footnotes.analysis_methods[0]",
+      "value": "[CANDIDATE] This variable will be analyzed via Kaplan-Meier methodology and displayed graphically for each treatment group and overall.",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        2
+      ],
+      "evidence": [
+        {
+          "claim_index": 2,
+          "field": "analysis_methods",
+          "value": "analyzed via Kaplan-Meier methodology",
+          "source": "sap",
+          "chunk_id": "chunk:58e8dec8ba6cffe5e121",
+          "exact_quote": "This variable will be analyzed via Kaplan-Meier methodology and displayed graphically for each treatment group and overall.",
+          "source_spans": [
+            {
+              "block_id": "sap:p17:b5",
+              "page": 17,
+              "start": 549,
+              "end": 672
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "footnotes.footnotes[0]",
+      "value": "[CANDIDATE] When count data are presented, the percentage will be suppressed when the count is zero in order to draw attention to the non-zero counts.",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        17
+      ],
+      "evidence": [
+        {
+          "claim_index": 17,
+          "field": "footnotes",
+          "value": "When count data are presented, the percentage will be suppressed when the count is zero",
+          "source": "sap",
+          "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+          "exact_quote": "When count data are presented, the percentage will be suppressed when the count is zero in order to draw attention to the non-zero counts.",
+          "source_spans": [
+            {
+              "block_id": "sap:p11:b11",
+              "page": 11,
+              "start": 581,
+              "end": 719
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "footnotes.footnotes[1]",
+      "value": "[CANDIDATE] A row denoted “Missing” will be included in count tabulations where",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        18
+      ],
+      "evidence": [
+        {
+          "claim_index": 18,
+          "field": "footnotes",
+          "value": "A row denoted “Missing” will be included in count tabulations",
+          "source": "sap",
+          "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+          "exact_quote": "A row denoted “Missing” will be included in count tabulations where",
+          "source_spans": [
+            {
+              "block_id": "sap:p11:b11",
+              "page": 11,
+              "start": 720,
+              "end": 787
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "question_id": "Q001",
+      "element_path": "columns.groups",
+      "kind": "needs_review",
+      "question": "Table-level group text not among study arms: metastasis group",
+      "answer": null
+    },
+    {
+      "question_id": "Q002",
+      "element_path": "columns.groups",
+      "kind": "needs_review",
+      "question": "Confirm complete set of group columns and labels.",
+      "answer": null
+    },
+    {
+      "question_id": "Q003",
+      "element_path": "columns.stub_header",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q004",
+      "element_path": "row_blocks[0].items[1]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q005",
+      "element_path": "row_blocks[0].items[2]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q006",
+      "element_path": "row_blocks[0].items[4]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q007",
+      "element_path": "row_blocks[0].items[6]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q008",
+      "element_path": "row_blocks[0].items[8]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q009",
+      "element_path": "row_blocks[0].items[9]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q010",
+      "element_path": "row_blocks[0].items",
+      "kind": "needs_review",
+      "question": "Confirm all proposed row labels, statistic formats and placement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q011",
+      "element_path": "footnotes[KB_1]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q012",
+      "element_path": "footnotes[KB_2]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q013",
+      "element_path": "footnotes[FN_CENSOR]",
+      "kind": "needs_review",
+      "question": "Confirm FN_CENSOR study-specific definition",
+      "answer": null
+    },
+    {
+      "question_id": "Q014",
+      "element_path": "footnotes[FN_CI]",
+      "kind": "needs_review",
+      "question": "Confirm FN_CI study-specific definition",
+      "answer": null
+    },
+    {
+      "question_id": "Q015",
+      "element_path": "columns.comparison_columns",
+      "kind": "needs_review",
+      "question": "Confirm whether comparison columns/rows are needed; not rendered.",
+      "answer": null
+    },
+    {
+      "question_id": "Q016",
+      "element_path": "columns.groups",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Treatment groups / cohorts",
+      "answer": null
+    },
+    {
+      "question_id": "Q017",
+      "element_path": "columns.total",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Total column on/off and membership",
+      "answer": null
+    },
+    {
+      "question_id": "Q018",
+      "element_path": "footnotes[FN_CENSOR]",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Censoring rule",
+      "answer": null
+    },
+    {
+      "question_id": "Q019",
+      "element_path": "footnotes[FN_CI]",
+      "kind": "needs_review",
+      "question": "Confirm required library field: CI method for quartiles",
+      "answer": null
+    },
+    {
+      "question_id": "Q020",
+      "element_path": "row_blocks[endpoint].items[time unit]",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Time unit",
+      "answer": null
+    },
+    {
+      "question_id": "Q021",
+      "element_path": "columns.comparison_columns",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Between-group estimate and test labels",
+      "answer": null
+    }
+  ],
+  "notes": [
+    "Only retained literal claims are mapped; mapping is not independent semantic validation.",
+    "Template proposals remain visible and do not establish study-specific requirements.",
+    "The local draft-only statistic placeholder and draft header do not change the approved style guide.",
+    "Some extracted claims may remain only in this audit rather than in the table.",
+    "Comparison columns/rows are not automatically mapped in this initial adapter."
+  ],
+  "clinical_confirmation": false,
+  "generation_authorized": false,
+  "new_llm_calls": 0,
+  "adaptation_mode": {
+    "enhanced_mapping": true,
+    "convention_kb": true,
+    "study_profile": true
+  },
+  "study_profile": {
+    "version": "study-profile-v3",
+    "study_id": "RP6530-2101",
+    "display_groups": [
+      {
+        "label": "Tenalisib 800 mg BID",
+        "chunk_id": "chunk:b071fdce3a9fc77f68c6",
+        "quote": "Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).",
+        "pages": [
+          5
+        ]
+      },
+      {
+        "label": "Tenalisib 1200 mg BID",
+        "chunk_id": "chunk:b071fdce3a9fc77f68c6",
+        "quote": "Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).",
+        "pages": [
+          5
+        ]
+      }
+    ],
+    "total_label": {
+      "label": "overall",
+      "chunk_id": "chunk:256e13176cee17ccffa8",
+      "quote": "A tabular presentation of the patient disposition data will be provided by treatment group and overall.",
+      "pages": [
+        14
+      ]
+    },
+    "visits": [
+      {
+        "label": "Screening",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "Screening -28 to 0 -",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "C1D1",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "C1D1 1 0",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "C1D15",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "C1D15 15 14 – 16",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "C2D1",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "C2D1 29 28 – 30",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "C2D15",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "C2D15 43 40 – 46",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "C3D1",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "C3D1 57 54 – 60",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "Monthly visits (C4 onward up to 2 year)",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "Monthly visits (C4 onward up to 2 year) - ±3",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "Efficacy Visits (C5, C7, C9… up to 2 year)",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "Efficacy Visits (C5, C7, C9… up to 2 year) - ±7",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "EOT",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "EOT - +7",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "EOS",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "EOS - +30",
+        "pages": [
+          9
+        ]
+      }
+    ],
+    "analysis_sets": [
+      {
+        "label": "Safety Population",
+        "chunk_id": "chunk:b2cafa0de56c60711665",
+        "quote": "The Safety Population will include all patients who receive at least 1 dose of the study medication.",
+        "pages": [
+          14
+        ]
+      }
+    ],
+    "coding": [
+      {
+        "label": "NCI-CTCAE Version 5.0",
+        "chunk_id": "chunk:5b46c97403faf7eda5d1",
+        "quote": "• Number of Serious adverse events (SAE) evaluated and graded using NCI-CTCAE Version 5.0.",
+        "pages": [
+          10
+        ]
+      }
+    ]
+  },
+  "convention_kb": {
+    "version": "0.1-draft",
+    "sha256": "c4b3609497273f02418dc733147530eae9d9547eaf30285a97ee06bcf5f7067d",
+    "entry": "TBL_TIME_TO_EVENT::survival",
+    "match_basis": "title_trigger",
+    "defaults_used": [
+      {
+        "element_path": "columns.stub_header",
+        "value": "Statistic",
+        "kb_entry": "TBL_TIME_TO_EVENT::survival"
+      },
+      {
+        "element_path": "row_blocks[0].items[1]",
+        "value": "Events",
+        "kb_entry": "TBL_TIME_TO_EVENT::survival"
+      },
+      {
+        "element_path": "row_blocks[0].items[2]",
+        "value": "Censored",
+        "kb_entry": "TBL_TIME_TO_EVENT::survival"
+      },
+      {
+        "element_path": "row_blocks[0].items[4]",
+        "value": "25th percentile (95% CI)",
+        "kb_entry": "TBL_TIME_TO_EVENT::survival"
+      },
+      {
+        "element_path": "row_blocks[0].items[6]",
+        "value": "75th percentile (95% CI)",
+        "kb_entry": "TBL_TIME_TO_EVENT::survival"
+      },
+      {
+        "element_path": "row_blocks[0].items[8]",
+        "value": "Hazard ratio vs control (95% CI)",
+        "kb_entry": "TBL_TIME_TO_EVENT::survival"
+      },
+      {
+        "element_path": "row_blocks[0].items[9]",
+        "value": "p-value (stratified log-rank)",
+        "kb_entry": "TBL_TIME_TO_EVENT::survival"
+      },
+      {
+        "element_path": "footnotes[KB_1]",
+        "value": "Censoring rules are defined in the SAP.",
+        "kb_entry": "TBL_TIME_TO_EVENT::survival"
+      },
+      {
+        "element_path": "footnotes[KB_2]",
+        "value": "N = Number of participants in the ITT Analysis Set.",
+        "kb_entry": "TBL_TIME_TO_EVENT::survival"
+      }
+    ]
+  }
+}

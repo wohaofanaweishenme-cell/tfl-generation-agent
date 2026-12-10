@@ -1,0 +1,165 @@
+{
+  "version": "study-profile-v3",
+  "display_groups": [
+    {
+      "label": "Tenalisib 800 mg BID",
+      "chunk_id": "chunk:b071fdce3a9fc77f68c6",
+      "quote": "Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "label": "Tenalisib 1200 mg BID",
+      "chunk_id": "chunk:b071fdce3a9fc77f68c6",
+      "quote": "Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).",
+      "pages": [
+        5
+      ]
+    }
+  ],
+  "visits": [
+    {
+      "label": "Screening",
+      "chunk_id": "chunk:0a35377f8ad01c8d1907",
+      "quote": "Screening -28 to 0 -",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "label": "C1D1",
+      "chunk_id": "chunk:0a35377f8ad01c8d1907",
+      "quote": "C1D1 1 0",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "label": "C1D15",
+      "chunk_id": "chunk:0a35377f8ad01c8d1907",
+      "quote": "C1D15 15 14 – 16",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "label": "C2D1",
+      "chunk_id": "chunk:0a35377f8ad01c8d1907",
+      "quote": "C2D1 29 28 – 30",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "label": "C2D15",
+      "chunk_id": "chunk:0a35377f8ad01c8d1907",
+      "quote": "C2D15 43 40 – 46",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "label": "C3D1",
+      "chunk_id": "chunk:0a35377f8ad01c8d1907",
+      "quote": "C3D1 57 54 – 60",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "label": "Monthly visits (C4 onward up to 2 year)",
+      "chunk_id": "chunk:0a35377f8ad01c8d1907",
+      "quote": "Monthly visits (C4 onward up to 2 year) - ±3",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "label": "Efficacy Visits (C5, C7, C9… up to 2 year)",
+      "chunk_id": "chunk:0a35377f8ad01c8d1907",
+      "quote": "Efficacy Visits (C5, C7, C9… up to 2 year) - ±7",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "label": "EOT",
+      "chunk_id": "chunk:0a35377f8ad01c8d1907",
+      "quote": "EOT - +7",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "label": "EOS",
+      "chunk_id": "chunk:0a35377f8ad01c8d1907",
+      "quote": "EOS - +30",
+      "pages": [
+        9
+      ]
+    }
+  ],
+  "analysis_sets": [
+    {
+      "label": "Safety Population",
+      "chunk_id": "chunk:b2cafa0de56c60711665",
+      "quote": "The Safety Population will include all patients who receive at least 1 dose of the study medication.",
+      "pages": [
+        14
+      ]
+    }
+  ],
+  "coding": [
+    {
+      "label": "NCI-CTCAE Version 5.0",
+      "chunk_id": "chunk:5b46c97403faf7eda5d1",
+      "quote": "• Number of Serious adverse events (SAE) evaluated and graded using NCI-CTCAE Version 5.0.",
+      "pages": [
+        10
+      ]
+    }
+  ],
+  "total_label": {
+    "label": "overall",
+    "chunk_id": "chunk:256e13176cee17ccffa8",
+    "quote": "A tabular presentation of the patient disposition data will be provided by treatment group and overall.",
+    "pages": [
+      14
+    ]
+  },
+  "dropped_items": 2,
+  "study_id": "RP6530-2101",
+  "status": "response_received",
+  "usage": {
+    "promptTokenCount": 2971,
+    "candidatesTokenCount": 1287,
+    "totalTokenCount": 4258,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2971
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "chunk_ids": [
+    "chunk:ce408e53f3d41d075985",
+    "chunk:b071fdce3a9fc77f68c6",
+    "chunk:6ff69edfb684e2627bad",
+    "chunk:ae973d297106daacf88f",
+    "chunk:331f4de91f20bb338220",
+    "chunk:0a35377f8ad01c8d1907",
+    "chunk:007f9c8cfbb2a6eb3979",
+    "chunk:5b46c97403faf7eda5d1",
+    "chunk:f2171e833e4c4903f501",
+    "chunk:256e13176cee17ccffa8",
+    "chunk:b2cafa0de56c60711665",
+    "chunk:f0d2178b6ba5b3713467",
+    "chunk:9e7312bd398df257b565",
+    "chunk:bf49da61cb7da6f86a01",
+    "chunk:d342cfd01c1c18d7417d",
+    "chunk:78845b76f35d6c9481e7"
+  ],
+  "model": "gemini-3.6-flash"
+}

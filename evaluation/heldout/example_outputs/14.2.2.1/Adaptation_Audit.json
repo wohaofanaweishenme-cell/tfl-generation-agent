@@ -1,0 +1,1340 @@
+{
+  "version": "draft-shell-v1",
+  "status": "unconfirmed_draft",
+  "tfl_id": "14.2.2.1",
+  "sap_sha256": "01700c9d98314e587c49b1123a232b585c17b0046d0e27eefaadd7b0add9fe2a",
+  "template_id": "TBL_RESPONSE_RATE",
+  "layout_preset": "best_overall_response",
+  "preset_basis": "agent_proposed_unconfirmed",
+  "matching_protocol_valid": false,
+  "source_claims": [
+    {
+      "request_id": "9a95684fb307b21dfd91b391a4ce38c8d7c52769fc3b78e0ec6995d54f975ef2",
+      "claim_index": 0,
+      "raw_claim": {
+        "field": "endpoint",
+        "value": "Objective Response Rate",
+        "source": "title",
+        "chunk_id": null,
+        "exact_quote": "Summary of Objective Response Rate and Clinical Benefit Rate – ITT Analysis Set",
+        "applicability": "target_specific",
+        "reason": "Title explicitly names ORR as an endpoint summarized in this table."
+      },
+      "field": "endpoint",
+      "value": "Objective Response Rate",
+      "source": "title",
+      "chunk_id": null,
+      "exact_quote": "Summary of Objective Response Rate and Clinical Benefit Rate – ITT Analysis Set",
+      "applicability": "target_specific",
+      "reason": "Title explicitly names ORR as an endpoint summarized in this table.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [],
+      "status": "title_explicit_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "title_only"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "title_explicit_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "likely",
+      "v2_reason": "Target endpoint specified in table title."
+    },
+    {
+      "request_id": "9a95684fb307b21dfd91b391a4ce38c8d7c52769fc3b78e0ec6995d54f975ef2",
+      "claim_index": 1,
+      "raw_claim": {
+        "field": "endpoint",
+        "value": "Clinical Benefit Rate",
+        "source": "title",
+        "chunk_id": null,
+        "exact_quote": "Summary of Objective Response Rate and Clinical Benefit Rate – ITT Analysis Set",
+        "applicability": "target_specific",
+        "reason": "Title explicitly names CBR as an endpoint summarized in this table."
+      },
+      "field": "endpoint",
+      "value": "Clinical Benefit Rate",
+      "source": "title",
+      "chunk_id": null,
+      "exact_quote": "Summary of Objective Response Rate and Clinical Benefit Rate – ITT Analysis Set",
+      "applicability": "target_specific",
+      "reason": "Title explicitly names CBR as an endpoint summarized in this table.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [],
+      "status": "title_explicit_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "title_only"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "title_explicit_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "likely",
+      "v2_reason": "Target endpoint specified in table title."
+    },
+    {
+      "request_id": "9a95684fb307b21dfd91b391a4ce38c8d7c52769fc3b78e0ec6995d54f975ef2",
+      "claim_index": 2,
+      "raw_claim": {
+        "field": "analysis_population",
+        "value": "ITT Analysis Set",
+        "source": "title",
+        "chunk_id": null,
+        "exact_quote": "Summary of Objective Response Rate and Clinical Benefit Rate – ITT Analysis Set",
+        "applicability": "target_specific",
+        "reason": "Title explicitly names the ITT analysis set as the population for this table."
+      },
+      "field": "analysis_population",
+      "value": "ITT Analysis Set",
+      "source": "title",
+      "chunk_id": null,
+      "exact_quote": "Summary of Objective Response Rate and Clinical Benefit Rate – ITT Analysis Set",
+      "applicability": "target_specific",
+      "reason": "Title explicitly names the ITT analysis set as the population for this table.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [],
+      "status": "title_explicit_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "title_only"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "title_explicit_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "likely",
+      "v2_reason": "Target analysis population specified in table title."
+    },
+    {
+      "request_id": "9a95684fb307b21dfd91b391a4ce38c8d7c52769fc3b78e0ec6995d54f975ef2",
+      "claim_index": 3,
+      "raw_claim": {
+        "field": "endpoint",
+        "value": "sum of CR and PR rates",
+        "source": "sap",
+        "chunk_id": "chunk:a49ff4aca23587cc5e5c",
+        "exact_quote": "Overall Response Rate (ORR): It is defined as sum of CR and PR rates.",
+        "applicability": "target_specific",
+        "reason": "Defines ORR, which is named in the target title."
+      },
+      "field": "endpoint",
+      "value": "sum of CR and PR rates",
+      "source": "sap",
+      "chunk_id": "chunk:a49ff4aca23587cc5e5c",
+      "exact_quote": "Overall Response Rate (ORR): It is defined as sum of CR and PR rates.",
+      "applicability": "target_specific",
+      "reason": "Defines ORR, which is named in the target title.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p17:b3",
+          "page": 17,
+          "start": 2,
+          "end": 71
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "definition_only",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Definition of Objective/Overall Response Rate."
+    },
+    {
+      "request_id": "9a95684fb307b21dfd91b391a4ce38c8d7c52769fc3b78e0ec6995d54f975ef2",
+      "claim_index": 4,
+      "raw_claim": {
+        "field": "statistics",
+        "value": "frequency, and percentage along with 95% confidence intervals of these percentages using exact method based on binomial distribution",
+        "source": "sap",
+        "chunk_id": "chunk:a49ff4aca23587cc5e5c",
+        "exact_quote": "This data will be summarized using frequency, and percentage along with 95% confidence intervals of these percentages using exact method based on binomial distribution.",
+        "applicability": "target_specific",
+        "reason": "States statistics for ORR, which is named in the target title."
+      },
+      "field": "statistics",
+      "value": "frequency, and percentage along with 95% confidence intervals of these percentages using exact method based on binomial distribution",
+      "source": "sap",
+      "chunk_id": "chunk:a49ff4aca23587cc5e5c",
+      "exact_quote": "This data will be summarized using frequency, and percentage along with 95% confidence intervals of these percentages using exact method based on binomial distribution.",
+      "applicability": "target_specific",
+      "reason": "States statistics for ORR, which is named in the target title.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p17:b3",
+          "page": 17,
+          "start": 188,
+          "end": 356
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Specific statistics and method for ORR summary."
+    },
+    {
+      "request_id": "9a95684fb307b21dfd91b391a4ce38c8d7c52769fc3b78e0ec6995d54f975ef2",
+      "claim_index": 6,
+      "raw_claim": {
+        "field": "endpoint",
+        "value": "sum of CR, PR and SD at 24 weeks or longer",
+        "source": "sap",
+        "chunk_id": "chunk:58732128b42fcd0f53bf",
+        "exact_quote": "Clinical Benefit Rate (CBR): It is defined as sum of CR, PR and SD at 24 weeks or longer.",
+        "applicability": "target_specific",
+        "reason": "Defines CBR, which is named in the target title."
+      },
+      "field": "endpoint",
+      "value": "sum of CR, PR and SD at 24 weeks or longer",
+      "source": "sap",
+      "chunk_id": "chunk:58732128b42fcd0f53bf",
+      "exact_quote": "Clinical Benefit Rate (CBR): It is defined as sum of CR, PR and SD at 24 weeks or longer.",
+      "applicability": "target_specific",
+      "reason": "Defines CBR, which is named in the target title.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p17:b4",
+          "page": 17,
+          "start": 2,
+          "end": 91
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "definition_only",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Definition of Clinical Benefit Rate."
+    },
+    {
+      "request_id": "9a95684fb307b21dfd91b391a4ce38c8d7c52769fc3b78e0ec6995d54f975ef2",
+      "claim_index": 7,
+      "raw_claim": {
+        "field": "statistics",
+        "value": "frequency, and percentage along with 95% confidence intervals of these percentages using exact method based on binomial distribution",
+        "source": "sap",
+        "chunk_id": "chunk:58732128b42fcd0f53bf",
+        "exact_quote": "This data will be summarized using frequency, and percentage along with 95% confidence intervals of these percentages using exact method based on binomial distribution.",
+        "applicability": "target_specific",
+        "reason": "States statistics for CBR, which is named in the target title."
+      },
+      "field": "statistics",
+      "value": "frequency, and percentage along with 95% confidence intervals of these percentages using exact method based on binomial distribution",
+      "source": "sap",
+      "chunk_id": "chunk:58732128b42fcd0f53bf",
+      "exact_quote": "This data will be summarized using frequency, and percentage along with 95% confidence intervals of these percentages using exact method based on binomial distribution.",
+      "applicability": "target_specific",
+      "reason": "States statistics for CBR, which is named in the target title.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p17:b4",
+          "page": 17,
+          "start": 221,
+          "end": 389
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Specific statistics and method for CBR summary."
+    },
+    {
+      "request_id": "9a95684fb307b21dfd91b391a4ce38c8d7c52769fc3b78e0ec6995d54f975ef2",
+      "claim_index": 8,
+      "raw_claim": {
+        "field": "confidence_intervals",
+        "value": "95% confidence intervals of these percentages",
+        "source": "sap",
+        "chunk_id": "chunk:58732128b42fcd0f53bf",
+        "exact_quote": "The percentages of CR+PR+SD>=24 weeks will be calculated and presented along with 95% confidence intervals of these percentages.",
+        "applicability": "target_specific",
+        "reason": "CI level stated for CBR percentages."
+      },
+      "field": "confidence_intervals",
+      "value": "95% confidence intervals of these percentages",
+      "source": "sap",
+      "chunk_id": "chunk:58732128b42fcd0f53bf",
+      "exact_quote": "The percentages of CR+PR+SD>=24 weeks will be calculated and presented along with 95% confidence intervals of these percentages.",
+      "applicability": "target_specific",
+      "reason": "CI level stated for CBR percentages.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p17:b4",
+          "page": 17,
+          "start": 92,
+          "end": 220
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Explicit requirement for 95% CIs for CBR."
+    },
+    {
+      "request_id": "9a95684fb307b21dfd91b391a4ce38c8d7c52769fc3b78e0ec6995d54f975ef2",
+      "claim_index": 9,
+      "raw_claim": {
+        "field": "analysis_population",
+        "value": "ITT is the primary analysis population",
+        "source": "sap",
+        "chunk_id": "chunk:f0d2178b6ba5b3713467",
+        "exact_quote": "The ITT is the primary analysis population and will include data from patients who have received at least 1 dose of study medication.",
+        "applicability": "target_specific",
+        "reason": "Defines ITT, the population named in the target title."
+      },
+      "field": "analysis_population",
+      "value": "ITT is the primary analysis population",
+      "source": "sap",
+      "chunk_id": "chunk:f0d2178b6ba5b3713467",
+      "exact_quote": "The ITT is the primary analysis population and will include data from patients who have received at least 1 dose of study medication.",
+      "applicability": "target_specific",
+      "reason": "Defines ITT, the population named in the target title.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p14:b13",
+          "page": 14,
+          "start": 39,
+          "end": 172
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "definition_only",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Definition of ITT population."
+    },
+    {
+      "request_id": "9a95684fb307b21dfd91b391a4ce38c8d7c52769fc3b78e0ec6995d54f975ef2",
+      "claim_index": 10,
+      "raw_claim": {
+        "field": "analysis_population",
+        "value": "used for efficacy assessment",
+        "source": "sap",
+        "chunk_id": "chunk:f0d2178b6ba5b3713467",
+        "exact_quote": "This population will be used for efficacy assessment.",
+        "applicability": "target_specific",
+        "reason": "Connects ITT to efficacy assessment, which includes ORR/CBR."
+      },
+      "field": "analysis_population",
+      "value": "used for efficacy assessment",
+      "source": "sap",
+      "chunk_id": "chunk:f0d2178b6ba5b3713467",
+      "exact_quote": "This population will be used for efficacy assessment.",
+      "applicability": "target_specific",
+      "reason": "Connects ITT to efficacy assessment, which includes ORR/CBR.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p14:b13",
+          "page": 14,
+          "start": 173,
+          "end": 226
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "definition_only",
+      "v2_confidence": "likely",
+      "v2_reason": "General rule regarding ITT usage for efficacy assessments."
+    },
+    {
+      "request_id": "9a95684fb307b21dfd91b391a4ce38c8d7c52769fc3b78e0ec6995d54f975ef2",
+      "claim_index": 11,
+      "raw_claim": {
+        "field": "analysis_population",
+        "value": "All efficacy parameters will be summarized using ITT and PP analysis set",
+        "source": "sap",
+        "chunk_id": "chunk:bf49da61cb7da6f86a01",
+        "exact_quote": "All efficacy parameters will be summarized using ITT and PP analysis set.",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Scope words 'All efficacy parameters' cover ORR and CBR."
+      },
+      "field": "analysis_population",
+      "value": "All efficacy parameters will be summarized using ITT and PP analysis set",
+      "source": "sap",
+      "chunk_id": "chunk:bf49da61cb7da6f86a01",
+      "exact_quote": "All efficacy parameters will be summarized using ITT and PP analysis set.",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Scope words 'All efficacy parameters' cover ORR and CBR.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p16:b6",
+          "page": 16,
+          "start": 36,
+          "end": 109
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "display_requirement",
+      "v2_confidence": "likely",
+      "v2_reason": "General rule applying ITT analysis set to efficacy tables."
+    },
+    {
+      "request_id": "9a95684fb307b21dfd91b391a4ce38c8d7c52769fc3b78e0ec6995d54f975ef2",
+      "claim_index": 12,
+      "raw_claim": {
+        "field": "analysis_population",
+        "value": "All efficacy parameters will be summarized using ITT and PP analysis set",
+        "source": "sap",
+        "chunk_id": "chunk:007f9c8cfbb2a6eb3979",
+        "exact_quote": "All efficacy parameters will be summarized using ITT and PP analysis set.",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Scope words 'All efficacy parameters' cover ORR and CBR."
+      },
+      "field": "analysis_population",
+      "value": "All efficacy parameters will be summarized using ITT and PP analysis set",
+      "source": "sap",
+      "chunk_id": "chunk:007f9c8cfbb2a6eb3979",
+      "exact_quote": "All efficacy parameters will be summarized using ITT and PP analysis set.",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Scope words 'All efficacy parameters' cover ORR and CBR.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p9:b10",
+          "page": 9,
+          "start": 23,
+          "end": 96
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "display_requirement",
+      "v2_confidence": "likely",
+      "v2_reason": "Duplicate general rule for ITT analysis set."
+    },
+    {
+      "request_id": "9a95684fb307b21dfd91b391a4ce38c8d7c52769fc3b78e0ec6995d54f975ef2",
+      "claim_index": 13,
+      "raw_claim": {
+        "field": "denominator",
+        "value": "the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest",
+        "source": "sap",
+        "chunk_id": "chunk:155df904e1679db814d8",
+        "exact_quote": "Unless otherwise specified, the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest.",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Study-wide default denominator for percentages; scope 'Unless otherwise specified' covers this table."
+      },
+      "field": "denominator",
+      "value": "the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest",
+      "source": "sap",
+      "chunk_id": "chunk:155df904e1679db814d8",
+      "exact_quote": "Unless otherwise specified, the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest.",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Study-wide default denominator for percentages; scope 'Unless otherwise specified' covers this table.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p12:b2",
+          "page": 12,
+          "start": 56,
+          "end": 247
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope",
+        "conditional_general_rule"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "method_only",
+      "v2_confidence": "likely",
+      "v2_reason": "General calculation rule for percentage denominators."
+    },
+    {
+      "request_id": "9a95684fb307b21dfd91b391a4ce38c8d7c52769fc3b78e0ec6995d54f975ef2",
+      "claim_index": 14,
+      "raw_claim": {
+        "field": "treatment_groups",
+        "value": "All the patient data will be summarized by treatment group and overall",
+        "source": "sap",
+        "chunk_id": "chunk:155df904e1679db814d8",
+        "exact_quote": "All the patient data will be summarized by treatment group and overall.",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Scope 'All the patient data' covers this table; specifies treatment group and overall columns."
+      },
+      "field": "treatment_groups",
+      "value": "All the patient data will be summarized by treatment group and overall",
+      "source": "sap",
+      "chunk_id": "chunk:155df904e1679db814d8",
+      "exact_quote": "All the patient data will be summarized by treatment group and overall.",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Scope 'All the patient data' covers this table; specifies treatment group and overall columns.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p12:b2",
+          "page": 12,
+          "start": 248,
+          "end": 319
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "display_requirement",
+      "v2_confidence": "likely",
+      "v2_reason": "General rule specifying treatment group breakdown and overall column."
+    },
+    {
+      "request_id": "9a95684fb307b21dfd91b391a4ce38c8d7c52769fc3b78e0ec6995d54f975ef2",
+      "claim_index": 15,
+      "raw_claim": {
+        "field": "statistics",
+        "value": "frequency counts and percentages",
+        "source": "sap",
+        "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+        "exact_quote": "Discrete data will be summarized using frequency counts and percentages and where appropriate, the 95% Confidence Intervals (CIs) will be presented.",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Scope 'Discrete data' covers ORR/CBR response categories."
+      },
+      "field": "statistics",
+      "value": "frequency counts and percentages",
+      "source": "sap",
+      "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+      "exact_quote": "Discrete data will be summarized using frequency counts and percentages and where appropriate, the 95% Confidence Intervals (CIs) will be presented.",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Scope 'Discrete data' covers ORR/CBR response categories.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p11:b11",
+          "page": 11,
+          "start": 432,
+          "end": 580
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "display_requirement",
+      "v2_confidence": "likely",
+      "v2_reason": "General summary statistics rule for discrete data."
+    },
+    {
+      "request_id": "9a95684fb307b21dfd91b391a4ce38c8d7c52769fc3b78e0ec6995d54f975ef2",
+      "claim_index": 16,
+      "raw_claim": {
+        "field": "confidence_intervals",
+        "value": "where appropriate, the 95% Confidence Intervals (CIs) will be presented",
+        "source": "sap",
+        "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+        "exact_quote": "Discrete data will be summarized using frequency counts and percentages and where appropriate, the 95% Confidence Intervals (CIs) will be presented.",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Study-wide CI convention for discrete data; scope covers this table."
+      },
+      "field": "confidence_intervals",
+      "value": "where appropriate, the 95% Confidence Intervals (CIs) will be presented",
+      "source": "sap",
+      "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+      "exact_quote": "Discrete data will be summarized using frequency counts and percentages and where appropriate, the 95% Confidence Intervals (CIs) will be presented.",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Study-wide CI convention for discrete data; scope covers this table.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p11:b11",
+          "page": 11,
+          "start": 432,
+          "end": 580
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope",
+        "ci_convention_not_display_requirement"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "display_requirement",
+      "v2_confidence": "likely",
+      "v2_reason": "General rule for presenting 95% CIs for categorical data."
+    },
+    {
+      "request_id": "9a95684fb307b21dfd91b391a4ce38c8d7c52769fc3b78e0ec6995d54f975ef2",
+      "claim_index": 17,
+      "raw_claim": {
+        "field": "statistics",
+        "value": "the percentage will be suppressed when the count is zero",
+        "source": "sap",
+        "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+        "exact_quote": "When count data are presented, the percentage will be suppressed when the count is zero in order to draw attention to the non-zero counts.",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Scope 'When count data are presented' covers count tabulations in this table."
+      },
+      "field": "analysis_methods",
+      "value": "the percentage will be suppressed when the count is zero",
+      "source": "sap",
+      "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+      "exact_quote": "When count data are presented, the percentage will be suppressed when the count is zero in order to draw attention to the non-zero counts.",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Scope 'When count data are presented' covers count tabulations in this table.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p11:b11",
+          "page": 11,
+          "start": 581,
+          "end": 719
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "method_only",
+      "v2_confidence": "likely",
+      "v2_reason": "Formatting rule regarding zero counts.",
+      "v2_original_field": "statistics"
+    },
+    {
+      "request_id": "9a95684fb307b21dfd91b391a4ce38c8d7c52769fc3b78e0ec6995d54f975ef2",
+      "claim_index": 18,
+      "raw_claim": {
+        "field": "missing_data",
+        "value": "A row denoted “Missing” will be included in count tabulations",
+        "source": "sap",
+        "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+        "exact_quote": "A row denoted “Missing” will be included in count tabulations where",
+        "applicability": "uncertain",
+        "reason": "Scope 'count tabulations' plausibly covers this table but the sentence is truncated and condition unclear."
+      },
+      "field": "missing_data",
+      "value": "A row denoted “Missing” will be included in count tabulations",
+      "source": "sap",
+      "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+      "exact_quote": "A row denoted “Missing” will be included in count tabulations where",
+      "applicability": "uncertain",
+      "reason": "Scope 'count tabulations' plausibly covers this table but the sentence is truncated and condition unclear.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p11:b11",
+          "page": 11,
+          "start": 720,
+          "end": 787
+        }
+      ],
+      "status": "needs_review",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "prior_uncertainty_or_location_ambiguity"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "needs_review",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "display_requirement",
+      "v2_confidence": "likely",
+      "v2_reason": "General display rule for missing data row."
+    }
+  ],
+  "bindings": [
+    {
+      "element_path": "population",
+      "value": "ITT Analysis Set",
+      "status": "title_candidate_needs_review",
+      "evidence": [
+        {
+          "source": "title",
+          "exact_quote": "ITT Analysis Set"
+        }
+      ]
+    },
+    {
+      "element_path": "columns.groups[0].label",
+      "value": "Tenalisib 800 mg BID",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        30000
+      ],
+      "evidence": [
+        {
+          "claim_index": 30000,
+          "field": "study_profile.display_groups",
+          "value": "Tenalisib 800 mg BID",
+          "source": "sap",
+          "chunk_id": "chunk:b071fdce3a9fc77f68c6",
+          "exact_quote": "Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).",
+          "source_spans": [
+            {
+              "page": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "columns.groups[1].label",
+      "value": "Tenalisib 1200 mg BID",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        30001
+      ],
+      "evidence": [
+        {
+          "claim_index": 30001,
+          "field": "study_profile.display_groups",
+          "value": "Tenalisib 1200 mg BID",
+          "source": "sap",
+          "chunk_id": "chunk:b071fdce3a9fc77f68c6",
+          "exact_quote": "Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).",
+          "source_spans": [
+            {
+              "page": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "columns.total.enabled",
+      "value": true,
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        14
+      ],
+      "evidence": [
+        {
+          "claim_index": 14,
+          "field": "treatment_groups",
+          "value": "All the patient data will be summarized by treatment group and overall",
+          "source": "sap",
+          "chunk_id": "chunk:155df904e1679db814d8",
+          "exact_quote": "All the patient data will be summarized by treatment group and overall.",
+          "source_spans": [
+            {
+              "block_id": "sap:p12:b2",
+              "page": 12,
+              "start": 248,
+              "end": 319
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "columns.total.label",
+      "value": "overall",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        30900
+      ],
+      "evidence": [
+        {
+          "claim_index": 30900,
+          "field": "study_profile.total_label",
+          "value": "overall",
+          "source": "sap",
+          "chunk_id": "chunk:256e13176cee17ccffa8",
+          "exact_quote": "A tabular presentation of the patient disposition data will be provided by treatment group and overall.",
+          "source_spans": [
+            {
+              "page": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "row_blocks[0].items[6]",
+      "value": "Objective response rate (CR + PR)",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        0
+      ],
+      "evidence": [
+        {
+          "claim_index": 0,
+          "field": "endpoint",
+          "value": "Objective Response Rate",
+          "source": "title",
+          "chunk_id": null,
+          "exact_quote": "Summary of Objective Response Rate and Clinical Benefit Rate – ITT Analysis Set",
+          "source_spans": []
+        }
+      ]
+    },
+    {
+      "element_path": "footnotes.denominator[0]",
+      "value": "[CANDIDATE] Unless otherwise specified, the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest.",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        13
+      ],
+      "evidence": [
+        {
+          "claim_index": 13,
+          "field": "denominator",
+          "value": "the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest",
+          "source": "sap",
+          "chunk_id": "chunk:155df904e1679db814d8",
+          "exact_quote": "Unless otherwise specified, the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest.",
+          "source_spans": [
+            {
+              "block_id": "sap:p12:b2",
+              "page": 12,
+              "start": 56,
+              "end": 247
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "footnotes.confidence_intervals[0]",
+      "value": "[CANDIDATE] The percentages of CR+PR+SD>=24 weeks will be calculated and presented along with 95% confidence intervals of these percentages.",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        8
+      ],
+      "evidence": [
+        {
+          "claim_index": 8,
+          "field": "confidence_intervals",
+          "value": "95% confidence intervals of these percentages",
+          "source": "sap",
+          "chunk_id": "chunk:58732128b42fcd0f53bf",
+          "exact_quote": "The percentages of CR+PR+SD>=24 weeks will be calculated and presented along with 95% confidence intervals of these percentages.",
+          "source_spans": [
+            {
+              "block_id": "sap:p17:b4",
+              "page": 17,
+              "start": 92,
+              "end": 220
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "footnotes.confidence_intervals[1]",
+      "value": "[CANDIDATE] Discrete data will be summarized using frequency counts and percentages and where appropriate, the 95% Confidence Intervals (CIs) will be presented.",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        16
+      ],
+      "evidence": [
+        {
+          "claim_index": 16,
+          "field": "confidence_intervals",
+          "value": "where appropriate, the 95% Confidence Intervals (CIs) will be presented",
+          "source": "sap",
+          "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+          "exact_quote": "Discrete data will be summarized using frequency counts and percentages and where appropriate, the 95% Confidence Intervals (CIs) will be presented.",
+          "source_spans": [
+            {
+              "block_id": "sap:p11:b11",
+              "page": 11,
+              "start": 432,
+              "end": 580
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "footnotes.missing_data[0]",
+      "value": "[CANDIDATE] A row denoted “Missing” will be included in count tabulations where",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        18
+      ],
+      "evidence": [
+        {
+          "claim_index": 18,
+          "field": "missing_data",
+          "value": "A row denoted “Missing” will be included in count tabulations",
+          "source": "sap",
+          "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+          "exact_quote": "A row denoted “Missing” will be included in count tabulations where",
+          "source_spans": [
+            {
+              "block_id": "sap:p11:b11",
+              "page": 11,
+              "start": 720,
+              "end": 787
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "footnotes.analysis_methods[0]",
+      "value": "[CANDIDATE] When count data are presented, the percentage will be suppressed when the count is zero in order to draw attention to the non-zero counts.",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        17
+      ],
+      "evidence": [
+        {
+          "claim_index": 17,
+          "field": "analysis_methods",
+          "value": "the percentage will be suppressed when the count is zero",
+          "source": "sap",
+          "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+          "exact_quote": "When count data are presented, the percentage will be suppressed when the count is zero in order to draw attention to the non-zero counts.",
+          "source_spans": [
+            {
+              "block_id": "sap:p11:b11",
+              "page": 11,
+              "start": 581,
+              "end": 719
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "question_id": "Q001",
+      "element_path": "columns.groups",
+      "kind": "needs_review",
+      "question": "Confirm complete set of group columns and labels.",
+      "answer": null
+    },
+    {
+      "question_id": "Q002",
+      "element_path": "columns.stub_header",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q003",
+      "element_path": "row_blocks[0].items[10]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q004",
+      "element_path": "row_blocks[0].items[11]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q005",
+      "element_path": "row_blocks[0].items[12]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q006",
+      "element_path": "row_blocks[0].items[13]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q007",
+      "element_path": "row_blocks[0].items",
+      "kind": "needs_review",
+      "question": "Confirm all proposed row labels, statistic formats and placement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q008",
+      "element_path": "footnotes[KB_1]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q009",
+      "element_path": "footnotes[KB_2]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q010",
+      "element_path": "footnotes[FN_DENOM]",
+      "kind": "needs_review",
+      "question": "Confirm FN_DENOM study-specific definition",
+      "answer": null
+    },
+    {
+      "question_id": "Q011",
+      "element_path": "footnotes[FN_CI]",
+      "kind": "needs_review",
+      "question": "Confirm FN_CI study-specific definition",
+      "answer": null
+    },
+    {
+      "question_id": "Q012",
+      "element_path": "columns.comparison_columns",
+      "kind": "needs_review",
+      "question": "Confirm whether comparison columns/rows are needed; not rendered.",
+      "answer": null
+    },
+    {
+      "question_id": "Q013",
+      "element_path": "columns.groups",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Treatment groups / cohorts",
+      "answer": null
+    },
+    {
+      "question_id": "Q014",
+      "element_path": "columns.total",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Total column on/off and membership",
+      "answer": null
+    },
+    {
+      "question_id": "Q015",
+      "element_path": "row_blocks[endpoint].items",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Response categories and rate definition",
+      "answer": null
+    },
+    {
+      "question_id": "Q016",
+      "element_path": "footnotes[FN_CI]",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Confidence-interval method and level",
+      "answer": null
+    },
+    {
+      "question_id": "Q017",
+      "element_path": "columns.comparison_columns",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Between-group estimate and test labels",
+      "answer": null
+    }
+  ],
+  "notes": [
+    "Only retained literal claims are mapped; mapping is not independent semantic validation.",
+    "Template proposals remain visible and do not establish study-specific requirements.",
+    "The local draft-only statistic placeholder and draft header do not change the approved style guide.",
+    "Some extracted claims may remain only in this audit rather than in the table.",
+    "Comparison columns/rows are not automatically mapped in this initial adapter."
+  ],
+  "clinical_confirmation": false,
+  "generation_authorized": false,
+  "new_llm_calls": 0,
+  "adaptation_mode": {
+    "enhanced_mapping": true,
+    "convention_kb": true,
+    "study_profile": true
+  },
+  "study_profile": {
+    "version": "study-profile-v3",
+    "study_id": "RP6530-2101",
+    "display_groups": [
+      {
+        "label": "Tenalisib 800 mg BID",
+        "chunk_id": "chunk:b071fdce3a9fc77f68c6",
+        "quote": "Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).",
+        "pages": [
+          5
+        ]
+      },
+      {
+        "label": "Tenalisib 1200 mg BID",
+        "chunk_id": "chunk:b071fdce3a9fc77f68c6",
+        "quote": "Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).",
+        "pages": [
+          5
+        ]
+      }
+    ],
+    "total_label": {
+      "label": "overall",
+      "chunk_id": "chunk:256e13176cee17ccffa8",
+      "quote": "A tabular presentation of the patient disposition data will be provided by treatment group and overall.",
+      "pages": [
+        14
+      ]
+    },
+    "visits": [
+      {
+        "label": "Screening",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "Screening -28 to 0 -",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "C1D1",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "C1D1 1 0",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "C1D15",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "C1D15 15 14 – 16",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "C2D1",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "C2D1 29 28 – 30",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "C2D15",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "C2D15 43 40 – 46",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "C3D1",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "C3D1 57 54 – 60",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "Monthly visits (C4 onward up to 2 year)",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "Monthly visits (C4 onward up to 2 year) - ±3",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "Efficacy Visits (C5, C7, C9… up to 2 year)",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "Efficacy Visits (C5, C7, C9… up to 2 year) - ±7",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "EOT",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "EOT - +7",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "EOS",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "EOS - +30",
+        "pages": [
+          9
+        ]
+      }
+    ],
+    "analysis_sets": [
+      {
+        "label": "Safety Population",
+        "chunk_id": "chunk:b2cafa0de56c60711665",
+        "quote": "The Safety Population will include all patients who receive at least 1 dose of the study medication.",
+        "pages": [
+          14
+        ]
+      }
+    ],
+    "coding": [
+      {
+        "label": "NCI-CTCAE Version 5.0",
+        "chunk_id": "chunk:5b46c97403faf7eda5d1",
+        "quote": "• Number of Serious adverse events (SAE) evaluated and graded using NCI-CTCAE Version 5.0.",
+        "pages": [
+          10
+        ]
+      }
+    ]
+  },
+  "convention_kb": {
+    "version": "0.1-draft",
+    "sha256": "c4b3609497273f02418dc733147530eae9d9547eaf30285a97ee06bcf5f7067d",
+    "entry": "TBL_RESPONSE_RATE::binary_response",
+    "match_basis": "title_trigger",
+    "defaults_used": [
+      {
+        "element_path": "columns.stub_header",
+        "value": "Variable",
+        "kb_entry": "TBL_RESPONSE_RATE::binary_response"
+      },
+      {
+        "element_path": "row_blocks[0].items[10]",
+        "value": "Responders",
+        "kb_entry": "TBL_RESPONSE_RATE::binary_response"
+      },
+      {
+        "element_path": "row_blocks[0].items[11]",
+        "value": "Non-responders (including missing)",
+        "kb_entry": "TBL_RESPONSE_RATE::binary_response"
+      },
+      {
+        "element_path": "row_blocks[0].items[12]",
+        "value": "Difference vs control (95% CI)",
+        "kb_entry": "TBL_RESPONSE_RATE::binary_response"
+      },
+      {
+        "element_path": "row_blocks[0].items[13]",
+        "value": "p-value",
+        "kb_entry": "TBL_RESPONSE_RATE::binary_response"
+      },
+      {
+        "element_path": "footnotes[KB_1]",
+        "value": "N = Number of participants in the ITT Analysis Set.",
+        "kb_entry": "TBL_RESPONSE_RATE::binary_response"
+      },
+      {
+        "element_path": "footnotes[KB_2]",
+        "value": "n = Number of participants in the specified category.",
+        "kb_entry": "TBL_RESPONSE_RATE::binary_response"
+      }
+    ]
+  }
+}

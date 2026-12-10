@@ -1,0 +1,1717 @@
+{
+  "version": "draft-shell-v1",
+  "status": "unconfirmed_draft",
+  "tfl_id": "14.1.3.1",
+  "sap_sha256": "01700c9d98314e587c49b1123a232b585c17b0046d0e27eefaadd7b0add9fe2a",
+  "template_id": "TBL_VARIABLE_SUMMARY",
+  "layout_preset": "demographics",
+  "preset_basis": "agent_proposed_unconfirmed",
+  "matching_protocol_valid": true,
+  "source_claims": [
+    {
+      "request_id": "1b948aed12e69719187b30d28d98956b8a40e3f859230d99838fb66350eca5b8",
+      "claim_index": 0,
+      "raw_claim": {
+        "field": "analysis_population",
+        "value": "all the patients in the Safety analysis Set",
+        "source": "sap",
+        "chunk_id": "chunk:73a39ec061990f106ee1",
+        "exact_quote": "All demographic and baseline summaries will be based on all the patients in the Safety analysis Set.",
+        "applicability": "target_specific",
+        "reason": "Directly states the population for demographic and baseline summaries, matching the target table."
+      },
+      "field": "analysis_population",
+      "value": "all the patients in the Safety analysis Set",
+      "source": "sap",
+      "chunk_id": "chunk:73a39ec061990f106ee1",
+      "exact_quote": "All demographic and baseline summaries will be based on all the patients in the Safety analysis Set.",
+      "applicability": "target_specific",
+      "reason": "Directly states the population for demographic and baseline summaries, matching the target table.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p15:b8",
+          "page": 15,
+          "start": 51,
+          "end": 151
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Explicitly specifies the analysis population for demographic and baseline summaries."
+    },
+    {
+      "request_id": "1b948aed12e69719187b30d28d98956b8a40e3f859230d99838fb66350eca5b8",
+      "claim_index": 1,
+      "raw_claim": {
+        "field": "statistics",
+        "value": "n, mean, Standard Deviation, median, minimum, maximum",
+        "source": "sap",
+        "chunk_id": "chunk:73a39ec061990f106ee1",
+        "exact_quote": "Demographic and baseline characteristics data will be summarized using descriptive statistics (n, mean, Standard Deviation, median, minimum, maximum) for continuous variables, and using frequencies and percentages for categorical variables by treatment groups and overall.",
+        "applicability": "target_specific",
+        "reason": "Specifies descriptive statistics for continuous variables in demographic and baseline summaries."
+      },
+      "field": "statistics",
+      "value": "n, mean, Standard Deviation, median, minimum, maximum",
+      "source": "sap",
+      "chunk_id": "chunk:73a39ec061990f106ee1",
+      "exact_quote": "Demographic and baseline characteristics data will be summarized using descriptive statistics (n, mean, Standard Deviation, median, minimum, maximum) for continuous variables, and using frequencies and percentages for categorical variables by treatment groups and overall.",
+      "applicability": "target_specific",
+      "reason": "Specifies descriptive statistics for continuous variables in demographic and baseline summaries.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p15:b8",
+          "page": 15,
+          "start": 152,
+          "end": 424
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Directly defines continuous summary statistics for demographic and baseline characteristics."
+    },
+    {
+      "request_id": "1b948aed12e69719187b30d28d98956b8a40e3f859230d99838fb66350eca5b8",
+      "claim_index": 2,
+      "raw_claim": {
+        "field": "statistics",
+        "value": "frequencies and percentages",
+        "source": "sap",
+        "chunk_id": "chunk:73a39ec061990f106ee1",
+        "exact_quote": "Demographic and baseline characteristics data will be summarized using descriptive statistics (n, mean, Standard Deviation, median, minimum, maximum) for continuous variables, and using frequencies and percentages for categorical variables by treatment groups and overall.",
+        "applicability": "target_specific",
+        "reason": "Specifies frequencies and percentages for categorical variables in demographic and baseline summaries."
+      },
+      "field": "statistics",
+      "value": "frequencies and percentages",
+      "source": "sap",
+      "chunk_id": "chunk:73a39ec061990f106ee1",
+      "exact_quote": "Demographic and baseline characteristics data will be summarized using descriptive statistics (n, mean, Standard Deviation, median, minimum, maximum) for continuous variables, and using frequencies and percentages for categorical variables by treatment groups and overall.",
+      "applicability": "target_specific",
+      "reason": "Specifies frequencies and percentages for categorical variables in demographic and baseline summaries.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p15:b8",
+          "page": 15,
+          "start": 152,
+          "end": 424
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Directly defines categorical summary statistics for demographic and baseline characteristics."
+    },
+    {
+      "request_id": "1b948aed12e69719187b30d28d98956b8a40e3f859230d99838fb66350eca5b8",
+      "claim_index": 3,
+      "raw_claim": {
+        "field": "treatment_groups",
+        "value": "by treatment groups and overall",
+        "source": "sap",
+        "chunk_id": "chunk:73a39ec061990f106ee1",
+        "exact_quote": "Demographic and baseline characteristics data will be summarized using descriptive statistics (n, mean, Standard Deviation, median, minimum, maximum) for continuous variables, and using frequencies and percentages for categorical variables by treatment groups and overall.",
+        "applicability": "target_specific",
+        "reason": "States grouping by treatment groups and overall for demographic and baseline summaries."
+      },
+      "field": "treatment_groups",
+      "value": "by treatment groups and overall",
+      "source": "sap",
+      "chunk_id": "chunk:73a39ec061990f106ee1",
+      "exact_quote": "Demographic and baseline characteristics data will be summarized using descriptive statistics (n, mean, Standard Deviation, median, minimum, maximum) for continuous variables, and using frequencies and percentages for categorical variables by treatment groups and overall.",
+      "applicability": "target_specific",
+      "reason": "States grouping by treatment groups and overall for demographic and baseline summaries.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p15:b8",
+          "page": 15,
+          "start": 152,
+          "end": 424
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Defines column grouping by treatment groups and overall for demographic and baseline characteristics."
+    },
+    {
+      "request_id": "1b948aed12e69719187b30d28d98956b8a40e3f859230d99838fb66350eca5b8",
+      "claim_index": 4,
+      "raw_claim": {
+        "field": "row_requirements",
+        "value": "age, race, gender, height, etc.",
+        "source": "sap",
+        "chunk_id": "chunk:73a39ec061990f106ee1",
+        "exact_quote": "Demographic characteristics will include age, race, gender, height, etc.",
+        "applicability": "target_specific",
+        "reason": "Lists demographic characteristics to be included as rows."
+      },
+      "field": "row_requirements",
+      "value": "age, race, gender, height, etc.",
+      "source": "sap",
+      "chunk_id": "chunk:73a39ec061990f106ee1",
+      "exact_quote": "Demographic characteristics will include age, race, gender, height, etc.",
+      "applicability": "target_specific",
+      "reason": "Lists demographic characteristics to be included as rows.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p15:b8",
+          "page": 15,
+          "start": 425,
+          "end": 497
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Lists specific demographic row variables to be included in this summary."
+    },
+    {
+      "request_id": "1b948aed12e69719187b30d28d98956b8a40e3f859230d99838fb66350eca5b8",
+      "claim_index": 5,
+      "raw_claim": {
+        "field": "row_requirements",
+        "value": "time from initial diagnosis to enrolment, staging, number of prior therapies, (systemic therapy, radiotherapy and cancer surgery), type of cancer (locally advanced/metastatic), type of metastasis (de novo/recurrent), time from date of last therapy to enrolment, ECOG performance status, etc.",
+        "source": "sap",
+        "chunk_id": "chunk:73a39ec061990f106ee1",
+        "exact_quote": "Disease characteristics will include time from initial diagnosis to enrolment, staging, number of prior therapies, (systemic therapy, radiotherapy and cancer surgery), type of cancer (locally advanced/metastatic), type of metastasis (de novo/recurrent), time from date of last therapy to enrolment, ECOG performance status, etc.",
+        "applicability": "target_specific",
+        "reason": "Lists disease characteristics to be included as rows."
+      },
+      "field": "row_requirements",
+      "value": "time from initial diagnosis to enrolment, staging, number of prior therapies, (systemic therapy, radiotherapy and cancer surgery), type of cancer (locally advanced/metastatic), type of metastasis (de novo/recurrent), time from date of last therapy to enrolment, ECOG performance status, etc.",
+      "source": "sap",
+      "chunk_id": "chunk:73a39ec061990f106ee1",
+      "exact_quote": "Disease characteristics will include time from initial diagnosis to enrolment, staging, number of prior therapies, (systemic therapy, radiotherapy and cancer surgery), type of cancer (locally advanced/metastatic), type of metastasis (de novo/recurrent), time from date of last therapy to enrolment, ECOG performance status, etc.",
+      "applicability": "target_specific",
+      "reason": "Lists disease characteristics to be included as rows.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p15:b8",
+          "page": 15,
+          "start": 498,
+          "end": 826
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Lists disease baseline characteristics row variables to be summarized in this table."
+    },
+    {
+      "request_id": "1b948aed12e69719187b30d28d98956b8a40e3f859230d99838fb66350eca5b8",
+      "claim_index": 6,
+      "raw_claim": {
+        "field": "row_requirements",
+        "value": "by metastasis type (de novo metastasis, recurrent (loco regional/distal) metastasis) and overall",
+        "source": "sap",
+        "chunk_id": "chunk:73a39ec061990f106ee1",
+        "exact_quote": "The demographic and baseline characteristics will also be summarized by metastasis type (de novo metastasis, recurrent (loco regional/distal) metastasis) and overall.",
+        "applicability": "target_specific",
+        "reason": "States additional grouping by metastasis type for demographic and baseline characteristics."
+      },
+      "field": "row_requirements",
+      "value": "by metastasis type (de novo metastasis, recurrent (loco regional/distal) metastasis) and overall",
+      "source": "sap",
+      "chunk_id": "chunk:73a39ec061990f106ee1",
+      "exact_quote": "The demographic and baseline characteristics will also be summarized by metastasis type (de novo metastasis, recurrent (loco regional/distal) metastasis) and overall.",
+      "applicability": "target_specific",
+      "reason": "States additional grouping by metastasis type for demographic and baseline characteristics.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p15:b8",
+          "page": 15,
+          "start": 827,
+          "end": 993
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Specifies subgroup breakdown/row summaries by metastasis type for baseline characteristics."
+    },
+    {
+      "request_id": "1b948aed12e69719187b30d28d98956b8a40e3f859230d99838fb66350eca5b8",
+      "claim_index": 7,
+      "raw_claim": {
+        "field": "denominator",
+        "value": "the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest",
+        "source": "sap",
+        "chunk_id": "chunk:155df904e1679db814d8",
+        "exact_quote": "Unless otherwise specified, the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest.",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Scope word 'Unless otherwise specified' applies generally to percentages, covering this table."
+      },
+      "field": "denominator",
+      "value": "the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest",
+      "source": "sap",
+      "chunk_id": "chunk:155df904e1679db814d8",
+      "exact_quote": "Unless otherwise specified, the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest.",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Scope word 'Unless otherwise specified' applies generally to percentages, covering this table.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p12:b2",
+          "page": 12,
+          "start": 56,
+          "end": 247
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope",
+        "conditional_general_rule"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "method_only",
+      "v2_confidence": "likely",
+      "v2_reason": "General rule defining the denominator for percentage calculations applicable to this table."
+    },
+    {
+      "request_id": "1b948aed12e69719187b30d28d98956b8a40e3f859230d99838fb66350eca5b8",
+      "claim_index": 8,
+      "raw_claim": {
+        "field": "treatment_groups",
+        "value": "by treatment group and overall",
+        "source": "sap",
+        "chunk_id": "chunk:155df904e1679db814d8",
+        "exact_quote": "All the patient data will be summarized by treatment group and overall.",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Scope 'All the patient data' covers this table's summaries."
+      },
+      "field": "treatment_groups",
+      "value": "by treatment group and overall",
+      "source": "sap",
+      "chunk_id": "chunk:155df904e1679db814d8",
+      "exact_quote": "All the patient data will be summarized by treatment group and overall.",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Scope 'All the patient data' covers this table's summaries.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p12:b2",
+          "page": 12,
+          "start": 248,
+          "end": 319
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "General rule specifying data presentation by treatment group and overall."
+    },
+    {
+      "request_id": "1b948aed12e69719187b30d28d98956b8a40e3f859230d99838fb66350eca5b8",
+      "claim_index": 9,
+      "raw_claim": {
+        "field": "statistics",
+        "value": "number of patients (n), mean, standard deviation (SD), median, minimum, and maximum",
+        "source": "sap",
+        "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+        "exact_quote": "Continuous data will be summarized using descriptive statistics (number of patients (n), mean, standard deviation (SD), median, minimum, and maximum).",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Scope 'Continuous data' applies to continuous variables in this table."
+      },
+      "field": "statistics",
+      "value": "number of patients (n), mean, standard deviation (SD), median, minimum, and maximum",
+      "source": "sap",
+      "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+      "exact_quote": "Continuous data will be summarized using descriptive statistics (number of patients (n), mean, standard deviation (SD), median, minimum, and maximum).",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Scope 'Continuous data' applies to continuous variables in this table.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p11:b11",
+          "page": 11,
+          "start": 92,
+          "end": 242
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "General rule for continuous statistics applicable to all baseline/summary tables."
+    },
+    {
+      "request_id": "1b948aed12e69719187b30d28d98956b8a40e3f859230d99838fb66350eca5b8",
+      "claim_index": 10,
+      "raw_claim": {
+        "field": "statistics",
+        "value": "frequency counts and percentages",
+        "source": "sap",
+        "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+        "exact_quote": "Discrete data will be summarized using frequency counts and percentages and where appropriate, the 95% Confidence Intervals (CIs) will be presented.",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Scope 'Discrete data' applies to categorical variables in this table."
+      },
+      "field": "statistics",
+      "value": "frequency counts and percentages",
+      "source": "sap",
+      "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+      "exact_quote": "Discrete data will be summarized using frequency counts and percentages and where appropriate, the 95% Confidence Intervals (CIs) will be presented.",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Scope 'Discrete data' applies to categorical variables in this table.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p11:b11",
+          "page": 11,
+          "start": 432,
+          "end": 580
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "General rule for discrete statistics applicable to all summary tables."
+    },
+    {
+      "request_id": "1b948aed12e69719187b30d28d98956b8a40e3f859230d99838fb66350eca5b8",
+      "claim_index": 11,
+      "raw_claim": {
+        "field": "confidence_intervals",
+        "value": "95% Confidence Intervals (CIs)",
+        "source": "sap",
+        "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+        "exact_quote": "Discrete data will be summarized using frequency counts and percentages and where appropriate, the 95% Confidence Intervals (CIs) will be presented.",
+        "applicability": "uncertain",
+        "reason": "Scope 'Discrete data' applies but 'where appropriate' leaves applicability to this table unclear."
+      },
+      "field": "confidence_intervals",
+      "value": "95% Confidence Intervals (CIs)",
+      "source": "sap",
+      "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+      "exact_quote": "Discrete data will be summarized using frequency counts and percentages and where appropriate, the 95% Confidence Intervals (CIs) will be presented.",
+      "applicability": "uncertain",
+      "reason": "Scope 'Discrete data' applies but 'where appropriate' leaves applicability to this table unclear.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p11:b11",
+          "page": 11,
+          "start": 432,
+          "end": 580
+        }
+      ],
+      "status": "needs_review",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "prior_uncertainty_or_location_ambiguity"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "needs_review",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "display_requirement",
+      "v2_confidence": "likely",
+      "v2_reason": "General rule stating 95% CIs are presented where appropriate."
+    },
+    {
+      "request_id": "1b948aed12e69719187b30d28d98956b8a40e3f859230d99838fb66350eca5b8",
+      "claim_index": 12,
+      "raw_claim": {
+        "field": "statistics",
+        "value": "the percentage will be suppressed when the count is zero",
+        "source": "sap",
+        "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+        "exact_quote": "When count data are presented, the percentage will be suppressed when the count is zero in order to draw attention to the non-zero counts.",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Scope 'When count data are presented' covers count tabulations such as this table."
+      },
+      "field": "analysis_methods",
+      "value": "the percentage will be suppressed when the count is zero",
+      "source": "sap",
+      "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+      "exact_quote": "When count data are presented, the percentage will be suppressed when the count is zero in order to draw attention to the non-zero counts.",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Scope 'When count data are presented' covers count tabulations such as this table.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p11:b11",
+          "page": 11,
+          "start": 581,
+          "end": 719
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "method_only",
+      "v2_confidence": "confirmed",
+      "v2_reason": "General formatting/methodology rule for suppressing zero percentages.",
+      "v2_original_field": "statistics"
+    },
+    {
+      "request_id": "1b948aed12e69719187b30d28d98956b8a40e3f859230d99838fb66350eca5b8",
+      "claim_index": 13,
+      "raw_claim": {
+        "field": "missing_data",
+        "value": "A row denoted “Missing” will be included in count tabulations",
+        "source": "sap",
+        "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+        "exact_quote": "A row denoted “Missing” will be included in count tabulations where",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Scope 'count tabulations' covers categorical summaries in this table; passage is truncated."
+      },
+      "field": "missing_data",
+      "value": "A row denoted “Missing” will be included in count tabulations",
+      "source": "sap",
+      "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+      "exact_quote": "A row denoted “Missing” will be included in count tabulations where",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Scope 'count tabulations' covers categorical summaries in this table; passage is truncated.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p11:b11",
+          "page": 11,
+          "start": 720,
+          "end": 787
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "General requirement to include a Missing category row in count tabulations."
+    },
+    {
+      "request_id": "1b948aed12e69719187b30d28d98956b8a40e3f859230d99838fb66350eca5b8",
+      "claim_index": 14,
+      "raw_claim": {
+        "field": "row_requirements",
+        "value": "de novo metastasis, recurrent (locoregional/distal) metastasis and Overall",
+        "source": "sap",
+        "chunk_id": "chunk:f67c57e5439068662a57",
+        "exact_quote": "The following sub-group analysis will be performed only for demographics, baseline characteristics and efficacy tables:\n1. de novo metastasis, recurrent (locoregional/distal) metastasis and Overall.",
+        "applicability": "target_specific",
+        "reason": "Subgroup analysis explicitly applies to demographics and baseline characteristics tables."
+      },
+      "field": "row_requirements",
+      "value": "de novo metastasis, recurrent (locoregional/distal) metastasis and Overall",
+      "source": "sap",
+      "chunk_id": "chunk:f67c57e5439068662a57",
+      "exact_quote": "The following sub-group analysis will be performed only for demographics, baseline characteristics and efficacy tables:\n1. de novo metastasis, recurrent (locoregional/distal) metastasis and Overall.",
+      "applicability": "target_specific",
+      "reason": "Subgroup analysis explicitly applies to demographics and baseline characteristics tables.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p14:b6",
+          "page": 14,
+          "start": 0,
+          "end": 119
+        },
+        {
+          "block_id": "sap:p14:b8",
+          "page": 14,
+          "start": 0,
+          "end": 78
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Explicit subgroup analysis requirement for demographics and baseline characteristics tables."
+    },
+    {
+      "request_id": "1b948aed12e69719187b30d28d98956b8a40e3f859230d99838fb66350eca5b8",
+      "claim_index": 15,
+      "raw_claim": {
+        "field": "analysis_population",
+        "value": "Safety Population will include all patients who receive at least 1 dose of the study medication",
+        "source": "sap",
+        "chunk_id": "chunk:b2cafa0de56c60711665",
+        "exact_quote": "The Safety Population will include all patients who receive at least 1 dose of the study medication.",
+        "applicability": "target_specific",
+        "reason": "Defines the Safety Population named in the target title."
+      },
+      "field": "analysis_population",
+      "value": "Safety Population will include all patients who receive at least 1 dose of the study medication",
+      "source": "sap",
+      "chunk_id": "chunk:b2cafa0de56c60711665",
+      "exact_quote": "The Safety Population will include all patients who receive at least 1 dose of the study medication.",
+      "applicability": "target_specific",
+      "reason": "Defines the Safety Population named in the target title.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p14:b12",
+          "page": 14,
+          "start": 24,
+          "end": 124
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "definition_only",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Defines the criteria for the Safety Population."
+    },
+    {
+      "request_id": "1b948aed12e69719187b30d28d98956b8a40e3f859230d99838fb66350eca5b8",
+      "claim_index": 16,
+      "raw_claim": {
+        "field": "analysis_population",
+        "value": "This population will be used for safety analysis",
+        "source": "sap",
+        "chunk_id": "chunk:b2cafa0de56c60711665",
+        "exact_quote": "This population will be used for safety analysis.",
+        "applicability": "uncertain",
+        "reason": "Links Safety Population to safety analysis; whether demographic/baseline table counts as safety analysis is not explicit."
+      },
+      "field": "analysis_population",
+      "value": "This population will be used for safety analysis",
+      "source": "sap",
+      "chunk_id": "chunk:b2cafa0de56c60711665",
+      "exact_quote": "This population will be used for safety analysis.",
+      "applicability": "uncertain",
+      "reason": "Links Safety Population to safety analysis; whether demographic/baseline table counts as safety analysis is not explicit.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p14:b12",
+          "page": 14,
+          "start": 125,
+          "end": 174
+        }
+      ],
+      "status": "needs_review",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "prior_uncertainty_or_location_ambiguity"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "needs_review",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "definition_only",
+      "v2_confidence": "likely",
+      "v2_reason": "States the general purpose of the Safety Population."
+    },
+    {
+      "request_id": "1b948aed12e69719187b30d28d98956b8a40e3f859230d99838fb66350eca5b8",
+      "claim_index": 28,
+      "raw_claim": {
+        "field": "endpoint",
+        "value": "Demographic and Baseline Characteristics",
+        "source": "title",
+        "chunk_id": null,
+        "exact_quote": "Demographic and Baseline Characteristics – Safety Analysis Set",
+        "applicability": "target_specific",
+        "reason": "Title names the endpoint/table content."
+      },
+      "field": "endpoint",
+      "value": "Demographic and Baseline Characteristics",
+      "source": "title",
+      "chunk_id": null,
+      "exact_quote": "Demographic and Baseline Characteristics – Safety Analysis Set",
+      "applicability": "target_specific",
+      "reason": "Title names the endpoint/table content.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [],
+      "status": "title_explicit_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "title_only"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "title_explicit_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "likely",
+      "v2_reason": "Target table title confirming table content."
+    },
+    {
+      "request_id": "1b948aed12e69719187b30d28d98956b8a40e3f859230d99838fb66350eca5b8",
+      "claim_index": 29,
+      "raw_claim": {
+        "field": "analysis_population",
+        "value": "Safety Analysis Set",
+        "source": "title",
+        "chunk_id": null,
+        "exact_quote": "Demographic and Baseline Characteristics – Safety Analysis Set",
+        "applicability": "target_specific",
+        "reason": "Title names the analysis population."
+      },
+      "field": "analysis_population",
+      "value": "Safety Analysis Set",
+      "source": "title",
+      "chunk_id": null,
+      "exact_quote": "Demographic and Baseline Characteristics – Safety Analysis Set",
+      "applicability": "target_specific",
+      "reason": "Title names the analysis population.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [],
+      "status": "title_explicit_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "title_only"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "title_explicit_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "likely",
+      "v2_reason": "Target table title specifying the analysis population."
+    }
+  ],
+  "bindings": [
+    {
+      "element_path": "population",
+      "value": "Safety Analysis Set",
+      "status": "title_candidate_needs_review",
+      "evidence": [
+        {
+          "source": "title",
+          "exact_quote": "Safety Analysis Set"
+        }
+      ]
+    },
+    {
+      "element_path": "columns.groups[0].label",
+      "value": "Tenalisib 800 mg BID",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        30000
+      ],
+      "evidence": [
+        {
+          "claim_index": 30000,
+          "field": "study_profile.display_groups",
+          "value": "Tenalisib 800 mg BID",
+          "source": "sap",
+          "chunk_id": "chunk:b071fdce3a9fc77f68c6",
+          "exact_quote": "Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).",
+          "source_spans": [
+            {
+              "page": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "columns.groups[1].label",
+      "value": "Tenalisib 1200 mg BID",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        30001
+      ],
+      "evidence": [
+        {
+          "claim_index": 30001,
+          "field": "study_profile.display_groups",
+          "value": "Tenalisib 1200 mg BID",
+          "source": "sap",
+          "chunk_id": "chunk:b071fdce3a9fc77f68c6",
+          "exact_quote": "Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).",
+          "source_spans": [
+            {
+              "page": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "columns.total.enabled",
+      "value": true,
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        3,
+        8
+      ],
+      "evidence": [
+        {
+          "claim_index": 3,
+          "field": "treatment_groups",
+          "value": "by treatment groups and overall",
+          "source": "sap",
+          "chunk_id": "chunk:73a39ec061990f106ee1",
+          "exact_quote": "Demographic and baseline characteristics data will be summarized using descriptive statistics (n, mean, Standard Deviation, median, minimum, maximum) for continuous variables, and using frequencies and percentages for categorical variables by treatment groups and overall.",
+          "source_spans": [
+            {
+              "block_id": "sap:p15:b8",
+              "page": 15,
+              "start": 152,
+              "end": 424
+            }
+          ]
+        },
+        {
+          "claim_index": 8,
+          "field": "treatment_groups",
+          "value": "by treatment group and overall",
+          "source": "sap",
+          "chunk_id": "chunk:155df904e1679db814d8",
+          "exact_quote": "All the patient data will be summarized by treatment group and overall.",
+          "source_spans": [
+            {
+              "block_id": "sap:p12:b2",
+              "page": 12,
+              "start": 248,
+              "end": 319
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "columns.total.label",
+      "value": "overall",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        30900
+      ],
+      "evidence": [
+        {
+          "claim_index": 30900,
+          "field": "study_profile.total_label",
+          "value": "overall",
+          "source": "sap",
+          "chunk_id": "chunk:256e13176cee17ccffa8",
+          "exact_quote": "A tabular presentation of the patient disposition data will be provided by treatment group and overall.",
+          "source_spans": [
+            {
+              "page": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "row_blocks[9].items[0]",
+      "value": "age, race, gender, height, etc.",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        4
+      ],
+      "evidence": [
+        {
+          "claim_index": 4,
+          "field": "row_requirements",
+          "value": "age, race, gender, height, etc.",
+          "source": "sap",
+          "chunk_id": "chunk:73a39ec061990f106ee1",
+          "exact_quote": "Demographic characteristics will include age, race, gender, height, etc.",
+          "source_spans": [
+            {
+              "block_id": "sap:p15:b8",
+              "page": 15,
+              "start": 425,
+              "end": 497
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "row_blocks[9].items[1]",
+      "value": "by metastasis type (de novo metastasis, recurrent (loco regional/distal) metastasis) and overall",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        6
+      ],
+      "evidence": [
+        {
+          "claim_index": 6,
+          "field": "row_requirements",
+          "value": "by metastasis type (de novo metastasis, recurrent (loco regional/distal) metastasis) and overall",
+          "source": "sap",
+          "chunk_id": "chunk:73a39ec061990f106ee1",
+          "exact_quote": "The demographic and baseline characteristics will also be summarized by metastasis type (de novo metastasis, recurrent (loco regional/distal) metastasis) and overall.",
+          "source_spans": [
+            {
+              "block_id": "sap:p15:b8",
+              "page": 15,
+              "start": 827,
+              "end": 993
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "row_blocks[9].items[2]",
+      "value": "de novo metastasis, recurrent (locoregional/distal) metastasis and Overall",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        14
+      ],
+      "evidence": [
+        {
+          "claim_index": 14,
+          "field": "row_requirements",
+          "value": "de novo metastasis, recurrent (locoregional/distal) metastasis and Overall",
+          "source": "sap",
+          "chunk_id": "chunk:f67c57e5439068662a57",
+          "exact_quote": "The following sub-group analysis will be performed only for demographics, baseline characteristics and efficacy tables:\n1. de novo metastasis, recurrent (locoregional/distal) metastasis and Overall.",
+          "source_spans": [
+            {
+              "block_id": "sap:p14:b6",
+              "page": 14,
+              "start": 0,
+              "end": 119
+            },
+            {
+              "block_id": "sap:p14:b8",
+              "page": 14,
+              "start": 0,
+              "end": 78
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "footnotes.denominator[0]",
+      "value": "[CANDIDATE] Unless otherwise specified, the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest.",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        7
+      ],
+      "evidence": [
+        {
+          "claim_index": 7,
+          "field": "denominator",
+          "value": "the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest",
+          "source": "sap",
+          "chunk_id": "chunk:155df904e1679db814d8",
+          "exact_quote": "Unless otherwise specified, the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest.",
+          "source_spans": [
+            {
+              "block_id": "sap:p12:b2",
+              "page": 12,
+              "start": 56,
+              "end": 247
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "footnotes.confidence_intervals[0]",
+      "value": "[CANDIDATE] Discrete data will be summarized using frequency counts and percentages and where appropriate, the 95% Confidence Intervals (CIs) will be presented.",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        11
+      ],
+      "evidence": [
+        {
+          "claim_index": 11,
+          "field": "confidence_intervals",
+          "value": "95% Confidence Intervals (CIs)",
+          "source": "sap",
+          "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+          "exact_quote": "Discrete data will be summarized using frequency counts and percentages and where appropriate, the 95% Confidence Intervals (CIs) will be presented.",
+          "source_spans": [
+            {
+              "block_id": "sap:p11:b11",
+              "page": 11,
+              "start": 432,
+              "end": 580
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "footnotes.missing_data[0]",
+      "value": "[CANDIDATE] A row denoted “Missing” will be included in count tabulations where",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        13
+      ],
+      "evidence": [
+        {
+          "claim_index": 13,
+          "field": "missing_data",
+          "value": "A row denoted “Missing” will be included in count tabulations",
+          "source": "sap",
+          "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+          "exact_quote": "A row denoted “Missing” will be included in count tabulations where",
+          "source_spans": [
+            {
+              "block_id": "sap:p11:b11",
+              "page": 11,
+              "start": 720,
+              "end": 787
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "footnotes.analysis_methods[0]",
+      "value": "[CANDIDATE] When count data are presented, the percentage will be suppressed when the count is zero in order to draw attention to the non-zero counts.",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        12
+      ],
+      "evidence": [
+        {
+          "claim_index": 12,
+          "field": "analysis_methods",
+          "value": "the percentage will be suppressed when the count is zero",
+          "source": "sap",
+          "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+          "exact_quote": "When count data are presented, the percentage will be suppressed when the count is zero in order to draw attention to the non-zero counts.",
+          "source_spans": [
+            {
+              "block_id": "sap:p11:b11",
+              "page": 11,
+              "start": 581,
+              "end": 719
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "question_id": "Q001",
+      "element_path": "columns.groups",
+      "kind": "needs_review",
+      "question": "Confirm complete set of group columns and labels.",
+      "answer": null
+    },
+    {
+      "question_id": "Q002",
+      "element_path": "columns.stub_header",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q003",
+      "element_path": "row_blocks[0].label",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q004",
+      "element_path": "row_blocks[0].label",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q005",
+      "element_path": "row_blocks[0].statistics",
+      "kind": "needs_review",
+      "question": "Statistic rows are provisional library format suggestions; association to this variable not established.",
+      "answer": null
+    },
+    {
+      "question_id": "Q006",
+      "element_path": "row_blocks[0].statistics",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q007",
+      "element_path": "row_blocks[0].unit",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q008",
+      "element_path": "row_blocks[1].label",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q009",
+      "element_path": "row_blocks[1].label",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q010",
+      "element_path": "row_blocks[1].categories",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q011",
+      "element_path": "row_blocks[1].missing_row",
+      "kind": "missing",
+      "question": "Missing-category display",
+      "answer": null
+    },
+    {
+      "question_id": "Q012",
+      "element_path": "row_blocks[2].label",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q013",
+      "element_path": "row_blocks[2].label",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q014",
+      "element_path": "row_blocks[2].categories",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q015",
+      "element_path": "row_blocks[2].missing_row",
+      "kind": "missing",
+      "question": "Missing-category display",
+      "answer": null
+    },
+    {
+      "question_id": "Q016",
+      "element_path": "row_blocks[3].label",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q017",
+      "element_path": "row_blocks[3].label",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q018",
+      "element_path": "row_blocks[3].categories",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q019",
+      "element_path": "row_blocks[3].missing_row",
+      "kind": "missing",
+      "question": "Missing-category display",
+      "answer": null
+    },
+    {
+      "question_id": "Q020",
+      "element_path": "row_blocks[4].label",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q021",
+      "element_path": "row_blocks[4].categories",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q022",
+      "element_path": "row_blocks[4].missing_row",
+      "kind": "missing",
+      "question": "Missing-category display",
+      "answer": null
+    },
+    {
+      "question_id": "Q023",
+      "element_path": "row_blocks[5].label",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q024",
+      "element_path": "row_blocks[5].label",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q025",
+      "element_path": "row_blocks[5].statistics",
+      "kind": "needs_review",
+      "question": "Statistic rows are provisional library format suggestions; association to this variable not established.",
+      "answer": null
+    },
+    {
+      "question_id": "Q026",
+      "element_path": "row_blocks[5].statistics",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q027",
+      "element_path": "row_blocks[5].unit",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q028",
+      "element_path": "row_blocks[6].label",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q029",
+      "element_path": "row_blocks[6].label",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q030",
+      "element_path": "row_blocks[6].statistics",
+      "kind": "needs_review",
+      "question": "Statistic rows are provisional library format suggestions; association to this variable not established.",
+      "answer": null
+    },
+    {
+      "question_id": "Q031",
+      "element_path": "row_blocks[6].statistics",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q032",
+      "element_path": "row_blocks[6].unit",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q033",
+      "element_path": "row_blocks[7].label",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q034",
+      "element_path": "row_blocks[7].label",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q035",
+      "element_path": "row_blocks[7].statistics",
+      "kind": "needs_review",
+      "question": "Statistic rows are provisional library format suggestions; association to this variable not established.",
+      "answer": null
+    },
+    {
+      "question_id": "Q036",
+      "element_path": "row_blocks[7].statistics",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q037",
+      "element_path": "row_blocks[7].unit",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q038",
+      "element_path": "row_blocks[8].label",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q039",
+      "element_path": "row_blocks[8].categories",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q040",
+      "element_path": "row_blocks[8].missing_row",
+      "kind": "missing",
+      "question": "Missing-category display",
+      "answer": null
+    },
+    {
+      "question_id": "Q041",
+      "element_path": "row_blocks[9].items",
+      "kind": "needs_review",
+      "question": "Confirm all proposed row labels, statistic formats and placement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q042",
+      "element_path": "footnotes[KB_1]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q043",
+      "element_path": "footnotes[KB_2]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q044",
+      "element_path": "footnotes[FN_DENOM]",
+      "kind": "needs_review",
+      "question": "Confirm FN_DENOM study-specific definition",
+      "answer": null
+    },
+    {
+      "question_id": "Q045",
+      "element_path": "columns.groups",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Treatment groups / cohorts",
+      "answer": null
+    },
+    {
+      "question_id": "Q046",
+      "element_path": "columns.total",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Total column on/off and membership",
+      "answer": null
+    },
+    {
+      "question_id": "Q047",
+      "element_path": "footnotes[FN_DENOM]",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Percentage denominator rule",
+      "answer": null
+    }
+  ],
+  "notes": [
+    "Only retained literal claims are mapped; mapping is not independent semantic validation.",
+    "Template proposals remain visible and do not establish study-specific requirements.",
+    "The local draft-only statistic placeholder and draft header do not change the approved style guide.",
+    "Some extracted claims may remain only in this audit rather than in the table.",
+    "Comparison columns/rows are not automatically mapped in this initial adapter."
+  ],
+  "clinical_confirmation": false,
+  "generation_authorized": false,
+  "new_llm_calls": 0,
+  "adaptation_mode": {
+    "enhanced_mapping": true,
+    "convention_kb": true,
+    "study_profile": true
+  },
+  "study_profile": {
+    "version": "study-profile-v3",
+    "study_id": "RP6530-2101",
+    "display_groups": [
+      {
+        "label": "Tenalisib 800 mg BID",
+        "chunk_id": "chunk:b071fdce3a9fc77f68c6",
+        "quote": "Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).",
+        "pages": [
+          5
+        ]
+      },
+      {
+        "label": "Tenalisib 1200 mg BID",
+        "chunk_id": "chunk:b071fdce3a9fc77f68c6",
+        "quote": "Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).",
+        "pages": [
+          5
+        ]
+      }
+    ],
+    "total_label": {
+      "label": "overall",
+      "chunk_id": "chunk:256e13176cee17ccffa8",
+      "quote": "A tabular presentation of the patient disposition data will be provided by treatment group and overall.",
+      "pages": [
+        14
+      ]
+    },
+    "visits": [
+      {
+        "label": "Screening",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "Screening -28 to 0 -",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "C1D1",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "C1D1 1 0",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "C1D15",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "C1D15 15 14 – 16",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "C2D1",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "C2D1 29 28 – 30",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "C2D15",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "C2D15 43 40 – 46",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "C3D1",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "C3D1 57 54 – 60",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "Monthly visits (C4 onward up to 2 year)",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "Monthly visits (C4 onward up to 2 year) - ±3",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "Efficacy Visits (C5, C7, C9… up to 2 year)",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "Efficacy Visits (C5, C7, C9… up to 2 year) - ±7",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "EOT",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "EOT - +7",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "EOS",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "EOS - +30",
+        "pages": [
+          9
+        ]
+      }
+    ],
+    "analysis_sets": [
+      {
+        "label": "Safety Population",
+        "chunk_id": "chunk:b2cafa0de56c60711665",
+        "quote": "The Safety Population will include all patients who receive at least 1 dose of the study medication.",
+        "pages": [
+          14
+        ]
+      }
+    ],
+    "coding": [
+      {
+        "label": "NCI-CTCAE Version 5.0",
+        "chunk_id": "chunk:5b46c97403faf7eda5d1",
+        "quote": "• Number of Serious adverse events (SAE) evaluated and graded using NCI-CTCAE Version 5.0.",
+        "pages": [
+          10
+        ]
+      }
+    ]
+  },
+  "convention_kb": {
+    "version": "0.1-draft",
+    "sha256": "c4b3609497273f02418dc733147530eae9d9547eaf30285a97ee06bcf5f7067d",
+    "entry": "TBL_VARIABLE_SUMMARY::demographics_baseline",
+    "match_basis": "title_trigger",
+    "defaults_used": [
+      {
+        "element_path": "columns.stub_header",
+        "value": "Characteristic",
+        "kb_entry": "TBL_VARIABLE_SUMMARY::demographics_baseline"
+      },
+      {
+        "element_path": "row_blocks[0].label",
+        "value": "Age",
+        "kb_entry": "TBL_VARIABLE_SUMMARY::demographics_baseline"
+      },
+      {
+        "element_path": "row_blocks[0].statistics",
+        "value": [
+          "n",
+          "mean_sd",
+          "median",
+          "q1_q3",
+          "min_max"
+        ],
+        "kb_entry": "TBL_VARIABLE_SUMMARY::demographics_baseline"
+      },
+      {
+        "element_path": "row_blocks[1].label",
+        "value": "Age group",
+        "kb_entry": "TBL_VARIABLE_SUMMARY::demographics_baseline"
+      },
+      {
+        "element_path": "row_blocks[2].label",
+        "value": "Sex",
+        "kb_entry": "TBL_VARIABLE_SUMMARY::demographics_baseline"
+      },
+      {
+        "element_path": "row_blocks[3].label",
+        "value": "Race",
+        "kb_entry": "TBL_VARIABLE_SUMMARY::demographics_baseline"
+      },
+      {
+        "element_path": "row_blocks[5].label",
+        "value": "Weight",
+        "kb_entry": "TBL_VARIABLE_SUMMARY::demographics_baseline"
+      },
+      {
+        "element_path": "row_blocks[5].statistics",
+        "value": [
+          "n",
+          "mean_sd",
+          "median",
+          "q1_q3",
+          "min_max"
+        ],
+        "kb_entry": "TBL_VARIABLE_SUMMARY::demographics_baseline"
+      },
+      {
+        "element_path": "row_blocks[6].label",
+        "value": "Height",
+        "kb_entry": "TBL_VARIABLE_SUMMARY::demographics_baseline"
+      },
+      {
+        "element_path": "row_blocks[6].statistics",
+        "value": [
+          "n",
+          "mean_sd",
+          "median",
+          "q1_q3",
+          "min_max"
+        ],
+        "kb_entry": "TBL_VARIABLE_SUMMARY::demographics_baseline"
+      },
+      {
+        "element_path": "row_blocks[7].label",
+        "value": "Body mass index",
+        "kb_entry": "TBL_VARIABLE_SUMMARY::demographics_baseline"
+      },
+      {
+        "element_path": "row_blocks[7].statistics",
+        "value": [
+          "n",
+          "mean_sd",
+          "median",
+          "q1_q3",
+          "min_max"
+        ],
+        "kb_entry": "TBL_VARIABLE_SUMMARY::demographics_baseline"
+      },
+      {
+        "element_path": "footnotes[KB_1]",
+        "value": "N = Number of participants in the Safety Analysis Set.",
+        "kb_entry": "TBL_VARIABLE_SUMMARY::demographics_baseline"
+      },
+      {
+        "element_path": "footnotes[KB_2]",
+        "value": "n = Number of participants in the specified category.",
+        "kb_entry": "TBL_VARIABLE_SUMMARY::demographics_baseline"
+      }
+    ]
+  }
+}
