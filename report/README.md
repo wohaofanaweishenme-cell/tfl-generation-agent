@@ -7,7 +7,7 @@
 
 | File | Used as |
 |---|---|
-| `fig_pipeline.pdf` | Figure: agent workflow |
+| `fig_pipeline.png` | Figure: agent workflow (4800×2400 px; source `pipeline.html`) |
 | `fig_results_overall.pdf` | Figure: held-out A vs E, dev ablation and full system |
 | `fig_results_per_case.pdf` | Figure: per-table strict coverage, test and dev |
 | `fig_results_by_kind.pdf` | Optional figure (not referenced): coverage by element kind |

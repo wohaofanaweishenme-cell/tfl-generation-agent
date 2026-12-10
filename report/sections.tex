@@ -4,7 +4,7 @@
 %  Required in the preamble:
 %    \usepackage{graphicx,booktabs,tabularx,array}
 %    \graphicspath{{figures/}}
-%  Figures (in figures/): fig_pipeline.pdf, fig_results_overall.pdf,
+%  Figures (in figures/): fig_pipeline.png, fig_results_overall.pdf,
 %    fig_results_per_case.pdf
 %  Optional extra figure (not referenced): fig_results_by_kind.pdf
 % =====================================================================
@@ -16,8 +16,8 @@ The agent takes a Statistical Analysis Plan (SAP) as a text PDF, the page range 
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{fig_pipeline.pdf}
-  \caption{Workflow of the agent. Blue boxes run per table, the study profile runs once per SAP; the template library and the convention knowledge base (KB) are read-only. Model calls are shown in blue italics.}
+  \includegraphics[width=\linewidth]{fig_pipeline.png}
+  \caption{Workflow of the agent. Steps 1--6, 8 and 9 run per target table; the study profile runs once per SAP; the template library and the convention knowledge base (KB) are read-only. Pills mark which steps call a model.}
   \label{fig:pipeline}
 \end{figure}
 

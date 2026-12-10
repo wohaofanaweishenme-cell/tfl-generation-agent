@@ -53,67 +53,7 @@ def style_axis(ax, ymax=100):
     ax.set_axisbelow(True)
 
 
-# ---------------------------------------------------------------- Figure 1
-def fig_pipeline():
-    fig, ax = plt.subplots(figsize=(7.2, 3.7))
-    ax.set_xlim(0, 120)
-    ax.set_ylim(0, 62)
-    ax.axis("off")
-
-    def box(x, y, w, h, title, sub, llm=None, fc="#f4f7fb", ec="#9db7d8"):
-        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.3,rounding_size=1.2",
-                                    fc=fc, ec=ec, lw=0.9))
-        ax.text(x + w / 2, y + h - 1.6, title, ha="center", va="top", fontsize=6.6,
-                fontweight="bold", color=INK)
-        top = y + h - 5.0
-        if llm:
-            ax.text(x + w / 2, top, llm, ha="center", va="top", fontsize=5.7,
-                    color=BLUE, fontstyle="italic")
-            top -= 3.2
-        ax.text(x + w / 2, top, sub, ha="center", va="top", fontsize=5.6,
-                color=INK2, linespacing=1.3)
-
-    def arrow(x0, y0, x1, y1):
-        ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
-                    arrowprops=dict(arrowstyle="-|>", color=INK2, lw=0.8, shrinkA=0, shrinkB=0))
-
-    H = 17
-    # row 1 (y 30..47) and template library above
-    box(0, 30, 15, H, "Inputs", "SAP PDF\n(body pages)\n+ target table\nnumber | title", fc="#ffffff", ec="#bbbbbb")
-    box(19, 30, 17, H, "1 Parse & chunk", "PyMuPDF text blocks,\nsection headings,\n~160-word chunks")
-    box(40, 30, 19, H, "2 Hybrid retrieval", "BM25 + BGE-small,\nRRF fusion, topic\nsoft-rank; primary\n+ field supplement")
-    box(63, 40, 23, 14, "3 Template matching", "rank 9 table families,\npropose preset", llm="DeepSeek, 1 call")
-    box(63, 22, 23, 14, "4 Claim extraction", "atomic claims, 12 fields,\nverbatim SAP quote", llm="DeepSeek, 1 call")
-    box(91, 40, 23, 14, "6 Template alignment", "shape signals from\nretained claims")
-    box(91, 22, 23, 14, "5 Validation", "literal quote gate +\nscope / role review", llm="Gemini, 1 call")
-    box(63, 56.5, 51, 5, "", "")
-    ax.text(88.5, 59, "Generic template library: 9 table families, 32 presets (read-only)", ha="center", va="center",
-            fontsize=5.8, color=INK2)
-    # row 2 (y 1..17)
-    box(24, 1, 21, H, "7 Study profile", "once per SAP: groups,\nTotal label, visits,\nanalysis sets, coding", llm="Gemini, 1 call per SAP")
-    box(48, 1, 21, H, "Convention KB", "16 entries (ICH E3,\nFDA STF): default rows,\nstatistics, footnotes",
-        fc="#fff6ef", ec="#f2b48f")
-    box(72, 1, 21, H, "8 Shell Spec v3.0", "per slot: SAP claim\n> KB default > preset\n> UNRESOLVED")
-    box(96, 1, 22, H, "9 Render DOCX", "native Word table,\nAdaptation_Audit,\nreview questions", fc="#eef7f1", ec="#8fc7a0")
-
-    arrow(15, 38.5, 19, 38.5)
-    arrow(36, 38.5, 40, 38.5)
-    arrow(59, 41, 63, 46)
-    arrow(59, 35, 63, 30)
-    arrow(86, 29, 91, 29)
-    arrow(102.5, 36, 102.5, 40)
-    arrow(86, 47, 91, 47)
-    arrow(88.5, 56.5, 74.5, 54)
-    arrow(100, 22, 80, 18)
-    ax.plot([114.6, 118, 118, 89], [47, 47, 20.5, 20.5], color=INK2, lw=0.8)
-    arrow(89, 20, 89, 18)
-    arrow(27.5, 30, 27.5, 18)
-    arrow(45, 9.5, 48, 9.5)
-    arrow(69, 9.5, 72, 9.5)
-    arrow(93, 9.5, 96, 9.5)
-    ax.text(0.5, 9.5, "Markers in the shell:\n[CANDIDATE] SAP quote\n[DEFAULT] KB convention\n[REVIEW] template text\nUNRESOLVED gap",
-            ha="left", va="center", fontsize=5.4, color=INK2, linespacing=1.35)
-    save(fig, "fig_pipeline")
+# Figure 1 (fig_pipeline.png) is drawn in pipeline.html and rendered with Playwright at 3x.
 
 
 # ---------------------------------------------------------------- Figure 2
@@ -240,7 +180,6 @@ def fig_kind():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    fig_pipeline()
     fig_overall()
     fig_per_case()
     fig_kind()
