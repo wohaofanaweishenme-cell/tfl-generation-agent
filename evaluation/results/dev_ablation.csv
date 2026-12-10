@@ -1,0 +1,6 @@
+arm,validation,mapping,kb,study_profile,strict_mean,strict_sd,partial_mean,retained_spec_coverage,row,column,statistic,population,footnote,kb_defaults
+A,rule routing only,basic,no,no,11.4,1.5,22.4,12.2,15.8,0.0,16.7,40.0,0.0,0
+B,rules + reviewer grading,enhanced,no,no,15.2,3.3,25.1,35.9,15.8,7.1,17.9,60.0,0.0,0
+C,rule routing only,enhanced,yes,no,29.1,2.0,39.3,12.2,36.1,6.8,27.4,40.0,0.0,99
+D,rules + reviewer grading,enhanced,yes,no,22.3,0.8,33.7,35.9,26.3,18.7,7.1,60.0,0.0,88
+E,rules + reviewer grading,enhanced,yes,yes,35.0,0.9,47.5,35.9,26.3,52.1,16.7,60.0,0.0,89
