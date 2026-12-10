@@ -1,0 +1,21 @@
+{
+  "fingerprint": "dd72673d4670d48a2ce3d07e616a32c0e511714fc07d8f8a09a527e29c9b8963",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 2057,
+    "candidatesTokenCount": 492,
+    "totalTokenCount": 2549,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2057
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"claim_id\": 0,\n      \"status\": \"supported\",\n      \"reason\": \"Full Analysis Set 1 (FAS1) is explicitly described and defined in section 5.1 of the SAP context.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 1,\n      \"status\": \"supported\",\n      \"reason\": \"Full Analysis Set 2 (FAS2) is explicitly described and defined in section 5.1 of the SAP context.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 2,\n      \"status\": \"supported\",\n      \"reason\": \"Safety Analysis Set (SAF) is explicitly defined in section 5.2 of the SAP context.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 3,\n      \"status\": \"supported\",\n      \"reason\": \"Frequency and percentage are specified for describing qualitative variables in the statistical methods.\",\n      \"matched_reference_ids\": [\"R001\"]\n    },\n    {\n      \"claim_id\": 4,\n      \"status\": \"supported\",\n      \"reason\": \"The source context explicitly indicates percentages refer to filled data.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 5,\n      \"status\": \"supported\",\n      \"reason\": \"The source context explicitly states a 95% confidence interval will be associated with binomial proportions.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 6,\n      \"status\": \"supported\",\n      \"reason\": \"The source context explicitly specifies the Wilson score method for binomial proportion confidence intervals.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 7,\n      \"status\": \"supported\",\n      \"reason\": \"Section 7 of the SAP context explicitly states 'Missing data will not be imputed.'\",\n      \"matched_reference_ids\": [\"R003\"]\n    }\n  ]\n}",
+  "seconds": 28.05
+}

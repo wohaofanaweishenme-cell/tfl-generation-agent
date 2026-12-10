@@ -1,0 +1,21 @@
+{
+  "fingerprint": "bc7f988fda77579343040b707d7743712d11eef2450f3726fc87016a07a8b0dc",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 1912,
+    "candidatesTokenCount": 199,
+    "totalTokenCount": 2111,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1912
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"claim_id\": 0,\n      \"status\": \"supported\",\n      \"reason\": \"The quote and source context explicitly state that medical history will be tabulated by treatment for the Safety Population.\",\n      \"matched_reference_ids\": [\"R001\"]\n    },\n    {\n      \"claim_id\": 1,\n      \"status\": \"supported\",\n      \"reason\": \"The quote and source context explicitly state that medical history will be tabulated by treatment.\",\n      \"matched_reference_ids\": [\"R002\"]\n    },\n    {\n      \"claim_id\": 2,\n      \"status\": \"supported\",\n      \"reason\": \"The source context confirms that medical history at baseline/screening will be tabulated.\",\n      \"matched_reference_ids\": [\"R003\"]\n    }\n  ]\n}",
+  "seconds": 31.201
+}

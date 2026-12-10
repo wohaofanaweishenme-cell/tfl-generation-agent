@@ -1,0 +1,21 @@
+{
+  "fingerprint": "cfdcd21dc0f32ca4ac62c020b03105f8a69c539318d37c739bb92a814e48981c",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 9097,
+    "candidatesTokenCount": 819,
+    "totalTokenCount": 9916,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 9097
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"requirements\": [\n    {\n      \"field\": \"analysis_population\",\n      \"requirement\": \"The analysis must be conducted on Full Analysis Set 1 (FAS1), defined as all patients who meet eligibility (inclusion/exclusion) criteria and have a radionuclide bone scintigraphy and/or SPECT performed with 99mTc-DPD/99mTc-PYP/99mTc-HMDP.\",\n      \"source_id\": \"chunk:bacb24cc9f8722eae58a\",\n      \"quote\": \"Full Analysis Set 1 (FAS1) includes all patients who meet eligibility (inclusion/exclusion) criteria and with a radionuclide bone scintigraphy and/or SPECT performed with 99mTc-DPD/99mTc-PYP/99mTc-HMDP.\"\n    },\n    {\n      \"field\": \"endpoint\",\n      \"requirement\": \"Prevalence of patients with cardiac fixation at the radionuclide bone scintigraphy and/or SPECT performed with 99mTc-DPD or 99mTc-PYP or 99mTc-HMDP, where cardiac fixation is defined as cardiac retention of grade 1, grade 2, or grade 3, and without cardiac fixation is defined as grade 0.\",\n      \"source_id\": \"chunk:d2dd9734634bb6a1b8ef\",\n      \"quote\": \"Patients with cardiac fixation at the radionuclide bone scintigraphy and/or SPECT performed with 99mTc-DPD or 99mTc-PYP or 99mTc-HMDP will be defined as patients with a cardiac retention of grade 1, grade 2 or grade 3. Patients without cardiac fixation at the radionuclide bone scintigraphy performed and/or SPECT with 99mTc-DPD or 99mTc-PYP or 99mTc-HMDP will be defined as patients with a cardiac retention of grade 0.\"\n    },\n    {\n      \"field\": \"statistics\",\n      \"requirement\": \"Provide the count (frequency) and percentage/prevalence along with the number of filled and missing data.\",\n      \"source_id\": \"chunk:dd9ab48e8b8c545313f2\",\n      \"quote\": \"Qualitative variables will be described using number of filled and missing data and, for each modality, the frequency and percentage (referring to filled data).\"\n    },\n    {\n      \"field\": \"confidence_intervals\",\n      \"requirement\": \"Report a 95% confidence interval for the percentage/prevalence calculated using the Wilson score method for binomial proportions.\",\n      \"source_id\": \"chunk:dd9ab48e8b8c545313f2\",\n      \"quote\": \"A 95% confidence interval (CI) will be associated to binomial proportions using the Wilson score method.\"\n    },\n    {\n      \"field\": \"denominator\",\n      \"requirement\": \"Percentages must refer to filled data.\",\n      \"source_id\": \"chunk:dd9ab48e8b8c545313f2\",\n      \"quote\": \"Qualitative variables will be described using number of filled and missing data and, for each modality, the frequency and percentage (referring to filled data).\"\n    },\n    {\n      \"field\": \"missing_data\",\n      \"requirement\": \"Missing data will not be imputed.\",\n      \"source_id\": \"chunk:4d77519a2078e61ac00b\",\n      \"quote\": \"Missing data will not be imputed.\"\n    }\n  ]\n}",
+  "seconds": 43.006
+}

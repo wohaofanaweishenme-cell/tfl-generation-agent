@@ -1,0 +1,28 @@
+{
+  "fingerprint": "8e0935e76b95c1003599c9184f999ae8f8ef54be78309450151498d33ef15e6f",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 2618,
+    "candidatesTokenCount": 1182,
+    "totalTokenCount": 3800,
+    "cachedContentTokenCount": 547,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2618
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 547
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\"reference_id\": \"S001\", \"status\": \"partial\", \"generated_locator\": \"T1R11C1\", \"generated_quote\": \"[CANDIDATE] number and % of patients with disease progressive events (further divided into progression or death)\", \"reason\": \"Mentions number and % of patients with disease progressive events, but lacks the formal row structure and exact wording.\"},\n    {\"reference_id\": \"S002\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"The specific breakdown row for Progressive Disease, n (%) is missing.\"},\n    {\"reference_id\": \"S003\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"The specific breakdown row for Death, n (%) is missing.\"},\n    {\"reference_id\": \"S004\", \"status\": \"partial\", \"generated_locator\": \"T1R4C1\", \"generated_quote\": \"[REVIEW] Censored\", \"reason\": \"Presents a censored row placeholder ('[REVIEW] Censored'), but lacks the full wording 'Number (%) of censored patients'.\"},\n    {\"reference_id\": \"S005\", \"status\": \"partial\", \"generated_locator\": \"T1R12C1\", \"generated_quote\": \"[CANDIDATE] number and % of patients censored (further divided by reasons for censoring)\", \"reason\": \"Mentions censoring reasons as a candidate row description, but lacks the actual 'Reason for Censoring n(%)' header row.\"},\n    {\"reference_id\": \"S006\", \"status\": \"partial\", \"generated_locator\": \"T1R5C1\", \"generated_quote\": \"[REVIEW] Time to event ([UNRESOLVED])\", \"reason\": \"Captures a generic time-to-event header, but lacks the specific 'Time to Progressive Disease/ Death (days) Quartiles (95% CI)*' specification.\"},\n    {\"reference_id\": \"S007\", \"status\": \"partial\", \"generated_locator\": \"T1R6C1\", \"generated_quote\": \"[REVIEW] 25th percentile (95% CI)\", \"reason\": \"Captures the 25th percentile row rather than 'Q1'.\"},\n    {\"reference_id\": \"S008\", \"status\": \"matched\", \"generated_locator\": \"T1R7C1\", \"generated_quote\": \"[REVIEW] Median (95% CI)\", \"reason\": \"Captures the median statistic row.\"},\n    {\"reference_id\": \"S009\", \"status\": \"partial\", \"generated_locator\": \"T1R8C1\", \"generated_quote\": \"[REVIEW] 75th percentile (95% CI)\", \"reason\": \"Captures the 75th percentile row rather than 'Q3'.\"},\n    {\"reference_id\": \"S010\", \"status\": \"matched\", \"generated_locator\": \"T1R9C1\", \"generated_quote\": \"[REVIEW] Min, Max\", \"reason\": \"Matches the Range (min, max) row requirement.\"},\n    {\"reference_id\": \"S011\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"The specific treatment column 'Tenalisib 800 mg BID (N=xx)' is not present (only an unresolved placeholder appears).\"},\n    {\"reference_id\": \"S012\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"The specific treatment column 'Tenalisib 1200 mg BID (N=xx)' is not present.\"},\n    {\"reference_id\": \"S013\", \"status\": \"partial\", \"generated_locator\": \"T1R1C3\", \"generated_quote\": \"<<UNRESOLVED: Total | Q002>>\\n(N=xx)\", \"reason\": \"Provides a placeholder for the Total/Overall column, but left unresolved.\"},\n    {\"reference_id\": \"S014\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"Footnote defining the ITT analysis set as all patients who received at least 1 dose of study medication is missing.\"},\n    {\"reference_id\": \"S015\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"The footnote specifying denominator percentages based on N is missing.\"},\n    {\"reference_id\": \"S016\", \"status\": \"partial\", \"generated_locator\": \"P6\", \"generated_quote\": \"[CANDIDATE: missing data] Patients who did not progress or die will be censored on the last date the patient is known to be radiologically progression free\", \"reason\": \"Contains the radiological progression free censoring rule, but omits the definition of PFS itself.\"},\n    {\"reference_id\": \"S017\", \"status\": \"matched\", \"generated_locator\": \"P7\", \"generated_quote\": \"[CANDIDATE: analysis methods] Kaplan-Meier methodology | Brookmeyer-Crowley method\", \"reason\": \"Specifies that quartiles and confidence intervals use Kaplan-Meier and Brookmeyer-Crowley methods.\"}\n  ],\n  \"extra_findings\": []\n}",
+  "seconds": 7.529
+}

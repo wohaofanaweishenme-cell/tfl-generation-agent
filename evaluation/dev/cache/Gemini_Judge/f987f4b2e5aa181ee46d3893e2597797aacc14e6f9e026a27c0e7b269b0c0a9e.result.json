@@ -1,0 +1,21 @@
+{
+  "fingerprint": "f987f4b2e5aa181ee46d3893e2597797aacc14e6f9e026a27c0e7b269b0c0a9e",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 3712,
+    "candidatesTokenCount": 493,
+    "totalTokenCount": 4205,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3712
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"claim_id\": 0,\n      \"status\": \"supported\",\n      \"reason\": \"The title explicitly names Solicited Reactogenicity Events as the endpoint evaluated.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 1,\n      \"status\": \"supported\",\n      \"reason\": \"The SAP explicitly states reporting the number and proportion of participants experiencing each safety event.\",\n      \"matched_reference_ids\": [\"R006\"]\n    },\n    {\n      \"claim_id\": 2,\n      \"status\": \"supported\",\n      \"reason\": \"The SAP specifies the associated exact 95% CI for solicited reactogenicity events.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 3,\n      \"status\": \"supported\",\n      \"reason\": \"The SAP explicitly defines the reactogenicity period evaluated as the first 7 days after vaccination.\",\n      \"matched_reference_ids\": [\"R005\"]\n    },\n    {\n      \"claim_id\": 4,\n      \"status\": \"supported\",\n      \"reason\": \"The SAP explicitly states that safety summaries will be presented by vaccination group.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 5,\n      \"status\": \"supported\",\n      \"reason\": \"The SAP states that all summaries and analysis of safety data will be presented for the Safety Population.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 6,\n      \"status\": \"supported\",\n      \"reason\": \"The SAP text explicitly notes that the denominator for percentages may be based on the number of non-missing observations for an assessment or based on the number of participants in a population.\",\n      \"matched_reference_ids\": [\"R011\"]\n    },\n    {\n      \"claim_id\": 7,\n      \"status\": \"supported\",\n      \"reason\": \"The SAP specifies evaluating each safety event for reactogenicity symptoms.\",\n      \"matched_reference_ids\": []\n    }\n  ]\n}",
+  "seconds": 17.795
+}

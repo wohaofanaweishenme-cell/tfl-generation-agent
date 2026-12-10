@@ -1,0 +1,21 @@
+{
+  "fingerprint": "50e83c65b8026c34a82cce4ce31f18c72d049939349b38f5b53f4ccd536c63a1",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 2741,
+    "candidatesTokenCount": 416,
+    "totalTokenCount": 3157,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2741
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"claim_id\": 0,\n      \"status\": \"supported\",\n      \"reason\": \"The source context confirms that change from baseline will be summarized for laboratory parameters.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 1,\n      \"status\": \"supported\",\n      \"reason\": \"The source context confirms that summaries are presented by treatment.\",\n      \"matched_reference_ids\": [\"R003\"]\n    },\n    {\n      \"claim_id\": 2,\n      \"status\": \"supported\",\n      \"reason\": \"The source context confirms that summaries are presented by time of collection.\",\n      \"matched_reference_ids\": [\"R004\"]\n    },\n    {\n      \"claim_id\": 3,\n      \"status\": \"supported\",\n      \"reason\": \"The source context explicitly lists haematology as a laboratory parameter evaluated.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 4,\n      \"status\": \"supported\",\n      \"reason\": \"The source context confirms that the assessment (normal/abnormal-NCS/ abnormal-CS) is summarized.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 5,\n      \"status\": \"supported\",\n      \"reason\": \"The source context confirms that the grade according to CTCAE is summarized.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 6,\n      \"status\": \"supported\",\n      \"reason\": \"The title matches the planned table endpoint for safety laboratory haematology change from baseline over time.\",\n      \"matched_reference_ids\": [\"R002\"]\n    }\n  ]\n}",
+  "seconds": 3.904
+}

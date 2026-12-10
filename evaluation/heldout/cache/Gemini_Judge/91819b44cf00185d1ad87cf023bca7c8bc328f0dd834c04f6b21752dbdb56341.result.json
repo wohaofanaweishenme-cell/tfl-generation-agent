@@ -1,0 +1,21 @@
+{
+  "fingerprint": "91819b44cf00185d1ad87cf023bca7c8bc328f0dd834c04f6b21752dbdb56341",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 13738,
+    "candidatesTokenCount": 562,
+    "totalTokenCount": 14300,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 13738
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\"requirements\": [{\"field\": \"analysis_population\", \"requirement\": \"The analysis will be conducted using the Safety Analysis Set (Safety Population).\", \"source_id\": \"TITLE\", \"quote\": \"Descriptive Summary of Hematology parameters – Safety Analysis Set\"}, {\"field\": \"treatment_groups\", \"requirement\": \"Summaries will be presented by treatment group and overall (Group 1: Tenalisib 800 mg BID, Group 2: Tenalisib 1200 mg BID, and overall).\", \"source_id\": \"chunk:1e4e54851686d2df6e27\", \"quote\": \"for each treatment group and overall\"}, {\"field\": \"endpoint\", \"requirement\": \"Descriptive summary of hematology laboratory parameters, including Absolute neutrophil count, Hemoglobin, Platelet count, and Total WBC.\", \"source_id\": \"chunk:1e4e54851686d2df6e27\", \"quote\": \"Absolute and change from baseline values of laboratory parameters(viz. Total bilirubin, Hemoglobin, Alkaline phosphatase, Platelet count, ALT, Total WBC, AST, Absolute neutrophil count, GGT, creatinine)\"}, {\"field\": \"endpoint\", \"requirement\": \"Values evaluated will include absolute values and change from baseline values.\", \"source_id\": \"chunk:1e4e54851686d2df6e27\", \"quote\": \"Absolute and change from baseline values of laboratory parameters\"}, {\"field\": \"timepoints\", \"requirement\": \"Laboratory parameters will be presented for each cycle, with change from baseline defined as the visit value minus the baseline visit value (where baseline is the last predose measurement taken before first study treatment dose).\", \"source_id\": \"chunk:1e4e54851686d2df6e27\", \"quote\": \"for each cycle for each treatment group and overall\"}, {\"field\": \"statistics\", \"requirement\": \"Descriptive statistics will include number of patients (n), mean, median, standard deviation (SD), minimum, and maximum values.\", \"source_id\": \"chunk:1e4e54851686d2df6e27\", \"quote\": \"descriptive statistics (n, mean, median, standard deviation, minimum and maximum values)\"}, {\"field\": \"missing_data\", \"requirement\": \"Missing laboratory results/events will not be imputed.\", \"source_id\": \"chunk:3dd0170fea1eea616551\", \"quote\": \"Missing results/events will not be imputed.\"}]}",
+  "seconds": 5.101
+}

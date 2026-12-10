@@ -1,0 +1,25 @@
+{
+  "fingerprint": "638c7777a41be73fb7f5241ad415f58552ef41db119be6eeeda77b3cbabbd2aa",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 11313,
+    "candidatesTokenCount": 1052,
+    "totalTokenCount": 12365,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1092
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 10221
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"target_identified\": true,\n  \"isolated\": true,\n  \"boundary_reason\": \"The entire shell table Table 14.3.2.1 is clearly isolated on page 55, beginning with its title block and ending above the footer notes / reference listings.\",\n  \"acceptable_templates\": [\"TBL_PARAMETER_BY_VISIT\"],\n  \"template_reason\": \"The shell presents continuous descriptive statistics of actual values and changes from baseline across scheduled study visits/timepoints for laboratory parameters, broken down by treatment groups and an overall column. This directly matches TBL_PARAMETER_BY_VISIT.\",\n  \"elements\": [\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Parameter and unit header specification\",\n      \"page\": 55,\n      \"quote\": \"Parmeter (unit): xxxxxxx (xxx)\"\n    },\n    {\n      \"kind\": \"population\",\n      \"requirement\": \"Analysis population statement\",\n      \"page\": 55,\n      \"quote\": \"Safety Analysis Set\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group column: Tenalisib 800 mg BID with N count\",\n      \"page\": 55,\n      \"quote\": \"Tenalisib 800 mg BID \\n(N=xx)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group column: Tenalisib 1200 mg BID with N count\",\n      \"page\": 55,\n      \"quote\": \"Tenalisib 1200 mg BID \\n(N=xx)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Total column: Overall with N count\",\n      \"page\": 55,\n      \"quote\": \"Overall \\n(N=xx)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Sub-column for observed values under treatment groups\",\n      \"page\": 55,\n      \"quote\": \"Actual values\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Sub-column for change from baseline values under treatment groups\",\n      \"page\": 55,\n      \"quote\": \"Change from baseline \\nvalues\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Visit block: Baseline\",\n      \"page\": 55,\n      \"quote\": \"Baseline\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Visit block: Cycle 1 Day 1\",\n      \"page\": 55,\n      \"quote\": \"Cycle 1 Day 1\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Summary statistic: N\",\n      \"page\": 55,\n      \"quote\": \"N\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Summary statistic: Mean\",\n      \"page\": 55,\n      \"quote\": \"Mean\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Summary statistic: SD\",\n      \"page\": 55,\n      \"quote\": \"SD\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Summary statistic: Median\",\n      \"page\": 55,\n      \"quote\": \"Median\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Summary statistic: Min, Max\",\n      \"page\": 55,\n      \"quote\": \"Min, Max\"\n    },\n    {\n      \"kind\": \"footnote\",\n      \"requirement\": \"Baseline measurement definition footnote\",\n      \"page\": 55,\n      \"quote\": \"The baseline measurement is the last pre-treatment measurement taken on or before Cycle 1 Day 1\"\n    },\n    {\n      \"kind\": \"footnote\",\n      \"requirement\": \"Scheduled visits restriction footnote\",\n      \"page\": 55,\n      \"quote\": \"Only scheduled visits are included in the table.\"\n    },\n    {\n      \"kind\": \"footnote\",\n      \"requirement\": \"Abbreviations footnote\",\n      \"page\": 55,\n      \"quote\": \"EOT: End of Treatment; NE: Non-Estimable.\"\n    },\n    {\n      \"kind\": \"other\",\n      \"requirement\": \"Instruction note for subsequent visits and parameters\",\n      \"page\": 55,\n      \"quote\": \"Continue for all visits and parameters\"\n    }\n  ]\n}",
+  "seconds": 7.973
+}

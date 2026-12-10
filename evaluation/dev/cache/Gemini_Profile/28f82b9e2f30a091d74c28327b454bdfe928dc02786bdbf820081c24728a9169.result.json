@@ -1,0 +1,22 @@
+{
+  "fingerprint": "28f82b9e2f30a091d74c28327b454bdfe928dc02786bdbf820081c24728a9169",
+  "status": "response_received",
+  "model": "gemini-3.6-flash",
+  "http_status": 200,
+  "model_version": "gemini-3.6-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 4922,
+    "candidatesTokenCount": 1411,
+    "totalTokenCount": 6333,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4922
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"display_groups\": [\n    {\n      \"label\": \"Full IHV01/A244\",\n      \"chunk_id\": \"chunk:5a698a3dff94cc7f8d8d\",\n      \"quote\": \"Group 1 16 Full IHV01/A244 4 placebo\"\n    },\n    {\n      \"label\": \"Fractional IHV01/A244\",\n      \"chunk_id\": \"chunk:5a698a3dff94cc7f8d8d\",\n      \"quote\": \"Group 2 16 Fractional IHV01/A244 4 placebo\"\n    },\n    {\n      \"label\": \"Full IHV01/A244 + ALFQ\",\n      \"chunk_id\": \"chunk:5a698a3dff94cc7f8d8d\",\n      \"quote\": \"Group 3 16 Full IHV01/A244 + ALFQ 4 placebo\"\n    },\n    {\n      \"label\": \"Fractional IHV01/A244 + ALFQ\",\n      \"chunk_id\": \"chunk:5a698a3dff94cc7f8d8d\",\n      \"quote\": \"Group 4 16 Fractional IHV01/A244 + ALFQ 4 placebo\"\n    },\n    {\n      \"label\": \"placebo\",\n      \"chunk_id\": \"chunk:5a698a3dff94cc7f8d8d\",\n      \"quote\": \"For analysis purposes, participants will be grouped by vaccination regimen received, so placebo participants will be considered the fifth Vaccination Group.\"\n    }\n  ],\n  \"total_label\": null,\n  \"visits\": [\n    {\n      \"label\": \"Visit S1\",\n      \"chunk_id\": \"chunk:5e35ff4fcf138a163c51\",\n      \"quote\": \"Visit S1 1 2 3 4 5 6 (Exit) 7 Visit Day -45 to -16 0 1 7 14 168 336 Post Database\"\n    },\n    {\n      \"label\": \"Visit 1\",\n      \"chunk_id\": \"chunk:5e35ff4fcf138a163c51\",\n      \"quote\": \"Visit S1 1 2 3 4 5 6 (Exit) 7 Visit Day -45 to -16 0 1 7 14 168 336 Post Database\"\n    },\n    {\n      \"label\": \"Visit 2\",\n      \"chunk_id\": \"chunk:5e35ff4fcf138a163c51\",\n      \"quote\": \"Visit S1 1 2 3 4 5 6 (Exit) 7 Visit Day -45 to -16 0 1 7 14 168 336 Post Database\"\n    },\n    {\n      \"label\": \"Visit 3\",\n      \"chunk_id\": \"chunk:5e35ff4fcf138a163c51\",\n      \"quote\": \"Visit S1 1 2 3 4 5 6 (Exit) 7 Visit Day -45 to -16 0 1 7 14 168 336 Post Database\"\n    },\n    {\n      \"label\": \"Visit 4\",\n      \"chunk_id\": \"chunk:5e35ff4fcf138a163c51\",\n      \"quote\": \"Visit S1 1 2 3 4 5 6 (Exit) 7 Visit Day -45 to -16 0 1 7 14 168 336 Post Database\"\n    },\n    {\n      \"label\": \"Visit 5\",\n      \"chunk_id\": \"chunk:5e35ff4fcf138a163c51\",\n      \"quote\": \"Visit S1 1 2 3 4 5 6 (Exit) 7 Visit Day -45 to -16 0 1 7 14 168 336 Post Database\"\n    },\n    {\n      \"label\": \"Visit 6 (Exit)\",\n      \"chunk_id\": \"chunk:5e35ff4fcf138a163c51\",\n      \"quote\": \"Visit S1 1 2 3 4 5 6 (Exit) 7 Visit Day -45 to -16 0 1 7 14 168 336 Post Database\"\n    },\n    {\n      \"label\": \"Visit 7\",\n      \"chunk_id\": \"chunk:5e35ff4fcf138a163c51\",\n      \"quote\": \"Visit S1 1 2 3 4 5 6 (Exit) 7 Visit Day -45 to -16 0 1 7 14 168 336 Post Database\"\n    }\n  ],\n  \"analysis_sets\": [\n    {\n      \"label\": \"Safety Population\",\n      \"chunk_id\": \"chunk:6501c2a76aeb4215d9d9\",\n      \"quote\": \"All participants who received the active vaccination or placebo, and for whom any post-dose data is available, will be included in the safety population.\"\n    },\n    {\n      \"label\": \"Immunogenicity Population\",\n      \"chunk_id\": \"chunk:6501c2a76aeb4215d9d9\",\n      \"quote\": \"The immunogenicity population will consist of all eligible participants who received the vaccination or placebo and have at least one measured post dose blood sample collected.\"\n    }\n  ],\n  \"coding\": []\n}",
+  "seconds": 6.871
+}

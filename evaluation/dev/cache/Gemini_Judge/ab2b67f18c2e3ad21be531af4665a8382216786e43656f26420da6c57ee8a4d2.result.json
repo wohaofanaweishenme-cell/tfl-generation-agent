@@ -1,0 +1,21 @@
+{
+  "fingerprint": "ab2b67f18c2e3ad21be531af4665a8382216786e43656f26420da6c57ee8a4d2",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 2808,
+    "candidatesTokenCount": 724,
+    "totalTokenCount": 3532,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2808
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"claim_id\": 0,\n      \"status\": \"supported\",\n      \"reason\": \"The title explicitly specifies the endpoint as 'Number and Percentage of Patients in Each Analysis Set'.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 1,\n      \"status\": \"supported\",\n      \"reason\": \"The title indicates the statistics to report are 'Number and Percentage'.\",\n      \"matched_reference_ids\": [\"R001\"]\n    },\n    {\n      \"claim_id\": 2,\n      \"status\": \"supported\",\n      \"reason\": \"The SAP defines FAS1 as including all patients who meet eligibility criteria with a radionuclide bone scintigraphy and/or SPECT performed with the specified radiotracers.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 3,\n      \"status\": \"supported\",\n      \"reason\": \"The SAP defines FAS2 as a subset of FAS1 patients with grading of cardiac retention equal to grade 1, grade 2 or grade 3.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 4,\n      \"status\": \"supported\",\n      \"reason\": \"The SAP table of contents/text defines FAS3 as all FAS2 patients with positive scintigraphy grade 2 or 3.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 5,\n      \"status\": \"supported\",\n      \"reason\": \"The SAP text defines the Safety Analysis Set (SAF) as including all enrolled patients.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 6,\n      \"status\": \"supported\",\n      \"reason\": \"The SAP confirms that qualitative variables will use the frequency and percentage referring to filled data.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 7,\n      \"status\": \"supported\",\n      \"reason\": \"The SAP explicitly states that qualitative variables will be described using number of filled and missing data and, for each modality, the frequency and percentage.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 8,\n      \"status\": \"supported\",\n      \"reason\": \"The SAP states that a 95% confidence interval (CI) will be associated to binomial proportions using the Wilson score method.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 9,\n      \"status\": \"supported\",\n      \"reason\": \"The SAP explicitly states under handling of missing values that 'Missing data will not be imputed.'\",\n      \"matched_reference_ids\": [\"R003\"]\n    },\n    {\n      \"claim_id\": 10,\n      \"status\": \"supported\",\n      \"reason\": \"The SAP explicitly mentions in Section 8.2 that 'Analyses will be provided overall and by subgroup defined in section 5.3.'\",\n      \"matched_reference_ids\": []\n    }\n  ]\n}",
+  "seconds": 6.112
+}

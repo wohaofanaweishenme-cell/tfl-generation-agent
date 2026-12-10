@@ -1,0 +1,22 @@
+{
+  "fingerprint": "58c247aed7feea1c3425542ba83d3bb6e586facbec77bf63e02c2461ac845d8a",
+  "status": "response_received",
+  "model": "gemini-3.6-flash",
+  "http_status": 200,
+  "model_version": "gemini-3.6-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 2105,
+    "candidatesTokenCount": 523,
+    "totalTokenCount": 2628,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2105
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"decisions\": [\n    {\n      \"claim_id\": 0,\n      \"scope\": \"target_specific\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Directly states that recorded values and change from baseline for laboratory parameters will be summarized by treatment and time.\"\n    },\n    {\n      \"claim_id\": 1,\n      \"scope\": \"target_specific\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Directly specifies summarizing laboratory recorded values and change from baseline by treatment.\"\n    },\n    {\n      \"claim_id\": 2,\n      \"scope\": \"target_specific\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Directly specifies summarizing laboratory change from baseline over time (time of collection).\"\n    },\n    {\n      \"claim_id\": 3,\n      \"scope\": \"target_specific\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Explicitly mentions haematology lab parameters.\"\n    },\n    {\n      \"claim_id\": 4,\n      \"scope\": \"other_output\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"reject\",\n      \"reason\": \"Refers to categorical assessment summaries (normal/abnormal-NCS/CS) which are for shift/categorical lab tables, not continuous change from baseline tables.\"\n    },\n    {\n      \"claim_id\": 5,\n      \"scope\": \"other_output\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"reject\",\n      \"reason\": \"Refers to CTCAE grade assessment summaries, which belong to a separate CTCAE/categorical lab output.\"\n    },\n    {\n      \"claim_id\": 6,\n      \"scope\": \"target_specific\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Target table shell title confirming haematology change from baseline over time.\"\n    }\n  ],\n  \"groups\": [],\n  \"total_column\": {\n    \"decision\": \"unknown\",\n    \"claim_id\": null\n  }\n}",
+  "seconds": 2.738
+}

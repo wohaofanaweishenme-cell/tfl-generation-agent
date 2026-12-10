@@ -1,0 +1,21 @@
+{
+  "fingerprint": "9b07294117afaa308231d1c176c45a1275dd04518da4e0f3dc3b882fd9e97f39",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 1770,
+    "candidatesTokenCount": 944,
+    "totalTokenCount": 2714,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1770
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"reference_id\": \"S001\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"P1\",\n      \"generated_quote\": \"Table 14.1.3\",\n      \"reason\": \"The table number and title are present across paragraphs P1 and P2 ('Table 14.1.3' and 'Medical History').\"\n    },\n    {\n      \"reference_id\": \"S002\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"P3\",\n      \"generated_quote\": \"Safety Population\",\n      \"reason\": \"The target population 'Safety Population' is present in paragraph P3.\"\n    },\n    {\n      \"reference_id\": \"S003\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Treatment group RESP301tds is missing; only an unresolved generic column placeholder is present.\"\n    },\n    {\n      \"reference_id\": \"S004\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Treatment group RESP301qd is missing.\"\n    },\n    {\n      \"reference_id\": \"S005\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Treatment group RESP301bd is missing.\"\n    },\n    {\n      \"reference_id\": \"S006\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Treatment group RESP301tdsHR is missing.\"\n    },\n    {\n      \"reference_id\": \"S007\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Summary statistics indicator 'n (%)' is not displayed in the column header or table layout (only cell values 'xx (xx.x)' are present).\"\n    },\n    {\n      \"reference_id\": \"S008\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R2C1\",\n      \"generated_quote\": \"[REVIEW] Subjects with at least one medical history condition\",\n      \"reason\": \"Generated row corresponds semantically to 'Subjects With Any History', though formulated with draft prefix and phrasing '[REVIEW] Subjects with at least one medical history condition'.\"\n    },\n    {\n      \"reference_id\": \"S009\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R3C1\",\n      \"generated_quote\": \"[[REVIEW] System Organ Class 1]\",\n      \"reason\": \"System Organ Class category level is present as a template draft placeholder '[[REVIEW] System Organ Class 1]'.\"\n    },\n    {\n      \"reference_id\": \"S010\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R4C1\",\n      \"generated_quote\": \"  [[REVIEW] Preferred Term 1]\",\n      \"reason\": \"Preferred term hierarchy level is present as a template draft placeholder '  [[REVIEW] Preferred Term 1]'.\"\n    },\n    {\n      \"reference_id\": \"S011\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R6C1\",\n      \"generated_quote\": \"  ...\",\n      \"reason\": \"Repeating SOC and PT rows are indicated by ellipsis '  ...' instead of the explicit instruction note '< repeat for all SOC and Preferred Terms >'.\"\n    }\n  ],\n  \"extra_findings\": [\n    {\n      \"generated_locator\": \"T1R1C3\",\n      \"generated_quote\": \"<<UNRESOLVED: Total | Q002>>\\n(N=xx)\",\n      \"reason\": \"A Total column placeholder is included in the table header, which was not specified in the reference shell.\"\n    }\n  ]\n}",
+  "seconds": 5.625
+}

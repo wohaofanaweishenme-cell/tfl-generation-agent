@@ -1,0 +1,25 @@
+{
+  "fingerprint": "58878963c68957c519997f73f5deb8a0283cf281d4ee364faf98f5fb3fed1042",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 12182,
+    "candidatesTokenCount": 921,
+    "totalTokenCount": 13103,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 9998
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 2184
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"target_identified\": true,\n  \"isolated\": true,\n  \"boundary_reason\": \"The complete target table spans pages 38 and 39 under the title 'Table 14.1.2: Demographic Data' with clearly defined table headers, categorical demographics on page 38, continuous demographics on page 39, and a closing bottom border.\",\n  \"acceptable_templates\": [\n    \"TBL_VARIABLE_SUMMARY\"\n  ],\n  \"template_reason\": \"The table summarizes demographic variables at baseline across treatment groups and an overall column, presenting categorical variables (Gender, Race) as counts and percentages (n (%)) and continuous variables (Age, Weight, Height, BMI) as descriptive summary statistics (n, Mean, SD, Median, Q1-Q3, Min-Max). This fits TBL_VARIABLE_SUMMARY.\",\n  \"elements\": [\n    {\n      \"kind\": \"population\",\n      \"requirement\": \"Analysis population stated as Safety Population\",\n      \"page\": 38,\n      \"quote\": \"Safety Population\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Total column for all participants\",\n      \"page\": 38,\n      \"quote\": \"All participants\\nn (%)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group column RESP301tds\",\n      \"page\": 38,\n      \"quote\": \"RESP301tds\\nn (%)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group column RESP301qd\",\n      \"page\": 38,\n      \"quote\": \"RESP301qd n\\n(%)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group column RESP301bd\",\n      \"page\": 38,\n      \"quote\": \"RESP301bd\\nn (%)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group column RESP301tdsHRZE\",\n      \"page\": 38,\n      \"quote\": \"RESP301tdsHRZE\\nn (%)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Categorical variable block for Gender with categories Male, Female, Total\",\n      \"page\": 38,\n      \"quote\": \"Gender\\nMale\\nFemale\\nTotal\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Categorical variable block for Race with categories Caucasian, Black, Coloured, Other, Total\",\n      \"page\": 38,\n      \"quote\": \"Race\\nCaucasian\\nBlack\\nColoured\\nOther\\nTotal\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Continuous variable block for Age (yr)\",\n      \"page\": 39,\n      \"quote\": \"Age (yr)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Continuous variable block for Weight (kg)\",\n      \"page\": 39,\n      \"quote\": \"Weight (kg)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Continuous variable block for Height (m)\",\n      \"page\": 39,\n      \"quote\": \"Height (m)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Continuous variable block for BMI (kg/m^2)\",\n      \"page\": 39,\n      \"quote\": \"BMI (kg/m^2)\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Descriptive statistics for continuous parameters: n, Mean, SD, Median, Q1-Q3, Min-Max\",\n      \"page\": 39,\n      \"quote\": \"n\\nMean\\nSD\\nMedian\\nQ1-Q3\\nMin- Max\"\n    }\n  ]\n}",
+  "seconds": 20.313
+}

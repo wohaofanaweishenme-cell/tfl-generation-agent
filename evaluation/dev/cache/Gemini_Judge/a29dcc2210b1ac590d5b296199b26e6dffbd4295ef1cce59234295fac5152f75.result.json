@@ -1,0 +1,21 @@
+{
+  "fingerprint": "a29dcc2210b1ac590d5b296199b26e6dffbd4295ef1cce59234295fac5152f75",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 2100,
+    "candidatesTokenCount": 337,
+    "totalTokenCount": 2437,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2100
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"claim_id\": 0,\n      \"status\": \"supported\",\n      \"reason\": \"The SAP text explicitly states that for laboratory parameters, the change from baseline will be summarized.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 1,\n      \"status\": \"supported\",\n      \"reason\": \"The SAP text confirms that laboratory values and change from baseline will be summarized by treatment.\",\n      \"matched_reference_ids\": [\n        \"R003\"\n      ]\n    },\n    {\n      \"claim_id\": 2,\n      \"status\": \"supported\",\n      \"reason\": \"The SAP text explicitly confirms that summaries will be by time of collection.\",\n      \"matched_reference_ids\": [\n        \"R004\"\n      ]\n    },\n    {\n      \"claim_id\": 3,\n      \"status\": \"supported\",\n      \"reason\": \"The SAP text confirms that the values and change from baseline will be summarized.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 4,\n      \"status\": \"supported\",\n      \"reason\": \"The title confirms the endpoint is Haematology Change from Baseline over time, satisfying the requirement for safety laboratory haematology parameters change from baseline.\",\n      \"matched_reference_ids\": [\n        \"R002\"\n      ]\n    }\n  ]\n}",
+  "seconds": 23.227
+}

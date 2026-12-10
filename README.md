@@ -112,15 +112,15 @@ Reported in `Heldout_Summary.md` (run of 2026-12-10, 3 judgings per shell):
 | 5 never-targeted cases | A baseline | 25.3% | 0.6% | 33.3% | 100.0% |
 | 5 never-targeted cases | E full system | 45.7% | 1.1% | 54.8% | 98.2% |
 
-Scores are Gemini-judge estimates against the SAP's own mock shells, not expert gold. Two of the 7 cases (14.1.3.1, 14.3.1.6) had no shell score in that run, so the means cover the scored cases.
+Scores are Gemini-judge estimates against the SAP's own mock shells, not expert gold. For 14.1.3.1 and 14.3.1.6 the judge's own reference extraction failed its quote check (9 and 1 elements with quotes not found on the shell page), so those two cases get no strict/partial shell score and the shell means cover the other cases (5 of 7, and 4 of 5 never-targeted).
 
-**With no API cost:** run notebook 35 with both switches **off**. Every DeepSeek, Gemini-review, profile and judge call is read from the response cache (keyed by a hash of the exact request), so cells 2–7 rebuild the dataset, retrieval, shells and report and print the table above without new calls. The cache is looked up in `ultra/Heldout_Test/heldout_cache` in Drive; if `evaluation/heldout/cache/` exists in the repository it is copied in first. A request whose inputs changed (different code, pages or retrieval result) is a cache miss and is skipped, not paid for. Retrieval is deterministic for a fixed model revision, but CPU and GPU can differ in the last digits; if a case misses, rerun on the same device type as the original run (Colab GPU).
+**With no API cost:** run notebook 35 with both switches **off**. The responses of the reported run are committed in `evaluation/heldout/cache/` (21 DeepSeek, 1 profile, 7 reviewer, 42 judge + 2 × 14 repeat-judge responses; no keys) and cell 1 copies them into the run cache (`ultra/Heldout_Test/heldout_cache`). Every call is then read from the cache, keyed by a hash of the exact request, so cells 2–7 rebuild the dataset, retrieval, shells and report and print the table above without new calls. A request whose inputs changed (different code, pages or retrieval result) is a cache miss and is skipped, not paid for. Checked on 2026-12-10: a Colab CPU run of notebook 35 with both switches off made 0 new calls and produced a `Heldout_Summary.md` and `Per_Case.csv` identical to the reported ones. If a case ever misses the cache (for example after a library upgrade changes retrieval), it is reported as not attempted rather than paid for.
 
 **Live:** turn on `AUTHORIZE_DEEPSEEK` and `AUTHORIZE_GEMINI` with keys in Colab Secrets. Cached calls are reused; only missing ones are paid for, up to the caps in cell 1.
 
 ### Dev set (9 tables)
 
-Notebook 34, same procedure; its cache is `ultra/E2E_Outputs/e2e_cache` (or `evaluation/dev/cache/` in the repository).
+Notebook 34, same procedure, with the cache committed in `evaluation/dev/cache/`. Reported dev result (run `20261210T033044Z`, full system E, 3 judgings): shell strict 47.4% (SD 1.0%), partial 58.1% (SD 0.5%); retained specification coverage 46.6%. These cases were used during development, so this is not an independent result.
 
 ## Data
 

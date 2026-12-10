@@ -55,8 +55,8 @@ Labeled cases: [`heldout/RP6530-2101_Test_Set.json`](heldout/RP6530-2101_Test_Se
 | | Dev (9 cases) | Test (7 cases) |
 |---|---|---|
 | Input | Target title + SAP body pages | Target title + SAP body pages 4–21 |
-| Reference answer | Appendix shell of the same SAP | Section 12 mock shell of the same SAP, written out per case: columns, rows, footnotes, population |
-| Supporting evidence | Not written out (see gaps) | Verbatim SAP-body quotes with page numbers, per case and study-wide; each quote is re-found in the PDF on every run (`heldout_dataset.check_pdf`) |
+| Reference answer | Appendix shell of the same SAP, as 132 atomic elements (title, columns, rows, statistics, population, footnotes) with page and verbatim quote; page images in `dev/reference_pages/` | Section 12 mock shell of the same SAP, written out per case: columns, rows, footnotes, population; page images in `heldout/reference_pages/` |
+| Supporting evidence | 72 requirements the SAP body states for the 9 tables, each with a verbatim body quote | Verbatim SAP-body quotes with page numbers, per case and study-wide; each quote is re-found in the PDF on every run (`heldout_dataset.check_pdf`) |
 | Leakage guard | Reference pages are after the appendix boundary and outside the input range | Input pages contain no `Table 14.x` text and no section 12 heading; table of contents excluded |
 | Frozen | Case list, pages and PDF hashes in `evaluation_dataset.STUDIES` | Case list in the test-set JSON; SHA-256 of all 670 agent files in [`heldout/Agent_Freeze_Manifest.json`](heldout/Agent_Freeze_Manifest.json) (combined `f526ceda…`) |
 | Labels file | [`dev/Dev_Set.json`](dev/Dev_Set.json) | [`heldout/RP6530-2101_Test_Set.json`](heldout/RP6530-2101_Test_Set.json) |
@@ -78,7 +78,7 @@ Labeled cases: [`heldout/RP6530-2101_Test_Set.json`](heldout/RP6530-2101_Test_Se
 
 ## 5. Known gaps
 
-1. **Dev reference answers are not in the repository.** They are produced by the Gemini judge in each run (`Evaluation/.../Shell_Reference.json`, `Spec_Reference.json`, cached in Drive under `ultra/E2E_Outputs/e2e_cache` and the formal `standalone_v1_cache`). They are not manually reviewed. To complete the dev labels, export those files into `dev/Dev_Set.json` and review them against the shell pages.
-2. **Response caches for exact no-key reproduction are not committed yet.** Notebooks 34 and 35 now copy `evaluation/dev/cache/` and `evaluation/heldout/cache/` into their run cache when those folders exist. Commit the Drive folders `ultra/E2E_Outputs/e2e_cache` and `ultra/Heldout_Test/heldout_cache` there (model responses only, no keys).
+1. **Dev reference answers are judge-elicited.** They were produced by the Gemini evaluation judge from the shell page images and exported from dev run `20261210T033044Z`. They are not yet manually reviewed; `dev/Dev_Set.md` lists each element next to links to its page image for that review.
+2. **Response caches are committed** in `dev/cache/` (dev runs, 242 files) and `heldout/cache/` (held-out run, 200 files): model responses only, no keys. Notebooks 34 and 35 copy them into their run cache, so a run with both API switches off reproduces the reported numbers without new calls.
 3. **Library NCT identifiers** were matched by protocol number and by the ClinicalTrials.gov document folder (the `SAP_001_NN` file names carry the last two NCT digits). The repo copies have not been byte-compared with fresh downloads.
-4. **Test SAP hash** is recorded per run (`Heldout_Test/SAP_SHA256.txt`, `Dataset_Audit.json`) rather than pinned in code.
+4. **Test SAP hash** is recorded per run rather than pinned in code. The reported run used SHA-256 `01700c9d98314e587c49b1123a232b585c17b0046d0e27eefaadd7b0add9fe2a`.

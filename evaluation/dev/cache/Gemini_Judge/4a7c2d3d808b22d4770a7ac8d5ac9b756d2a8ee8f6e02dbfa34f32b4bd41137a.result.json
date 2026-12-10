@@ -1,0 +1,21 @@
+{
+  "fingerprint": "4a7c2d3d808b22d4770a7ac8d5ac9b756d2a8ee8f6e02dbfa34f32b4bd41137a",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 1455,
+    "candidatesTokenCount": 747,
+    "totalTokenCount": 2202,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1455
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"reference_id\": \"S001\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"P2\",\n      \"generated_quote\": \"Prevalence of Patients with Cardiac Fixation at the Radionuclide Bone Scintigraphy and / or SPECT Performed – FAS1\",\n      \"reason\": \"The target population FAS1 is explicitly included in the table title.\"\n    },\n    {\n      \"reference_id\": \"S002\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R1C3\",\n      \"generated_quote\": \"<<UNRESOLVED: Total | Q003>>\\n(N=xx)\",\n      \"reason\": \"A Total column with (N=xx) is present, but wrapped in an unresolved review placeholder.\"\n    },\n    {\n      \"reference_id\": \"S003\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R1C1\",\n      \"generated_quote\": \"Endpoint\",\n      \"reason\": \"The stub header uses 'Endpoint' rather than the required 'Variable(s)'.\"\n    },\n    {\n      \"reference_id\": \"S004\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"The specific primary endpoint row label 'Prevalence of patients with cardiac fixation at the radionuclide bone scintigraphy and /or SPECT performed' is absent; instead, generic breakdown rows (n, Yes, No, Missing, Rate) are presented.\"\n    },\n    {\n      \"reference_id\": \"S005\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R7C1\",\n      \"generated_quote\": \"  [REVIEW] 95% CI\",\n      \"reason\": \"The row label is rendered as '[REVIEW] 95% CI' instead of the required 'IC95%'.\"\n    },\n    {\n      \"reference_id\": \"S006\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R3C3\",\n      \"generated_quote\": \"xx (xx.x)\",\n      \"reason\": \"Counts and percentages are formatted as 'xx (xx.x)' omitting the '%' sign inside the parentheses ('xx (xx.x%)').\"\n    },\n    {\n      \"reference_id\": \"S007\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R7C3\",\n      \"generated_quote\": \"(xx.x, xx.x)\",\n      \"reason\": \"The confidence interval is presented as '(xx.x, xx.x)' rather than '[xx.x% - xx.x%]' with square brackets and percentage signs.\"\n    }\n  ],\n  \"extra_findings\": [\n    {\n      \"generated_locator\": \"T1R1C2\",\n      \"generated_quote\": \"<<UNRESOLVED: Treatment group(s) / cohort(s) | Q002>>\\n(N=xx)\",\n      \"reason\": \"An unrequested treatment group/cohort column was introduced into a single-column (Total only) shell.\"\n    }\n  ]\n}",
+  "seconds": 7.624
+}

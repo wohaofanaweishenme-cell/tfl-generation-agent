@@ -1,0 +1,21 @@
+{
+  "fingerprint": "00cf38b1d7c19cc5170098ca7abeeb2c05608df123e3e405fec231aae19c4d59",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 6661,
+    "candidatesTokenCount": 1130,
+    "totalTokenCount": 7791,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 6661
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"claim_id\": 0,\n      \"status\": \"supported\",\n      \"reason\": \"Explicitly stated in the table title.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 1,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by the title and SAP.\",\n      \"matched_reference_ids\": [\"R004\"]\n    },\n    {\n      \"claim_id\": 2,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by the title.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 3,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by SAP section 7.1.1.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 4,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by SAP section 7.1.1.\",\n      \"matched_reference_ids\": [\"R004\"]\n    },\n    {\n      \"claim_id\": 5,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by SAP section 7.1.1.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 6,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by SAP section 7.1.1.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 7,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by SAP section 7.1.1, though placed in the denominator field.\",\n      \"matched_reference_ids\": [\"R008\"]\n    },\n    {\n      \"claim_id\": 8,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by SAP section 7.1.1.\",\n      \"matched_reference_ids\": [\"R006\"]\n    },\n    {\n      \"claim_id\": 9,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by SAP section 7.1.1.\",\n      \"matched_reference_ids\": [\"R007\"]\n    },\n    {\n      \"claim_id\": 10,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by SAP section 7.\",\n      \"matched_reference_ids\": [\"R001\"]\n    },\n    {\n      \"claim_id\": 11,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by SAP section 7.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 12,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by SAP section 7.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 13,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by SAP section 5.1.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 14,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by SAP section 5.1.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 15,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by SAP section 5.1.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 16,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by SAP section 5.5.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 17,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by SAP section 5.5.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 18,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by SAP section 4.\",\n      \"matched_reference_ids\": [\"R002\"]\n    },\n    {\n      \"claim_id\": 19,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by SAP section 9.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 20,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by SAP section 9.\",\n      \"matched_reference_ids\": []\n    }\n  ]\n}",
+  "seconds": 7.5
+}

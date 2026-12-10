@@ -1,0 +1,25 @@
+{
+  "fingerprint": "c44bdcc6cbb189b191b53fbb5948fba4a97803371ad170e7eab3a580bbb839fb",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 11317,
+    "candidatesTokenCount": 1179,
+    "totalTokenCount": 12496,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1102
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 10215
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"target_identified\": true,\n  \"isolated\": true,\n  \"boundary_reason\": \"\",\n  \"acceptable_templates\": [\"TBL_CODED_TERM_HIERARCHY\"],\n  \"template_reason\": \"The table reports MedDRA System Organ Class and Preferred Term hierarchies under distinct categories of adverse events (Serious, Non-Serious, Solicited, Clinical Laboratory) with participant counts (n), percentages (%), and total event counts across treatment groups and overall.\",\n  \"elements\": [\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Section header for Serious Adverse Events\",\n      \"page\": 39,\n      \"quote\": \"Serious Adverse Events\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Overall term row 'All' for SOC and PT\",\n      \"page\": 39,\n      \"quote\": \"All\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Hierarchical MedDRA SOC row placeholder\",\n      \"page\": 39,\n      \"quote\": \"SOC1\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Hierarchical MedDRA Preferred Term row placeholder\",\n      \"page\": 39,\n      \"quote\": \"PT1\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Section header for Other (Non-Serious) Adverse Events\",\n      \"page\": 39,\n      \"quote\": \"Other (Non-Serious) Adverse Events\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Section header for Solicited Adverse Events\",\n      \"page\": 39,\n      \"quote\": \"Solicited Adverse Events\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Section header for Clinical Laboratory Adverse Events\",\n      \"page\": 39,\n      \"quote\": \"Clinical Laboratory Adverse Events\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Column for MedDRA System Organ Class\",\n      \"page\": 39,\n      \"quote\": \"MedDRA System Organ Class\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Column for MedDRA Preferred Term\",\n      \"page\": 39,\n      \"quote\": \"MedDRA Preferred Term\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group column: Full IHV01/A244\",\n      \"page\": 39,\n      \"quote\": \"Full IHV01/A244 (N=X)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group column: Fractional IHV01/A244\",\n      \"page\": 39,\n      \"quote\": \"Fractional IHV01/A244 (N=X)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group column: Full IHV01/A244 + ALFQ\",\n      \"page\": 39,\n      \"quote\": \"Full IHV01/A244 + ALFQ (N=X)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group column: Fractional IHV01/A244 + ALFQ\",\n      \"page\": 39,\n      \"quote\": \"Fractional IHV01/A244 + ALFQ (N=X)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group column: Placebo\",\n      \"page\": 39,\n      \"quote\": \"Placebo (N=X)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Total column: All Participants\",\n      \"page\": 39,\n      \"quote\": \"All Participants (N=X)\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Sub-column for subject count n\",\n      \"page\": 39,\n      \"quote\": \"n\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Sub-column for percentage %\",\n      \"page\": 39,\n      \"quote\": \"%\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Sub-column for event count Events\",\n      \"page\": 39,\n      \"quote\": \"Events\"\n    },\n    {\n      \"kind\": \"population\",\n      \"requirement\": \"Safety Population definition for N\",\n      \"page\": 39,\n      \"quote\": \"Note: N = Number of participants in the Safety Population;\"\n    },\n    {\n      \"kind\": \"footnote\",\n      \"requirement\": \"Definitions of abbreviations N, n, and Events\",\n      \"page\": 39,\n      \"quote\": \"Note: N = Number of participants in the Safety Population; n = Number of participants reporting event; Events = Total frequency of events reported.\"\n    }\n  ]\n}",
+  "seconds": 11.892
+}

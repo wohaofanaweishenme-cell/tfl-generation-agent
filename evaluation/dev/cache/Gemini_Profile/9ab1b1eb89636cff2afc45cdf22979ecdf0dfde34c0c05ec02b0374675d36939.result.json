@@ -1,0 +1,22 @@
+{
+  "fingerprint": "9ab1b1eb89636cff2afc45cdf22979ecdf0dfde34c0c05ec02b0374675d36939",
+  "status": "response_received",
+  "model": "gemini-3.6-flash",
+  "http_status": 200,
+  "model_version": "gemini-3.6-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 3049,
+    "candidatesTokenCount": 482,
+    "totalTokenCount": 3531,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3049
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"display_groups\": [],\n  \"total_label\": null,\n  \"visits\": [\n    {\n      \"label\": \"Visit 1 (Days -9 to -3)\",\n      \"chunk_id\": \"chunk:89043e18caef4df69439\",\n      \"quote\": \"Eligible participants who have given written, informed consent will be screened on the trial during Visit 1 (Days -9 to -3) and will be identified by a study-generated participant identification code for anonymity (participant number).\"\n    },\n    {\n      \"label\": \"visit 19 (day 28)\",\n      \"chunk_id\": \"chunk:717d681b12746e107c59\",\n      \"quote\": \"Concomitant medication is defined as any medication taken within 14 days prior to IMP administration or during the trial until visit 19 (day 28).\"\n    }\n  ],\n  \"analysis_sets\": [\n    {\n      \"label\": \"Safety analysis population\",\n      \"chunk_id\": \"chunk:06442063efb8c1d7676d\",\n      \"quote\": \"The Safety analysis population will consist of all randomised participants who took at least one dose of study treatment.\"\n    },\n    {\n      \"label\": \"EBA population\",\n      \"chunk_id\": \"chunk:06442063efb8c1d7676d\",\n      \"quote\": \"The EBA population will consist of all participants who have baseline and at least one post baseline TTP or CFU observation.\"\n    }\n  ],\n  \"coding\": [\n    {\n      \"label\": \"Medical Dictionary for Regulatory Activities (MedDRA)\",\n      \"chunk_id\": \"chunk:f8fc2b71d970bdde9936\",\n      \"quote\": \"All adverse events will be coded using the Medical Dictionary for Regulatory Activities (MedDRA) and will be presented by preferred term within each MedDRA System Organ Class (SOC).\"\n    }\n  ]\n}",
+  "seconds": 2.62
+}

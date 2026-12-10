@@ -1,0 +1,20 @@
+{
+  "fingerprint": "c5ddc5b7929599f4d4ead34936d5b7627ca0f2f9ffbb067a2314e59bbc15bfe0",
+  "status": "response_received",
+  "raw_response": "{\"ranking\":[\"TBL_VARIABLE_SUMMARY\"],\"recommended_template\":\"TBL_VARIABLE_SUMMARY\",\"supported_template\":\"TBL_VARIABLE_SUMMARY\",\"selection_status\":\"candidate_only\",\"proposed_preset\":\"demographics\",\"reason\":\"The target title 'Demographic Data' is a single-reference-point distribution summary of demographic variables (age, race, sex, height, weight, BMI) by treatment group, which matches the variable-distribution template and its demographics preset. SAP section 10.1 confirms demographic data summarised by treatment and overall with summary statistics for age, race, gender, height, weight and BMI for the Safety Population, and section 5.3 confirms continuous summary statistics and n (%) for categorical variables. No competing structure (by-visit, shift, coded hierarchy, criterion counts, endpoint analysis) is supported by the target title or the demographic SAP passages. The only residual uncertainty is the exact variable list and denominator rule, which are required-field details rather than structural alternatives, so the template is supported but generation is not approved.\",\"candidate_assessments\":[{\"template_id\":\"TBL_VARIABLE_SUMMARY\",\"compatibility\":\"supported\",\"reason\":\"Single reference-point summary of continuous and categorical demographic variables by treatment group matches the variable-distribution structure and the demographics preset.\",\"missing_information\":[\"Final variable list and category labels (age groups, race/ethnicity categories) per SAP/CRF\",\"Percentage denominator rule (FN_DENOM)\",\"Total column on/off and membership\"],\"citations\":[{\"source\":\"title\",\"chunk_id\":null,\"exact_quote\":\"Demographic Data\",\"applicability\":\"title_explicit\",\"discrimination\":\"supports_candidate_over_alternative\",\"competing_template\":\"TBL_PARAMETER_BY_VISIT\",\"use\":\"structural_support\"},{\"source\":\"sap\",\"chunk_id\":\"chunk:e9b9f48c20e352a989bf\",\"exact_quote\":\"Demographic data will be summarised by treatment and overall. Summary statistics will be calculated for age, race and gender, height, weight, and body mass index (BMI) for the Safety Population.\",\"applicability\":\"target_specific\",\"discrimination\":\"supports_candidate_over_alternative\",\"competing_template\":\"TBL_PARAMETER_BY_VISIT\",\"use\":\"structural_support\"},{\"source\":\"sap\",\"chunk_id\":\"chunk:fdaaf75e09960c9d0f4b\",\"exact_quote\":\"Descriptive summaries will be presented using summary statistics (e.g. number (n), mean, standard deviations (SD), median, first quartile (Q1), third quartile (Q3), minimum (min), maximum (max)) for continuous variables or number and percentage n (%) for categorical/discrete variables.\",\"applicability\":\"general_study_context\",\"discrimination\":\"does_not_distinguish\",\"competing_template\":null,\"use\":\"context\"}]}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 612,
+    "prompt_tokens": 10277,
+    "total_tokens": 10889,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 10112
+    },
+    "prompt_cache_hit_tokens": 10112,
+    "prompt_cache_miss_tokens": 165
+  },
+  "response_id": "9ec41b61-dd43-4051-9925-863b71176004"
+}

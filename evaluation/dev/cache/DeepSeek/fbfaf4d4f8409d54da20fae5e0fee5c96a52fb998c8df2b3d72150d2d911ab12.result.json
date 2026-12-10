@@ -1,0 +1,20 @@
+{
+  "fingerprint": "fbfaf4d4f8409d54da20fae5e0fee5c96a52fb998c8df2b3d72150d2d911ab12",
+  "status": "response_received",
+  "raw_response": "{\"ranking\":[\"TBL_CRITERION_COUNTS\",\"TBL_VARIABLE_SUMMARY\"],\"recommended_template\":\"TBL_CRITERION_COUNTS\",\"supported_template\":\"TBL_CRITERION_COUNTS\",\"selection_status\":\"candidate_only\",\"proposed_preset\":\"analysis_sets\",\"reason\":\"The target is a table of number and percentage of patients in each analysis set. This is a count of subjects meeting predefined, non-exclusive status criteria (analysis-set membership), which matches the criterion-count template and its 'analysis sets' preset. The SAP defines multiple analysis sets (FAS1, FAS2, FAS3, SAF) as membership criteria, supporting a criterion-list structure rather than a distribution of one variable over exhaustive categories. The variable-summary template is a weaker alternative because analysis-set membership is a status flag, not a single reference-point variable distribution, and the criterion-count template explicitly covers analysis-set membership. No structural evidence distinguishes between competing templates beyond this; the coded-term, by-visit, shift, response-rate, time-to-event, continuous-comparison and timepoint-statistics templates are structurally incompatible with a simple analysis-set count table.\",\"candidate_assessments\":[{\"template_id\":\"TBL_CRITERION_COUNTS\",\"compatibility\":\"supported\",\"reason\":\"Analysis-set membership is a predefined status/criterion list with n (%) per group; the template's 'analysis sets' preset directly covers this and its not_for boundaries do not exclude it.\",\"missing_information\":[\"Exact list of analysis sets to display and their order\",\"Treatment groups/cohorts for columns\",\"Total column on/off and membership\",\"Percentage denominator rule\"],\"citations\":[{\"source\":\"sap\",\"chunk_id\":\"chunk:bacb24cc9f8722eae58a\",\"exact_quote\":\"Full Analysis Set 1 (FAS1) includes all patients who meet eligibility (inclusion/exclusion) criteria and with a radionuclide bone scintigraphy and/or SPECT performed with 99mTc-DPD/99mTc-PYP/99mTc-HMDP.\",\"applicability\":\"target_specific\",\"discrimination\":\"supports_candidate_over_alternative\",\"competing_template\":\"TBL_VARIABLE_SUMMARY\",\"use\":\"structural_support\"},{\"source\":\"sap\",\"chunk_id\":\"chunk:296e325a59d8b7a83f64\",\"exact_quote\":\"Safety Analysis Set (SAF) includes all enrolled patients.\",\"applicability\":\"target_specific\",\"discrimination\":\"supports_candidate_over_alternative\",\"competing_template\":\"TBL_VARIABLE_SUMMARY\",\"use\":\"structural_support\"}]},{\"template_id\":\"TBL_VARIABLE_SUMMARY\",\"compatibility\":\"uncertain\",\"reason\":\"Could present analysis-set membership as categorical rows, but the template is intended for a single reference-point variable distribution and explicitly excludes status flags such as analysis sets, making it a weaker fit than the criterion-count template.\",\"missing_information\":[\"Confirmation that analysis-set membership should be treated as a categorical variable rather than criterion flags\",\"Treatment groups/cohorts\",\"Percentage denominator rule\"],\"citations\":[{\"source\":\"sap\",\"chunk_id\":\"chunk:bacb24cc9f8722eae58a\",\"exact_quote\":\"Full Analysis Set 2 (FAS2) is a subset of FAS1 patients with grading of cardiac retention equal to grade 1, grade 2 or grade 3.\",\"applicability\":\"target_specific\",\"discrimination\":\"does_not_distinguish\",\"competing_template\":null,\"use\":\"context\"}]}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 755,
+    "prompt_tokens": 10058,
+    "total_tokens": 10813,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 9856
+    },
+    "prompt_cache_hit_tokens": 9856,
+    "prompt_cache_miss_tokens": 202
+  },
+  "response_id": "3eac9db3-4594-437f-be58-0b932da6f115"
+}

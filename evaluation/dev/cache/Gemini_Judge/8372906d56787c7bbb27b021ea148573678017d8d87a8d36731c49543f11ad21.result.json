@@ -1,0 +1,21 @@
+{
+  "fingerprint": "8372906d56787c7bbb27b021ea148573678017d8d87a8d36731c49543f11ad21",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 9082,
+    "candidatesTokenCount": 952,
+    "totalTokenCount": 10034,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 9082
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"requirements\": [\n    {\"field\": \"analysis_population\", \"requirement\": \"Full Analysis Set 1 (FAS1) and Full Analysis Set 2 (FAS2)\", \"source_id\": \"TITLE\", \"quote\": \"FAS1, 2\"},\n    {\"field\": \"analysis_population\", \"requirement\": \"FAS1 comprises all patients meeting eligibility (inclusion/exclusion) criteria who had a radionuclide bone scintigraphy and/or SPECT performed with 99mTc-DPD/99mTc-PYP/99mTc-HMDP.\", \"source_id\": \"chunk:bacb24cc9f8722eae58a\", \"quote\": \"Full Analysis Set 1 (FAS1) includes all patients who meet eligibility (inclusion/exclusion) criteria and with a radionuclide bone scintigraphy and/or SPECT performed with 99mTc-DPD/99mTc-PYP/99mTc-HMDP.\"},\n    {\"field\": \"analysis_population\", \"requirement\": \"FAS2 is a subset of FAS1 patients with grading of cardiac retention equal to grade 1, grade 2 or grade 3.\", \"source_id\": \"chunk:bacb24cc9f8722eae58a\", \"quote\": \"Full Analysis Set 2 (FAS2) is a subset of FAS1 patients with grading of cardiac retention equal to grade 1, grade 2 or grade 3.\"},\n    {\"field\": \"endpoint\", \"requirement\": \"Demography and baseline characteristics\", \"source_id\": \"TITLE\", \"quote\": \"Demography and Baseline Characteristics\"},\n    {\"field\": \"missing_data\", \"requirement\": \"Missing data will not be imputed.\", \"source_id\": \"chunk:4d77519a2078e61ac00b\", \"quote\": \"Missing data will not be imputed.\"},\n    {\"field\": \"statistics\", \"requirement\": \"For quantitative variables, summarize number of filled and missing data, mean, standard deviation, median, 1st and 3rd quartiles, minimum, and maximum.\", \"source_id\": \"chunk:4d77519a2078e61ac00b\", \"quote\": \"Quantitative variables will be described using number of filled and missing data, mean, standard deviation, median, 1st and 3rd quartiles, minimum and maximum.\"},\n    {\"field\": \"confidence_intervals\", \"requirement\": \"The 95% CI of the mean will be provided for quantitative variables assuming a normal distribution.\", \"source_id\": \"chunk:4d77519a2078e61ac00b\", \"quote\": \"The 95%CI of the mean will also be provided, assuming a normal distribution.\"},\n    {\"field\": \"statistics\", \"requirement\": \"In case of departure from normality for quantitative variables, results will be interpreted based on median and IQR.\", \"source_id\": \"chunk:4d77519a2078e61ac00b\", \"quote\": \"In case of departure from normality, results will be interpreted based on median and Interquartile Range (IQR).\"},\n    {\"field\": \"statistics\", \"requirement\": \"For qualitative variables, summarize number of filled and missing data, and for each modality, frequency and percentage.\", \"source_id\": \"chunk:dd9ab48e8b8c545313f2\", \"quote\": \"Qualitative variables will be described using number of filled and missing data and, for each modality, the frequency and percentage (referring to filled data).\"},\n    {\"field\": \"denominator\", \"requirement\": \"Percentages for qualitative variables refer to filled data.\", \"source_id\": \"chunk:dd9ab48e8b8c545313f2\", \"quote\": \"frequency and percentage (referring to filled data).\"},\n    {\"field\": \"confidence_intervals\", \"requirement\": \"A 95% confidence interval will be associated to binomial proportions using the Wilson score method.\", \"source_id\": \"chunk:dd9ab48e8b8c545313f2\", \"quote\": \"A 95% confidence interval (CI) will be associated to binomial proportions using the Wilson score method.\"}\n  ]\n}",
+  "seconds": 45.746
+}

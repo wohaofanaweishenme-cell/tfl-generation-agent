@@ -1,0 +1,28 @@
+{
+  "fingerprint": "7276b8c9331264731b0a26dbb357ecac8499df030ae6e5b374485a2c23454bc4",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 5590,
+    "candidatesTokenCount": 1329,
+    "totalTokenCount": 6919,
+    "cachedContentTokenCount": 3698,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 5590
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3698
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\"assessments\": [{\"reference_id\": \"S001\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"The required section header row for 'Serious Adverse Events' is missing.\"}, {\"reference_id\": \"S002\", \"status\": \"partial\", \"generated_locator\": \"T1R3C1\", \"generated_quote\": \"[REVIEW] Subjects with at least one TEAE\", \"reason\": \"The table includes a summary row for subjects with at least one TEAE, but does not present the specific overall row term 'All'.\"}, {\"reference_id\": \"S003\", \"status\": \"matched\", \"generated_locator\": \"T1R4C1\", \"generated_quote\": \"[[REVIEW] System Organ Class 1]\", \"reason\": \"Corresponds to the hierarchical MedDRA System Organ Class placeholder row.\"}, {\"reference_id\": \"S004\", \"status\": \"matched\", \"generated_locator\": \"T1R5C1\", \"generated_quote\": \"  [[REVIEW] Preferred Term 1]\", \"reason\": \"Corresponds to the hierarchical MedDRA Preferred Term placeholder row.\"}, {\"reference_id\": \"S005\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"The section header row for 'Other (Non-Serious) Adverse Events' is missing.\"}, {\"reference_id\": \"S006\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"The section header row for 'Solicited Adverse Events' is missing.\"}, {\"reference_id\": \"S007\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"The section header row for 'Clinical Laboratory Adverse Events' is missing.\"}, {\"reference_id\": \"S008\", \"status\": \"partial\", \"generated_locator\": \"T1R1C1\", \"generated_quote\": \"System Organ Class / Preferred Term\", \"reason\": \"System Organ Class is combined into a single column with Preferred Term rather than its own column.\"}, {\"reference_id\": \"S009\", \"status\": \"partial\", \"generated_locator\": \"T1R1C1\", \"generated_quote\": \"System Organ Class / Preferred Term\", \"reason\": \"Preferred Term is combined into a single column with System Organ Class rather than its own column.\"}, {\"reference_id\": \"S010\", \"status\": \"matched\", \"generated_locator\": \"T1R1C2\", \"generated_quote\": \"Full IHV01/A244\\n(N=xx)\", \"reason\": \"The treatment group column header for Full IHV01/A244 is present.\"}, {\"reference_id\": \"S011\", \"status\": \"matched\", \"generated_locator\": \"T1R1C4\", \"generated_quote\": \"Fractional IHV01/A244\\n(N=xx)\", \"reason\": \"The treatment group column header for Fractional IHV01/A244 is present.\"}, {\"reference_id\": \"S012\", \"status\": \"matched\", \"generated_locator\": \"T1R1C6\", \"generated_quote\": \"Full IHV01/A244 + ALFQ\\n(N=xx)\", \"reason\": \"The treatment group column header for Full IHV01/A244 + ALFQ is present.\"}, {\"reference_id\": \"S013\", \"status\": \"matched\", \"generated_locator\": \"T1R1C8\", \"generated_quote\": \"Fractional IHV01/A244 + ALFQ\\n(N=xx)\", \"reason\": \"The treatment group column header for Fractional IHV01/A244 + ALFQ is present.\"}, {\"reference_id\": \"S014\", \"status\": \"matched\", \"generated_locator\": \"T1R1C10\", \"generated_quote\": \"placebo\\n(N=xx)\", \"reason\": \"The treatment group column header for Placebo is present.\"}, {\"reference_id\": \"S015\", \"status\": \"partial\", \"generated_locator\": \"T1R1C12\", \"generated_quote\": \"Total\\n(N=xx)\", \"reason\": \"A total column is present, but labeled 'Total' rather than 'All Participants'.\"}, {\"reference_id\": \"S016\", \"status\": \"matched\", \"generated_locator\": \"T1R2C2\", \"generated_quote\": \"n (%)\", \"reason\": \"Participant count n is reported under each treatment column.\"}, {\"reference_id\": \"S017\", \"status\": \"matched\", \"generated_locator\": \"T1R2C2\", \"generated_quote\": \"n (%)\", \"reason\": \"Percentage % is reported under each treatment column.\"}, {\"reference_id\": \"S018\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"The required event count 'Events' sub-column is not present in the table layout.\"}, {\"reference_id\": \"S019\", \"status\": \"matched\", \"generated_locator\": \"P16\", \"generated_quote\": \"[DEFAULT] N = Number of participants in the Safety Population.\", \"reason\": \"The definition of N as the number of participants in the Safety Population is provided.\"}, {\"reference_id\": \"S020\", \"status\": \"partial\", \"generated_locator\": \"P17\", \"generated_quote\": \"[DEFAULT] n = Number of participants with at least one event; Events = number of events.\", \"reason\": \"Definitions for n and Events are present, but N definition is split in P16 and the exact wording differs.\"}], \"extra_findings\": [{\"generated_locator\": \"T1R2C3\", \"generated_quote\": \"95% CI\", \"reason\": \"95% CI columns were generated across treatment groups, which are not part of the reference shell layout.\"}]}",
+  "seconds": 8.682
+}

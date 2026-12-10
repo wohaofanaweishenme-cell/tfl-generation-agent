@@ -1,0 +1,25 @@
+{
+  "fingerprint": "32efd0663424068c13e804d1b5d8da5378d63606c52d921d4d145334f095a875",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 11452,
+    "candidatesTokenCount": 1254,
+    "totalTokenCount": 12706,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1092
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 10360
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"target_identified\": true,\n  \"isolated\": true,\n  \"boundary_reason\": \"The complete table shell for Table 14.3.1.6 is isolated on page 53, starting with the header block/title and concluding with the SAS program/footnote metadata.\",\n  \"acceptable_templates\": [\"TBL_CODED_TERM_HIERARCHY\"],\n  \"template_reason\": \"The table reports counts of subjects and events (n (%), E) hierarchically categorized by System Organ Class and Preferred Term, broken down by maximum CTCAE grade subrows under each term, perfectly conforming to TBL_CODED_TERM_HIERARCHY (preset: teae_soc_pt).\",\n  \"elements\": [\n    {\n      \"kind\": \"other\",\n      \"requirement\": \"Table Identifier and Title\",\n      \"page\": 53,\n      \"quote\": \"Table 14.3.1.6\\nTreatment-Emergent Adverse Events by System Organ Class, Preferred Term and maximum CTCAE grade\"\n    },\n    {\n      \"kind\": \"population\",\n      \"requirement\": \"Target Population\",\n      \"page\": 53,\n      \"quote\": \"Safety Analysis Set\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Stub Header for Hierarchical Terms\",\n      \"page\": 53,\n      \"quote\": \"System Organ Class\\n  Preferred Term\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Subcategory Stub Header for Severity Grade\",\n      \"page\": 53,\n      \"quote\": \"CTCAE\\nGrade\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment Group Column 1\",\n      \"page\": 53,\n      \"quote\": \"Tenalisib 800 mg BID\\n(N=xx)\\nn (%), E\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment Group Column 2\",\n      \"page\": 53,\n      \"quote\": \"Tenalisib 1200 mg BID\\n(N=xx)\\nn (%), E\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Overall Treatment Column\",\n      \"page\": 53,\n      \"quote\": \"Overall\\n(N=xx)\\nn (%), E\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Overview Any Event Summary Row\",\n      \"page\": 53,\n      \"quote\": \"At least one TEAE\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"CTCAE Grade Subcategories\",\n      \"page\": 53,\n      \"quote\": \"Total\\n1\\n2\\n3\\n4\\n5\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"System Organ Class Example Block\",\n      \"page\": 53,\n      \"quote\": \"Blood and lymphatic system\\ndisorders\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Cell Statistics Format\",\n      \"page\": 53,\n      \"quote\": \"x (xx.x), xx\"\n    },\n    {\n      \"kind\": \"footnote\",\n      \"requirement\": \"Denominator and Abbreviation Footnote\",\n      \"page\": 53,\n      \"quote\": \"Percentages are based on the total number of patients (N) in each treatment group.n: Number of patients with any event, E: Number of events, CTCAE: Common Terminology Criteria for\\nAdverse Events, TEAE: Treatment-Emergent Adverse Event\"\n    },\n    {\n      \"kind\": \"footnote\",\n      \"requirement\": \"Maximum Grade Selection Rule\",\n      \"page\": 53,\n      \"quote\": \"If a patient has two or more adverse events in the same system organ class (or with the same preferred term) with different CTCAE grades, then the event with the highest grade is\\nconsidered for that patient.\"\n    },\n    {\n      \"kind\": \"footnote\",\n      \"requirement\": \"Coding Dictionary Version\",\n      \"page\": 53,\n      \"quote\": \"Treatment-Emergent Adverse Events are coded using MedDRA (version 24.0).\"\n    },\n    {\n      \"kind\": \"footnote\",\n      \"requirement\": \"Sorting Criteria\",\n      \"page\": 53,\n      \"quote\": \"System organ classes are sorted in alphabetical order. Preferred terms are sorted within system organ class by descending order of frequency of overall preferred terms.\"\n    },\n    {\n      \"kind\": \"footnote\",\n      \"requirement\": \"TEAE Definition\",\n      \"page\": 53,\n      \"quote\": \"Treatment-Emergent Adverse Events are those that start on or after the date of first dose of study drug.\"\n    },\n    {\n      \"kind\": \"footnote\",\n      \"requirement\": \"CTCAE Grade Mapping\",\n      \"page\": 53,\n      \"quote\": \"CTCAE Grade: 1=Mild, 2=Moderate, 3=Severe, 4=Life threatening, 5=Death\"\n    },\n    {\n      \"kind\": \"other\",\n      \"requirement\": \"Reference Listing\",\n      \"page\": 53,\n      \"quote\": \"Reference Listing 16.2.7.1\"\n    }\n  ]\n}",
+  "seconds": 9.977
+}

@@ -1,0 +1,21 @@
+{
+  "fingerprint": "2bac031365db7960be7d56a4361d07af5a47afd98587764d298447c11068dd15",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 2099,
+    "candidatesTokenCount": 885,
+    "totalTokenCount": 2984,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2099
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"reference_id\": \"S001\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"P1\",\n      \"generated_quote\": \"Table 14.1.3\",\n      \"reason\": \"Title is split across P1 and P2 ('Table 14.1.3' and 'Medical History'), fully matching the reference title requirement.\"\n    },\n    {\n      \"reference_id\": \"S002\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"P3\",\n      \"generated_quote\": \"Safety Population\",\n      \"reason\": \"Target population definition matches exactly.\"\n    },\n    {\n      \"reference_id\": \"S003\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Treatment group RESP301tds is replaced by an unresolved placeholder and not provided.\"\n    },\n    {\n      \"reference_id\": \"S004\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Treatment group RESP301qd is missing.\"\n    },\n    {\n      \"reference_id\": \"S005\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Treatment group RESP301bd is missing.\"\n    },\n    {\n      \"reference_id\": \"S006\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Treatment group RESP301tdsHR is missing.\"\n    },\n    {\n      \"reference_id\": \"S007\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R2C2\",\n      \"generated_quote\": \"xx (xx.x)\",\n      \"reason\": \"The format xx (xx.x) is used in the data cells and P13 defines 'n', but an explicit header indicator 'n (%)' is absent.\"\n    },\n    {\n      \"reference_id\": \"S008\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R2C1\",\n      \"generated_quote\": \"[REVIEW] Subjects with at least one medical history condition\",\n      \"reason\": \"The row represents the overall condition flag summary matching 'Subjects With Any History'.\"\n    },\n    {\n      \"reference_id\": \"S009\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R3C1\",\n      \"generated_quote\": \"[[REVIEW] System Organ Class 1]\",\n      \"reason\": \"System Organ Class hierarchy category level row is present as a concrete candidate placeholder.\"\n    },\n    {\n      \"reference_id\": \"S010\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R4C1\",\n      \"generated_quote\": \"  [[REVIEW] Preferred Term 1]\",\n      \"reason\": \"Preferred term hierarchy row is present.\"\n    },\n    {\n      \"reference_id\": \"S011\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R6C1\",\n      \"generated_quote\": \"  ...\",\n      \"reason\": \"Ellipsis rows ('...') represent repeating SOC and Preferred Terms rows.\"\n    }\n  ],\n  \"extra_findings\": [\n    {\n      \"generated_locator\": \"T1R1C3\",\n      \"generated_quote\": \"Total\\n(N=xx)\",\n      \"reason\": \"A 'Total' column was generated that is not specified in the reference shell column requirements.\"\n    }\n  ]\n}",
+  "seconds": 5.842
+}

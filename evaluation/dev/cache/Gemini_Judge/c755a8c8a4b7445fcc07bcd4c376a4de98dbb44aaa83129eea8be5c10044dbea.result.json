@@ -1,0 +1,25 @@
+{
+  "fingerprint": "c755a8c8a4b7445fcc07bcd4c376a4de98dbb44aaa83129eea8be5c10044dbea",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 10750,
+    "candidatesTokenCount": 710,
+    "totalTokenCount": 11460,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1092
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 9658
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"target_identified\": true,\n  \"isolated\": true,\n  \"boundary_reason\": \"The entire shell for Table 14.1.3: Medical History is fully visible and self-contained on page 40.\",\n  \"acceptable_templates\": [\"TBL_CODED_TERM_HIERARCHY\"],\n  \"template_reason\": \"The table presents subject counts and percentages, n (%), for dictionary-coded hierarchy terms (System Organ Class and Preferred Term) under an overall 'Subjects With Any History' row, organized across treatment columns and an 'All participants' column.\",\n  \"elements\": [\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Table title displaying table number and description\",\n      \"page\": 40,\n      \"quote\": \"Table 14.1.3: Medical History\"\n    },\n    {\n      \"kind\": \"population\",\n      \"requirement\": \"Target population definition\",\n      \"page\": 40,\n      \"quote\": \"Safety Population\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Total column header\",\n      \"page\": 40,\n      \"quote\": \"All\\nparticipants\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group column header 1\",\n      \"page\": 40,\n      \"quote\": \"RESP301tds\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group column header 2\",\n      \"page\": 40,\n      \"quote\": \"RESP301qd\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group column header 3\",\n      \"page\": 40,\n      \"quote\": \"RESP301bd\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group column header 4\",\n      \"page\": 40,\n      \"quote\": \"RESP301tdsHR\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Reported summary statistics indicator\",\n      \"page\": 40,\n      \"quote\": \"n (%)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Overall condition flag summary row\",\n      \"page\": 40,\n      \"quote\": \"Subjects With Any History\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"System Organ Class hierarchy category level row\",\n      \"page\": 40,\n      \"quote\": \"SOC1\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Preferred term hierarchy row\",\n      \"page\": 40,\n      \"quote\": \"Preferred term 1\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Instruction note for repeating SOC and PT rows\",\n      \"page\": 40,\n      \"quote\": \"< repeat for all SOC and Preferred Terms >\"\n    }\n  ]\n}",
+  "seconds": 38.657
+}

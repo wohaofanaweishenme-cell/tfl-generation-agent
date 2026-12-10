@@ -1,0 +1,28 @@
+{
+  "fingerprint": "9c70ded9ab739374df740885b231e7e5afb967384e5af5434aff8b425b261319",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 5352,
+    "candidatesTokenCount": 1152,
+    "totalTokenCount": 6504,
+    "cachedContentTokenCount": 3472,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 5352
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3472
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\"reference_id\": \"S001\", \"status\": \"matched\", \"generated_locator\": \"P2\", \"generated_quote\": \"Demography and Baseline Characteristics – FAS1, 2\", \"reason\": \"The title matches the target population FAS1, 2 perfectly.\"},\n    {\"reference_id\": \"S002\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"No Grade 0 column is present in the table header.\"},\n    {\"reference_id\": \"S003\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"No FAS 2 super-header is present in the table.\"},\n    {\"reference_id\": \"S004\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"No Grade 1 sub-column is present in the table.\"},\n    {\"reference_id\": \"S005\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"No Grade 2 sub-column is present in the table.\"},\n    {\"reference_id\": \"S006\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"No Grade 3 sub-column is present in the table.\"},\n    {\"reference_id\": \"S007\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"No Grade 1 or 2 or 3 sub-column is present in the table.\"},\n    {\"reference_id\": \"S008\", \"status\": \"partial\", \"generated_locator\": \"T1R1C3\", \"generated_quote\": \"Total\\n(N=xx)\", \"reason\": \"A Total column is present, but it lacks the FAS 1 specification.\"},\n    {\"reference_id\": \"S009\", \"status\": \"matched\", \"generated_locator\": \"T1R2C1\", \"generated_quote\": \"[DEFAULT] Age ([REVIEW] years)\", \"reason\": \"The continuous Age (years) summary block is generated.\"},\n    {\"reference_id\": \"S010\", \"status\": \"partial\", \"generated_locator\": \"T1R4C1\", \"generated_quote\": \"  Mean (SD)\", \"reason\": \"The summary statistic uses Mean (SD) format instead of Mean ± SD.\"},\n    {\"reference_id\": \"S011\", \"status\": \"matched\", \"generated_locator\": \"T1R6C1\", \"generated_quote\": \"  Q1, Q3\", \"reason\": \"Q1, Q3 quartiles statistic is included.\"},\n    {\"reference_id\": \"S012\", \"status\": \"matched\", \"generated_locator\": \"T1R7C1\", \"generated_quote\": \"  Min, Max\", \"reason\": \"Min, Max range statistic is included.\"},\n    {\"reference_id\": \"S013\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"Missing count row is not present for the continuous summary block.\"},\n    {\"reference_id\": \"S014\", \"status\": \"matched\", \"generated_locator\": \"T1R48C1\", \"generated_quote\": \"[CANDIDATE] Age in class 50 – ≤60 ; >60 – ≤70 years ; >70 – ≤80 years ; > 80 years]\", \"reason\": \"Age in class categorical summary block is present.\"},\n    {\"reference_id\": \"S015\", \"status\": \"matched\", \"generated_locator\": \"T1R49C1\", \"generated_quote\": \"[CANDIDATE] Gender (Male/Female)\", \"reason\": \"Gender categorical summary row is present as candidate text.\"},\n    {\"reference_id\": \"S016\", \"status\": \"matched\", \"generated_locator\": \"T1R25C1\", \"generated_quote\": \"[DEFAULT] Weight ([REVIEW] kg)\", \"reason\": \"Weight (kg) continuous summary block is generated.\"},\n    {\"reference_id\": \"S017\", \"status\": \"matched\", \"generated_locator\": \"T1R37C1\", \"generated_quote\": \"[DEFAULT] Body mass index ([REVIEW] kg/m^2)\", \"reason\": \"Body mass index (kg/m^2) continuous summary block is generated.\"}\n  ],\n  \"extra_findings\": [\n    {\"generated_locator\": \"T1R1C2\", \"generated_quote\": \"<<UNRESOLVED: Treatment group(s) / cohort(s) | Q002>>\\n(N=xx)\", \"reason\": \"Table structure substitutes treatment groups/cohorts placeholder instead of the required Grade 0 to Grade 3 / FAS 2 breakdown.\"},\n    {\"generated_locator\": \"T1R43C1\", \"generated_quote\": \"[REVIEW] ECOG performance status, n (%)\", \"reason\": \"ECOG performance status is included but was not part of the specified reference requirements.\"}\n  ]\n}",
+  "seconds": 9.015
+}

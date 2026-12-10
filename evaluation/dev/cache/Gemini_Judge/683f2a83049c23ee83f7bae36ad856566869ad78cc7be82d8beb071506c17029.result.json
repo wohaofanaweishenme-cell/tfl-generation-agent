@@ -1,0 +1,21 @@
+{
+  "fingerprint": "683f2a83049c23ee83f7bae36ad856566869ad78cc7be82d8beb071506c17029",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 4789,
+    "candidatesTokenCount": 628,
+    "totalTokenCount": 5417,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4789
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\"reference_id\": \"S001\", \"status\": \"matched\", \"generated_locator\": \"P3\", \"generated_quote\": \"Safety Population\", \"reason\": \"Exact match for population name.\"},\n    {\"reference_id\": \"S002\", \"status\": \"partial\", \"generated_locator\": \"T1R11C1\", \"generated_quote\": \"[DEFAULT] Sex, n (%)\", \"reason\": \"Presents Male and Female under Sex instead of Gender, and lacks the categorical Total category row.\"},\n    {\"reference_id\": \"S003\", \"status\": \"contradicted\", \"generated_locator\": \"T1R14C1\", \"generated_quote\": \"[DEFAULT] Race, n (%)\", \"reason\": \"Uses standard FDA/NIH race categories (American Indian, Asian, White, etc.) instead of the requested categories Caucasian, Black, Coloured, Other, Total.\"},\n    {\"reference_id\": \"S004\", \"status\": \"matched\", \"generated_locator\": \"T1R2C1\", \"generated_quote\": \"[DEFAULT] Age ([REVIEW] years)\", \"reason\": \"Contains continuous block for Age.\"},\n    {\"reference_id\": \"S005\", \"status\": \"matched\", \"generated_locator\": \"T1R25C1\", \"generated_quote\": \"[DEFAULT] Weight ([REVIEW] kg)\", \"reason\": \"Contains continuous block for Weight (kg).\"},\n    {\"reference_id\": \"S006\", \"status\": \"contradicted\", \"generated_locator\": \"T1R31C1\", \"generated_quote\": \"[DEFAULT] Height ([REVIEW] cm)\", \"reason\": \"Height uses unit cm instead of m.\"},\n    {\"reference_id\": \"S007\", \"status\": \"matched\", \"generated_locator\": \"T1R37C1\", \"generated_quote\": \"[DEFAULT] Body mass index ([REVIEW] kg/m^2)\", \"reason\": \"Contains continuous block for BMI (kg/m^2).\"},\n    {\"reference_id\": \"S008\", \"status\": \"matched\", \"generated_locator\": \"T1R3C1\", \"generated_quote\": \"  n\", \"reason\": \"Continuous blocks include n, Mean (SD), Median, Q1, Q3, and Min, Max.\"}\n  ],\n  \"extra_findings\": [\n    {\"generated_locator\": \"T1R43C1\", \"generated_quote\": \"[REVIEW] ECOG performance status, n (%)\", \"reason\": \"ECOG performance status is not in the shell requirements.\"},\n    {\"generated_locator\": \"T1R21C1\", \"generated_quote\": \"[REVIEW] Ethnicity, n (%)\", \"reason\": \"Ethnicity is not in the shell requirements.\"}\n  ]\n}",
+  "seconds": 6.125
+}

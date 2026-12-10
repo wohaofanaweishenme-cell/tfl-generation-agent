@@ -1,0 +1,25 @@
+{
+  "fingerprint": "bf8e2d8c8978e3ac0ded220abd2397e154be7cc0d8af10548c384f372e02b38d",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 11071,
+    "candidatesTokenCount": 1288,
+    "totalTokenCount": 12359,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 9993
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1078
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"target_identified\": true,\n  \"isolated\": true,\n  \"boundary_reason\": \"The entire table shell for Table 15.1.1 is fully visible within the clip on page 18, bounded between the table title and the bottom horizontal rule.\",\n  \"acceptable_templates\": [\n    \"TBL_CRITERION_COUNTS\"\n  ],\n  \"template_reason\": \"The table summarizes subject counts and percentages meeting predefined analysis-set criteria (Selected, FAS1, FAS2, FAS3, FAS4, Safety Set) with Yes/No status broken down across Grade cohorts and Total.\",\n  \"elements\": [\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Stub header for analysis set categories\",\n      \"page\": 18,\n      \"quote\": \"Analysis \\nSet\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Grade 0 column with sample size N\",\n      \"page\": 18,\n      \"quote\": \"Grade 0\\n(N=XX)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Grade 1 column with sample size N\",\n      \"page\": 18,\n      \"quote\": \"Grade 1\\n(N=XX)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Grade 2 column with sample size N\",\n      \"page\": 18,\n      \"quote\": \"Grade 2\\n(N=XX)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Grade 3 column with sample size N\",\n      \"page\": 18,\n      \"quote\": \"Grade 3\\n(N=XX)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Unknown grade column with sample size N\",\n      \"page\": 18,\n      \"quote\": \"Unknown grade\\n(N=XX)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Total column with sample size N\",\n      \"page\": 18,\n      \"quote\": \"Total\\n(N=XX)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Selected row category with No and Yes subrows\",\n      \"page\": 18,\n      \"quote\": \"Selected\\nNo\\nxx (xx.x%)\\nYes\\nxx (xx.x%)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"FAS1 row category with No and Yes subrows\",\n      \"page\": 18,\n      \"quote\": \"FAS1\\nNo\\nxx (xx.x%) xx (xx.x%) xx (xx.x%) xx (xx.x%)\\nxx (xx.x%)\\nxx (xx.x%)\\nYes xx (xx.x%) xx (xx.x%) xx (xx.x%) xx (xx.x%)\\nxx (xx.x%)\\nxx (xx.x%)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"FAS2 row category with No and Yes subrows\",\n      \"page\": 18,\n      \"quote\": \"FAS2\\nNo\\nxx (xx.x%) xx (xx.x%) xx (xx.x%)\\nxx (xx.x%)\\nxx (xx.x%)\\nYes\\nxx (xx.x%) xx (xx.x%) xx (xx.x%)\\nxx (xx.x%)\\nxx (xx.x%)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"FAS3 row category with No and Yes subrows\",\n      \"page\": 18,\n      \"quote\": \"FAS3\\nNo\\nxx (xx.x%) xx (xx.x%) xx (xx.x%)\\nxx (xx.x%)\\nxx (xx.x%)\\nYes\\nxx (xx.x%) xx (xx.x%) xx (xx.x%)\\nxx (xx.x%)\\nxx (xx.x%)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"FAS4 row category with No and Yes subrows\",\n      \"page\": 18,\n      \"quote\": \"FAS4\\nNo\\nxx (xx.x%) xx (xx.x%) xx (xx.x%)\\nxx (xx.x%)\\nxx (xx.x%)\\nYes\\nxx (xx.x%) xx (xx.x%) xx (xx.x%)\\nxx (xx.x%)\\nxx (xx.x%)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Safety Set row category with No and Yes subrows\",\n      \"page\": 18,\n      \"quote\": \"Safety Set No\\nxx (xx.x%) xx (xx.x%) xx (xx.x%) xx (xx.x%)\\nxx (xx.x%)\\nxx (xx.x%)\\nYes xx (xx.x%) xx (xx.x%) xx (xx.x%) xx (xx.x%)\\nxx (xx.x%)\\nxx (xx.x%)\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Count and percentage format\",\n      \"page\": 18,\n      \"quote\": \"xx (xx.x%)\"\n    }\n  ]\n}",
+  "seconds": 11.757
+}

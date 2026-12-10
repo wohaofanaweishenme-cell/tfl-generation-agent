@@ -1,0 +1,21 @@
+{
+  "fingerprint": "8285f6a35e5e2ad6e07f4d13c4e2388549fcc3c01341bd2d4320ba9d95e2e6ec",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 4065,
+    "candidatesTokenCount": 830,
+    "totalTokenCount": 4895,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4065
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"claim_id\": 0,\n      \"status\": \"supported\",\n      \"reason\": \"Explicitly confirmed by the table title context.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 1,\n      \"status\": \"supported\",\n      \"reason\": \"Directly stated in the table title context.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 2,\n      \"status\": \"supported\",\n      \"reason\": \"Directly stated in the table title context.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 3,\n      \"status\": \"supported\",\n      \"reason\": \"Directly stated in the table title context.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 4,\n      \"status\": \"supported\",\n      \"reason\": \"Directly stated in the table title context.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 5,\n      \"status\": \"supported\",\n      \"reason\": \"Directly stated in the SAP section 8.8.2 context.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 6,\n      \"status\": \"supported\",\n      \"reason\": \"Directly stated in the SAP section 8.8.2 context.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 7,\n      \"status\": \"supported\",\n      \"reason\": \"Directly stated in the SAP context, but only partially satisfies reference R003 which also includes CTCAE grading.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 8,\n      \"status\": \"supported\",\n      \"reason\": \"Directly stated in the SAP context, but only partially covers reference R003.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 9,\n      \"status\": \"supported\",\n      \"reason\": \"Directly stated in the SAP context.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 10,\n      \"status\": \"supported\",\n      \"reason\": \"Directly stated in the SAP context.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 11,\n      \"status\": \"supported\",\n      \"reason\": \"Directly stated in the SAP context, but partially meets reference R002 which names the specific treatment groups.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 12,\n      \"status\": \"supported\",\n      \"reason\": \"Explicitly confirmed by the source text and completely satisfies reference R007.\",\n      \"matched_reference_ids\": [\"R007\"]\n    },\n    {\n      \"claim_id\": 13,\n      \"status\": \"supported\",\n      \"reason\": \"Directly stated in the source text and completely satisfies reference R006.\",\n      \"matched_reference_ids\": [\"R006\"]\n    },\n    {\n      \"claim_id\": 14,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by the general methodology section in the source text.\",\n      \"matched_reference_ids\": []\n    }\n  ]\n}",
+  "seconds": 6.075
+}

@@ -1,0 +1,25 @@
+{
+  "fingerprint": "c828bb669211d934fece5374811bc593e869bb0d66ff61ec2b76b3d3928354c7",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 11196,
+    "candidatesTokenCount": 1137,
+    "totalTokenCount": 12333,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1092
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 10104
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"target_identified\": true,\n  \"isolated\": true,\n  \"boundary_reason\": \"The entire table shell for Table 14.3.6.1 is contained on page 61, clearly bounded by its title, column headers, descriptive statistics rows, and footnotes/program references.\",\n  \"acceptable_templates\": [\"TBL_VARIABLE_SUMMARY\"],\n  \"template_reason\": \"The table presents continuous summary statistics (n, Mean, SD, Median, Q1, Q3, Min, Max) of exposure and compliance variables across treatment groups and an overall column.\",\n  \"elements\": [\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Parameter row block for Duration of Treatment Exposure in days\",\n      \"page\": 61,\n      \"quote\": \"Duration of Treatment Exposure (days) *\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Cycle level Overall for Duration of Treatment Exposure\",\n      \"page\": 61,\n      \"quote\": \"Overall\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Parameter row block for Treatment Compliance (%)\",\n      \"page\": 61,\n      \"quote\": \"Treatment Compliance (%) **\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Cycle level Cycle 1 with continuation instruction for remaining cycles\",\n      \"page\": 61,\n      \"quote\": \"Cycle 1\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Continuation text for compliance across cycles\",\n      \"page\": 61,\n      \"quote\": \"Continue for remaining cycles..\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Cycle column header\",\n      \"page\": 61,\n      \"quote\": \"Cycle\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Tenalisib 800 mg BID treatment group column with subject count header\",\n      \"page\": 61,\n      \"quote\": \"Tenalisib 800 mg BID (N=xx)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Tenalisib 1200 mg BID treatment group column with subject count header\",\n      \"page\": 61,\n      \"quote\": \"Tenalisib 1200 mg BID (N=xx)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Overall column with subject count header\",\n      \"page\": 61,\n      \"quote\": \"Overall (N=xx)\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Sample size n statistic\",\n      \"page\": 61,\n      \"quote\": \"n\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Mean statistic\",\n      \"page\": 61,\n      \"quote\": \"Mean\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Standard deviation statistic\",\n      \"page\": 61,\n      \"quote\": \"SD\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Median statistic\",\n      \"page\": 61,\n      \"quote\": \"Median\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"First and third quartiles statistic\",\n      \"page\": 61,\n      \"quote\": \"Q1, Q3\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Minimum and maximum statistic\",\n      \"page\": 61,\n      \"quote\": \"Min, Max\"\n    },\n    {\n      \"kind\": \"population\",\n      \"requirement\": \"Safety Analysis Set population\",\n      \"page\": 61,\n      \"quote\": \"Safety Analysis Set\"\n    },\n    {\n      \"kind\": \"footnote\",\n      \"requirement\": \"Footnote defining duration of treatment exposure calculation\",\n      \"page\": 61,\n      \"quote\": \"* Duration of treatment exposure = date of last dose - date of first dose + 1.\"\n    },\n    {\n      \"kind\": \"footnote\",\n      \"requirement\": \"Footnote indicating compliance is as captured on CRF\",\n      \"page\": 61,\n      \"quote\": \"** As captured on CRF.\"\n    },\n    {\n      \"kind\": \"footnote\",\n      \"requirement\": \"Footnote defining quartile abbreviations Q1 and Q3\",\n      \"page\": 61,\n      \"quote\": \"Q1: first quartile, Q3: third quartile\"\n    },\n    {\n      \"kind\": \"other\",\n      \"requirement\": \"Reference to listings\",\n      \"page\": 61,\n      \"quote\": \"Reference Listing 16.2.x.x and 16.2x.x\"\n    }\n  ]\n}",
+  "seconds": 8.502
+}

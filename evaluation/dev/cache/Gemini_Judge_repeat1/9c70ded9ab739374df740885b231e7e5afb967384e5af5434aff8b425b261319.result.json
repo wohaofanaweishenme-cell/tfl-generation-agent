@@ -1,0 +1,28 @@
+{
+  "fingerprint": "9c70ded9ab739374df740885b231e7e5afb967384e5af5434aff8b425b261319",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 5352,
+    "candidatesTokenCount": 1307,
+    "totalTokenCount": 6659,
+    "cachedContentTokenCount": 3467,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 5352
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3467
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"reference_id\": \"S001\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"P2\",\n      \"generated_quote\": \"Demography and Baseline Characteristics – FAS1, 2\",\n      \"reason\": \"Matches the target population in title.\"\n    },\n    {\n      \"reference_id\": \"S002\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"The generated table lacks the 'Grade 0' column.\"\n    },\n    {\n      \"reference_id\": \"S003\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"The generated table lacks the 'FAS 2' super-header spanning grade columns.\"\n    },\n    {\n      \"reference_id\": \"S004\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"The generated table lacks the 'Grade 1' sub-column.\"\n    },\n    {\n      \"reference_id\": \"S005\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"The generated table lacks the 'Grade 2' sub-column.\"\n    },\n    {\n      \"reference_id\": \"S006\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"The generated table lacks the 'Grade 3' sub-column.\"\n    },\n    {\n      \"reference_id\": \"S007\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"The generated table lacks the 'Grade 1 or 2 or 3' sub-column.\"\n    },\n    {\n      \"reference_id\": \"S008\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R1C3\",\n      \"generated_quote\": \"Total\\n(N=xx)\",\n      \"reason\": \"Generated column header has 'Total' but omits '(FAS 1)'.\"\n    },\n    {\n      \"reference_id\": \"S009\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R2C1\",\n      \"generated_quote\": \"[DEFAULT] Age ([REVIEW] years)\",\n      \"reason\": \"Age (years) continuous summary block is represented.\"\n    },\n    {\n      \"reference_id\": \"S010\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R4C1\",\n      \"generated_quote\": \"  Mean (SD)\",\n      \"reason\": \"Continuous summary statistic Mean (SD) is provided.\"\n    },\n    {\n      \"reference_id\": \"S011\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R6C1\",\n      \"generated_quote\": \"  Q1, Q3\",\n      \"reason\": \"Continuous quartiles statistic Q1, Q3 is provided.\"\n    },\n    {\n      \"reference_id\": \"S012\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R7C1\",\n      \"generated_quote\": \"  Min, Max\",\n      \"reason\": \"Continuous range statistic Min, Max is provided.\"\n    },\n    {\n      \"reference_id\": \"S013\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Missing count row is omitted from the continuous summary statistics.\"\n    },\n    {\n      \"reference_id\": \"S014\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R48C1\",\n      \"generated_quote\": \"[CANDIDATE] Age in class 50 – ≤60 ; >60 – ≤70 years ; >70 – ≤80 years ; > 80 years]\",\n      \"reason\": \"Age (in class) categorical summary block is present as candidate text.\"\n    },\n    {\n      \"reference_id\": \"S015\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R49C1\",\n      \"generated_quote\": \"[CANDIDATE] Gender (Male/Female)\",\n      \"reason\": \"Gender categorical summary block is present.\"\n    },\n    {\n      \"reference_id\": \"S016\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R25C1\",\n      \"generated_quote\": \"[DEFAULT] Weight ([REVIEW] kg)\",\n      \"reason\": \"Weight (kg) continuous summary block is present.\"\n    },\n    {\n      \"reference_id\": \"S017\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R37C1\",\n      \"generated_quote\": \"[DEFAULT] Body mass index ([REVIEW] kg/m^2)\",\n      \"reason\": \"BMI continuous summary block is present.\"\n    }\n  ],\n  \"extra_findings\": [\n    {\n      \"generated_locator\": \"P3\",\n      \"generated_quote\": \"[DEFAULT] Safety Analysis Set\",\n      \"reason\": \"The target population in the shell reference is FAS1, 2, not Safety Analysis Set.\"\n    }\n  ]\n}",
+  "seconds": 8.84
+}

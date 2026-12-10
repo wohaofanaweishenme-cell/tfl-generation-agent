@@ -1,0 +1,21 @@
+{
+  "fingerprint": "ca2000549ebed74863c9244be4aee9829bc6b0a97993aaf2eb437f732cea3862",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 22613,
+    "candidatesTokenCount": 687,
+    "totalTokenCount": 23300,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 22613
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"requirements\": [\n    {\"field\": \"analysis_population\", \"requirement\": \"Summaries will be presented for the Safety Population (all randomised participants who took at least one dose of study treatment).\", \"source_id\": \"chunk:06442063efb8c1d7676d\", \"quote\": \"The Safety analysis population will consist of all randomised participants who took at least one dose of study treatment.\"},\n    {\"field\": \"endpoint\", \"requirement\": \"Safety laboratory haematology parameters change from baseline.\", \"source_id\": \"chunk:ee6fb4f5bccbbbd106c0\", \"quote\": \"The recorded values and the change from baseline will be summarized by treatment and time of collection.\"},\n    {\"field\": \"treatment_groups\", \"requirement\": \"Summaries are presented by treatment group.\", \"source_id\": \"chunk:ee6fb4f5bccbbbd106c0\", \"quote\": \"The recorded values and the change from baseline will be summarized by treatment and time of collection.\"},\n    {\"field\": \"timepoints\", \"requirement\": \"Summaries are evaluated and reported by time of collection over the course of the study.\", \"source_id\": \"chunk:ee6fb4f5bccbbbd106c0\", \"quote\": \"The recorded values and the change from baseline will be summarized by treatment and time of collection.\"},\n    {\"field\": \"timepoints\", \"requirement\": \"Baseline is defined as the first observation in the event of more than a single data point prior to trial medication administration.\", \"source_id\": \"chunk:e9b9f48c20e352a989bf\", \"quote\": \"In the event of more than a single data point (for a particular variable) prior to the administration of trial medication, “baseline” will be regarded as the first of these observations.\"},\n    {\"field\": \"statistics\", \"requirement\": \"Descriptive summary statistics for continuous variables will include number (n), mean, SD, median, Q1, Q3, minimum, and maximum, expressed as median with inter-quartile range for skewed data and mean with SD for normal data.\", \"source_id\": \"chunk:fdaaf75e09960c9d0f4b\", \"quote\": \"Descriptive summaries will be presented using summary statistics (e.g. number (n), mean, standard deviations (SD), median, first quartile (Q1), third quartile (Q3), minimum (min), maximum (max)) for continuous variables or number and percentage n (%) for categorical/discrete variables. Continuous variables will be expressed as median with inter- quartile range for skewed data and mean with SD for normal data.\"},\n    {\"field\": \"missing_data\", \"requirement\": \"No missing data will be replaced, and missing data will be presented as missing in all summaries.\", \"source_id\": \"chunk:29a0137955090ef89a4b\", \"quote\": \"Handling of Dropouts or Missing Data: No missing data will be replaced, and it will be shown in any summaries as missing for all analyses.\"}\n  ]\n}",
+  "seconds": 6.471
+}
