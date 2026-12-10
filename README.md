@@ -25,6 +25,19 @@ The package (`src/tfl_agent/`) contains the implementation; notebooks only confi
 
 For the optional **real LLM call**, change the notebook to `MODE = "api"` and provide an `OPENAI_API_KEY` through Colab Secrets. This does not automatically turn the included **synthetic SAP and Library** into clinical validation data; you must configure actual SAPs and an independently reviewed library and inspect the resulting evidence.
 
+## Interactive interface (final agent)
+
+[Open notebook 36 in Colab](https://colab.research.google.com/github/wohaofanaweishenme-cell/tfl-generation-agent/blob/claude/project-thread-81ng5g/notebooks/36_Interactive_Interface_Colab.ipynb) → run cell 1, then cell 2, and open the `*.gradio.live` link.
+
+In the browser: pick the bundled example SAP (RP6530-2101) or upload a SAP PDF, set the body pages, choose or type target tables
+(`number | title`), choose **Replay** (no API calls, cached model responses) or **Live** (DeepSeek + Gemini), and press **Run**.
+For each table the app shows the generated shell, the specification claims with verbatim SAP quotes, the retrieved evidence
+chunks, the open review questions and the study profile, with the DOCX and a ZIP of all outputs to download.
+
+Code: `interface/pipeline.py` (wraps the frozen agent, same calls as notebooks 34/35) and `interface/app.py` (Gradio UI).
+Locally: `pip install -e ".[retrieval]" gradio`, then `python -m interface.app --out App_Outputs`.
+`demo_cache/` holds model responses for key-free replay (export them from the app).
+
 ## Real-study + DeepSeek compatibility demo (new)
 
 [Open Real-Study / DeepSeek Colab notebook](https://colab.research.google.com/github/wohaofanaweishenme-cell/tfl-generation-agent/blob/main/notebooks/03_Real_Study_DeepSeek_Colab.ipynb) · [Detailed steps](REAL_STUDY_DEEPSEEK_GUIDE.md)
