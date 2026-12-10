@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1600px; height: 800px; background: #fff; font-family: 'Inter', sans-serif; color: #1b1f24; position: relative; }
+  .box { position: absolute; border-radius: 12px; padding: 14px 16px; border: 1.5px solid; display: flex; flex-direction: column; gap: 6px; }
+  .num { font-size: 13px; font-weight: 600; letter-spacing: .04em; color: #5b6573; text-transform: uppercase; }
+  .ttl { font-size: 19px; font-weight: 700; line-height: 1.2; }
+  .txt { font-size: 14.5px; line-height: 1.4; color: #3d4652; }
+  .pill { align-self: flex-start; font-size: 12.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; margin-top: 2px; }
+  .det  { background: #f6f8fa; border-color: #c9d1da; }
+  .llm  { background: #eef5fe; border-color: #8db7ec; }
+  .io   { background: #ffffff; border-color: #9aa4b0; border-style: dashed; }
+  .kb   { background: #fff5ec; border-color: #f2b07f; }
+  .prof { background: #eefaf6; border-color: #7fd0b4; }
+  .out  { background: #eef8f0; border-color: #82c592; }
+  .p-ds { background: #257de0; color: #fff; }
+  .p-gm { background: #6a4ce2; color: #fff; }
+  .p-no { background: #e3e8ee; color: #4a5562; }
+  .band { position: absolute; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #8a94a1; }
+  svg { position: absolute; left: 0; top: 0; }
+  .legend { position: absolute; left: 40px; top: 744px; display: flex; gap: 26px; align-items: center; font-size: 14px; color: #3d4652; }
+  .legend code { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; padding: 3px 7px; border-radius: 6px; margin-right: 6px; }
+  .c-cand { background: #eef5fe; color: #1d5fae; }
+  .c-def  { background: #fff0e3; color: #b0561a; }
+  .c-rev  { background: #f0f2f5; color: #4a5562; }
+  .c-unr  { background: #fdecec; color: #b42323; }
+</style></head>
+<body>
+<svg width="1600" height="800" viewBox="0 0 1600 800">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7480"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#6b7480" stroke-width="2" marker-end="url(#a)">
+    <!-- inputs -> parse -> retrieval -->
+    <path d="M190,300 H222"/>
+    <path d="M392,300 H432"/>
+    <!-- retrieval -> match / extract -->
+    <path d="M622,262 C645,262 645,205 664,205"/>
+    <path d="M622,338 C645,338 645,395 664,395"/>
+    <!-- library -> match -->
+    <path d="M770,86 V116"/>
+    <!-- match -> align ; extract -> validate ; validate -> align -->
+    <path d="M876,205 H906"/>
+    <path d="M876,395 H906"/>
+    <path d="M1012,330 V284"/>
+    <!-- align / validate -> spec -->
+    <path d="M1118,205 C1140,205 1140,262 1162,262"/>
+    <path d="M1118,395 C1140,395 1140,338 1162,338"/>
+    <!-- spec -> render -->
+    <path d="M1362,300 H1394"/>
+    <!-- parse -> profile -->
+    <path d="M307,390 V540 H432"/>
+    <!-- profile -> spec ; kb -> spec -->
+    <path d="M587,680 V708 H1320 V402"/>
+    <path d="M1100,600 H1220 V402"/>
+  </g>
+  <text x="1228" y="470" font-family="Inter" font-size="13" fill="#6b7480">defaults</text>
+  <text x="1328" y="470" font-family="Inter" font-size="13" fill="#6b7480">groups,</text>
+  <text x="1328" y="487" font-family="Inter" font-size="13" fill="#6b7480">visits</text>
+</svg>
+
+<div class="band" style="left:40px; top:140px">Per target table</div>
+<div class="band" style="left:440px; top:486px">Shared resources</div>
+
+<div class="box io" style="left:40px; top:210px; width:150px; height:180px">
+  <div class="ttl">Inputs</div>
+  <div class="txt">SAP PDF (body pages)<br><br>+ target table: number and title</div>
+</div>
+
+<div class="box det" style="left:222px; top:210px; width:170px; height:180px">
+  <div class="num">Step 1</div>
+  <div class="ttl">Parse &amp; chunk</div>
+  <div class="txt">PyMuPDF text, split at headings into ~160-word chunks</div>
+  <div class="pill p-no">no LLM</div>
+</div>
+
+<div class="box det" style="left:432px; top:210px; width:190px; height:180px">
+  <div class="num">Step 2</div>
+  <div class="ttl">Hybrid retrieval</div>
+  <div class="txt">BM25 + BGE-small, RRF fusion; ≤15 primary + ≤4 rule chunks</div>
+  <div class="pill p-no">no LLM</div>
+</div>
+
+<div class="box det" style="left:620px; top:20px; width:520px; height:66px; justify-content:center">
+  <div class="txt" style="font-size:15px"><b style="color:#1b1f24">Template library</b> &nbsp;·&nbsp; 9 table families, 32 layout presets (read-only)</div>
+</div>
+
+<div class="box llm" style="left:664px; top:116px; width:212px; height:164px">
+  <div class="num">Step 3</div>
+  <div class="ttl">Template matching</div>
+  <div class="txt">rank families, propose preset</div>
+  <div class="pill p-ds">DeepSeek · 1 call</div>
+</div>
+
+<div class="box llm" style="left:664px; top:326px; width:212px; height:138px">
+  <div class="num">Step 4</div>
+  <div class="ttl">Claim extraction</div>
+  <div class="txt">atomic claims + verbatim SAP quote</div>
+  <div class="pill p-ds">DeepSeek · 1 call</div>
+</div>
+
+<div class="box det" style="left:906px; top:116px; width:212px; height:164px">
+  <div class="num">Step 6</div>
+  <div class="ttl">Template alignment</div>
+  <div class="txt">check family against claim shape</div>
+  <div class="pill p-no">no LLM</div>
+</div>
+
+<div class="box llm" style="left:906px; top:330px; width:212px; height:134px">
+  <div class="num">Step 5</div>
+  <div class="ttl">Validation</div>
+  <div class="txt">exact-quote gate + scope review</div>
+  <div class="pill p-gm">Gemini · 1 call</div>
+</div>
+
+<div class="box det" style="left:1162px; top:210px; width:200px; height:188px">
+  <div class="num">Step 8</div>
+  <div class="ttl">Shell Spec</div>
+  <div class="txt">each slot: SAP claim → KB default → preset → UNRESOLVED</div>
+  <div class="pill p-no">no LLM</div>
+</div>
+
+<div class="box out" style="left:1394px; top:210px; width:176px; height:188px">
+  <div class="num">Step 9</div>
+  <div class="ttl">Word shell</div>
+  <div class="txt">native DOCX table, audit trail, review questions</div>
+</div>
+
+<div class="box prof" style="left:432px; top:520px; width:310px; height:160px">
+  <div class="num">Step 7 · once per SAP</div>
+  <div class="ttl">Study profile</div>
+  <div class="txt">treatment groups, Total label, visits, analysis sets, coding — each with a verbatim quote</div>
+  <div class="pill p-gm">Gemini · 1 call per SAP</div>
+</div>
+
+<div class="box kb" style="left:790px; top:520px; width:310px; height:160px">
+  <div class="num">Domain knowledge</div>
+  <div class="ttl">Clinical convention KB</div>
+  <div class="txt">16 entries from ICH E3 / FDA safety-table guidance: default rows, statistics, footnotes</div>
+</div>
+
+<div class="legend">
+  <span style="font-weight:600; color:#1b1f24">Cell markers in the shell:</span>
+  <span><code class="c-cand">[CANDIDATE]</code>backed by a SAP quote</span>
+  <span><code class="c-def">[DEFAULT]</code>KB convention</span>
+  <span><code class="c-rev">[REVIEW]</code>template text</span>
+  <span><code class="c-unr">UNRESOLVED</code>open question</span>
+</div>
+</body></html>
