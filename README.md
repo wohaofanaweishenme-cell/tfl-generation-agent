@@ -27,7 +27,7 @@ For the optional **real LLM call**, change the notebook to `MODE = "api"` and pr
 
 ## Interactive interface (final agent)
 
-[Open notebook 36 in Colab](https://colab.research.google.com/github/wohaofanaweishenme-cell/tfl-generation-agent/blob/claude/project-thread-81ng5g/notebooks/36_Interactive_Interface_Colab.ipynb) → run cell 1, then cell 2, and open the `*.gradio.live` link.
+[Open notebook 36 in Colab](https://colab.research.google.com/github/wohaofanaweishenme-cell/tfl-generation-agent/blob/feature/convention-kb-mapping/notebooks/36_Interactive_Interface_Colab.ipynb) → run cell 1, then cell 2, and open the `*.gradio.live` link.
 
 In the browser: pick the bundled example SAP (RP6530-2101) or upload a SAP PDF, set the body pages, choose or type target tables
 (`number | title`), choose **Replay** (no API calls, cached model responses) or **Live** (DeepSeek + Gemini), and press **Run**.
