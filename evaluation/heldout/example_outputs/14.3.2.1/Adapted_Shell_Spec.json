@@ -1,0 +1,320 @@
+{
+  "schema_version": "3.0",
+  "output_id": "14.3.2.1",
+  "output_type": "table",
+  "template_id": "TBL_PARAMETER_BY_VISIT",
+  "template_version": "1.0.0",
+  "preset_ids": [
+    "laboratory_by_visit"
+  ],
+  "title": {
+    "value": "Descriptive Summary of Hematology parameters – Safety Analysis Set",
+    "source": "content_list",
+    "status": "resolved"
+  },
+  "population": {
+    "value": "Safety Analysis Set",
+    "source": "content_list",
+    "status": "needs_review",
+    "note": "Explicit target-title suffix; not an independent SAP confirmation."
+  },
+  "columns": {
+    "stub_header": {
+      "value": "Parameter / Visit",
+      "source": "template_default",
+      "status": "needs_review",
+      "note": "Clinical convention default from KB entry TBL_PARAMETER_BY_VISIT::lab_vitals_by_visit; not SAP evidence."
+    },
+    "groups": [
+      {
+        "id": "G1",
+        "label": {
+          "value": "Tenalisib 800 mg BID",
+          "source": "study_setting",
+          "status": "needs_review",
+          "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+        },
+        "show_n": true
+      },
+      {
+        "id": "G2",
+        "label": {
+          "value": "Tenalisib 1200 mg BID",
+          "source": "study_setting",
+          "status": "needs_review",
+          "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+        },
+        "show_n": true
+      }
+    ],
+    "total": {
+      "enabled": {
+        "value": true,
+        "source": "study_setting",
+        "status": "needs_review",
+        "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+      },
+      "label": {
+        "value": "overall",
+        "source": "study_setting",
+        "status": "needs_review",
+        "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+      }
+    }
+  },
+  "row_blocks": [
+    {
+      "block_id": "B1",
+      "block_type": "parameter_visit",
+      "label": {
+        "value": "[REVIEW] Parameter by visit",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Provisional library layout, not a study requirement."
+      },
+      "parameters": {
+        "value": [
+          "Hemoglobin",
+          "Platelet count",
+          "Total WBC",
+          "Absolute neutrophil count"
+        ],
+        "source": "study_setting",
+        "status": "needs_review",
+        "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+      },
+      "visits": {
+        "value": [
+          "for each cycle"
+        ],
+        "source": "study_setting",
+        "status": "needs_review",
+        "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+      },
+      "cell_type": {
+        "value": "continuous",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Provisional library layout, not a study requirement."
+      },
+      "change_from_baseline": {
+        "value": null,
+        "source": "unresolved",
+        "status": "unresolved",
+        "question_id": "Q004",
+        "note": "Whether change-from-baseline rows are required"
+      },
+      "statistics": {
+        "value": [
+          "n",
+          "mean_sd",
+          "median",
+          "min_max"
+        ],
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Statistic rows are provisional library format suggestions; association to this variable not established."
+      }
+    }
+  ],
+  "footnotes": [
+    {
+      "id": "KB_1",
+      "marker": null,
+      "text": {
+        "value": "[DEFAULT] Baseline is defined as the last non-missing value on or before the first dose of study treatment.",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Clinical convention default from KB entry TBL_PARAMETER_BY_VISIT::lab_vitals_by_visit; not SAP evidence."
+      }
+    },
+    {
+      "id": "KB_2",
+      "marker": null,
+      "text": {
+        "value": "[DEFAULT] Change from baseline = post-baseline value - baseline value; only participants with both values are included.",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Clinical convention default from KB entry TBL_PARAMETER_BY_VISIT::lab_vitals_by_visit; not SAP evidence."
+      }
+    },
+    {
+      "id": "KB_3",
+      "marker": null,
+      "text": {
+        "value": "[DEFAULT] N = Number of participants in the Safety Analysis Set.",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Clinical convention default from KB entry TBL_PARAMETER_BY_VISIT::lab_vitals_by_visit; not SAP evidence."
+      }
+    }
+  ],
+  "programming_notes": [
+    {
+      "id": "DRAFT_NOTICE",
+      "marker": null,
+      "text": {
+        "value": "DRAFT - NOT CLINICALLY VALIDATED. [REVIEW] rows/format are template proposals; [CANDIDATE] values need scope confirmation. [DEFAULT] items are clinical-convention defaults, not SAP evidence. All numbers are placeholders. Group completeness, column layout, variable-specific statistics and missing requirements must be reviewed.",
+        "source": "template_default",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "DRAFT_LAYOUT",
+      "marker": null,
+      "text": {
+        "value": "Candidate template: TBL_PARAMETER_BY_VISIT; layout preset: laboratory_by_visit (agent_proposed_unconfirmed). No final statistical programming or generation approval.",
+        "source": "template_default",
+        "status": "resolved"
+      }
+    }
+  ],
+  "config": {},
+  "page": {
+    "orientation": "landscape",
+    "paper": "letter",
+    "font": "Courier New",
+    "font_size_pt": 9,
+    "include_programming_notes": true
+  },
+  "issues": [
+    {
+      "question_id": "Q001",
+      "element_path": "columns.groups",
+      "kind": "needs_review",
+      "question": "Confirm complete set of group columns and labels.",
+      "answer": null
+    },
+    {
+      "question_id": "Q002",
+      "element_path": "columns.stub_header",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q003",
+      "element_path": "row_blocks[0].cell_type",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q004",
+      "element_path": "row_blocks[0].change_from_baseline",
+      "kind": "missing",
+      "question": "Whether change-from-baseline rows are required",
+      "answer": null
+    },
+    {
+      "question_id": "Q005",
+      "element_path": "row_blocks[0].statistics",
+      "kind": "needs_review",
+      "question": "Statistic rows are provisional library format suggestions; association to this variable not established.",
+      "answer": null
+    },
+    {
+      "question_id": "Q006",
+      "element_path": "row_blocks[0].label",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q007",
+      "element_path": "footnotes[KB_1]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q008",
+      "element_path": "footnotes[KB_2]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q009",
+      "element_path": "footnotes[KB_3]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q010",
+      "element_path": "footnotes[FN_BASE]",
+      "kind": "needs_review",
+      "question": "Confirm FN_BASE study-specific definition",
+      "answer": null
+    },
+    {
+      "question_id": "Q011",
+      "element_path": "columns.groups",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Treatment groups / cohorts",
+      "answer": null
+    },
+    {
+      "question_id": "Q012",
+      "element_path": "columns.total",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Total column on/off and membership",
+      "answer": null
+    },
+    {
+      "question_id": "Q013",
+      "element_path": "row_blocks[parameter_visit].visits",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Visits / timepoints shown",
+      "answer": null
+    },
+    {
+      "question_id": "Q014",
+      "element_path": "row_blocks[parameter_visit].parameters",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Parameters and units",
+      "answer": null
+    },
+    {
+      "question_id": "Q015",
+      "element_path": "footnotes[FN_BASE]",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Baseline definition",
+      "answer": null
+    }
+  ],
+  "provenance": {
+    "content_list_entry": {
+      "original_tfl_number": "14.3.2.1",
+      "original_title": "Descriptive Summary of Hematology parameters – Safety Analysis Set",
+      "output_type": "table",
+      "source": "user_selected_target"
+    },
+    "template_file_sha256": "a37a7ab018d6f39522af1efa2582e19f2a95e5f036926e9755a98ac382024816",
+    "preset_file_sha256": {
+      "laboratory_by_visit": "cad3550a274e7c95c695e664f3b8b917d3e6abc86e9ff1dd1c7f696b37d1eda3"
+    },
+    "style_guide_version": "1.1.0",
+    "study_settings_version": "unconfirmed-agent-candidates-v1",
+    "match": {
+      "selected": "TBL_PARAMETER_BY_VISIT",
+      "candidates": [
+        {
+          "template_id": "TBL_PARAMETER_BY_VISIT"
+        },
+        {
+          "template_id": "TBL_VARIABLE_SUMMARY"
+        },
+        {
+          "template_id": "TBL_SHIFT_CROSSTAB"
+        },
+        {
+          "template_id": "TBL_TIMEPOINT_STATISTICS_COLUMNS"
+        }
+      ],
+      "explanation": "Provisional agent recommendation; not confirmed. agent_proposed_unconfirmed"
+    },
+    "generated_by": "draft-shell-v1"
+  }
+}

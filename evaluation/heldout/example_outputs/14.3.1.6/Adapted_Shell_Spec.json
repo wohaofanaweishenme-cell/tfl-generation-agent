@@ -1,0 +1,380 @@
+{
+  "schema_version": "3.0",
+  "output_id": "14.3.1.6",
+  "output_type": "table",
+  "template_id": "TBL_CODED_TERM_HIERARCHY",
+  "template_version": "1.0.0",
+  "preset_ids": [
+    "teae_soc_pt"
+  ],
+  "title": {
+    "value": "Treatment-Emergent Adverse Events by System Organ Class, Preferred Term and maximum CTCAE grade – Safety Analysis Set",
+    "source": "content_list",
+    "status": "resolved"
+  },
+  "population": {
+    "value": "Safety Analysis Set",
+    "source": "content_list",
+    "status": "needs_review",
+    "note": "Explicit target-title suffix; not an independent SAP confirmation."
+  },
+  "columns": {
+    "stub_header": {
+      "value": "System Organ Class / Preferred Term",
+      "source": "template_default",
+      "status": "needs_review",
+      "note": "Clinical convention default from KB entry TBL_CODED_TERM_HIERARCHY::ae_by_soc_pt; not SAP evidence."
+    },
+    "groups": [
+      {
+        "id": "G1",
+        "label": {
+          "value": "Tenalisib 800 mg BID",
+          "source": "study_setting",
+          "status": "needs_review",
+          "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+        },
+        "show_n": true
+      },
+      {
+        "id": "G2",
+        "label": {
+          "value": "Tenalisib 1200 mg BID",
+          "source": "study_setting",
+          "status": "needs_review",
+          "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+        },
+        "show_n": true
+      }
+    ],
+    "total": {
+      "enabled": {
+        "value": true,
+        "source": "study_setting",
+        "status": "needs_review",
+        "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+      },
+      "label": {
+        "value": "overall",
+        "source": "study_setting",
+        "status": "needs_review",
+        "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+      }
+    }
+  },
+  "row_blocks": [
+    {
+      "block_id": "B1",
+      "block_type": "any_row",
+      "label": {
+        "value": "[REVIEW] Subjects with at least one TEAE",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Provisional library layout, not a study requirement."
+      }
+    },
+    {
+      "block_id": "B2",
+      "block_type": "coded_hierarchy",
+      "label": {
+        "value": "[REVIEW] Coded terms",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Provisional library layout, not a study requirement."
+      },
+      "levels": {
+        "value": [
+          "[REVIEW] System Organ Class",
+          "[REVIEW] Preferred Term"
+        ],
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Provisional library layout, not a study requirement."
+      },
+      "dictionary": {
+        "value": null,
+        "source": "unresolved",
+        "status": "unresolved",
+        "question_id": "Q006",
+        "note": "Coding dictionary and version"
+      }
+    }
+  ],
+  "footnotes": [
+    {
+      "id": "E_denominator_0",
+      "marker": null,
+      "text": {
+        "value": "[CANDIDATE] Adverse events will be summarised by system organ class and preferred term; a patient will only be counted once per system organ class and once per preferred term within a treatment according to the maximum NCI CTCAE...",
+        "source": "study_setting",
+        "status": "needs_review",
+        "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+      }
+    },
+    {
+      "id": "E_denominator_1",
+      "marker": null,
+      "text": {
+        "value": "[CANDIDATE] Unless otherwise specified, the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest.",
+        "source": "study_setting",
+        "status": "needs_review",
+        "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+      }
+    },
+    {
+      "id": "E_analysis_methods_0",
+      "marker": null,
+      "text": {
+        "value": "[CANDIDATE] Deaths No statistical inference between the treatments will be performed on adverse events.",
+        "source": "study_setting",
+        "status": "needs_review",
+        "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+      }
+    },
+    {
+      "id": "E_footnotes_0",
+      "marker": null,
+      "text": {
+        "value": "[CANDIDATE] 8.8.2 Adverse Events Adverse events (AEs) will be coded using the Medical Dictionary for Regulatory Activities MedDRA Version 24.0 (Hierarchy) for the Safety Analysis Set.",
+        "source": "study_setting",
+        "status": "needs_review",
+        "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+      }
+    },
+    {
+      "id": "KB_1",
+      "marker": null,
+      "text": {
+        "value": "[DEFAULT] A participant with multiple events within a SOC or PT is counted once in that SOC or PT.",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Clinical convention default from KB entry TBL_CODED_TERM_HIERARCHY::ae_by_soc_pt; not SAP evidence."
+      }
+    },
+    {
+      "id": "KB_2",
+      "marker": null,
+      "text": {
+        "value": "[DEFAULT] TEAE = adverse event with onset on or after the first dose of study treatment.",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Clinical convention default from KB entry TBL_CODED_TERM_HIERARCHY::ae_by_soc_pt; not SAP evidence."
+      }
+    },
+    {
+      "id": "KB_3",
+      "marker": null,
+      "text": {
+        "value": "[DEFAULT] SOCs are sorted by decreasing frequency in the total column; PTs are sorted by decreasing frequency within SOC.",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Clinical convention default from KB entry TBL_CODED_TERM_HIERARCHY::ae_by_soc_pt; not SAP evidence."
+      }
+    },
+    {
+      "id": "KB_4",
+      "marker": null,
+      "text": {
+        "value": "[DEFAULT] N = Number of participants in the Safety Analysis Set.",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Clinical convention default from KB entry TBL_CODED_TERM_HIERARCHY::ae_by_soc_pt; not SAP evidence."
+      }
+    },
+    {
+      "id": "KB_5",
+      "marker": null,
+      "text": {
+        "value": "[DEFAULT] n = Number of participants with at least one event; Events = number of events.",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Clinical convention default from KB entry TBL_CODED_TERM_HIERARCHY::ae_by_soc_pt; not SAP evidence."
+      }
+    }
+  ],
+  "programming_notes": [
+    {
+      "id": "DRAFT_NOTICE",
+      "marker": null,
+      "text": {
+        "value": "DRAFT - NOT CLINICALLY VALIDATED. [REVIEW] rows/format are template proposals; [CANDIDATE] values need scope confirmation. [DEFAULT] items are clinical-convention defaults, not SAP evidence. All numbers are placeholders. Group completeness, column layout, variable-specific statistics and missing requirements must be reviewed.",
+        "source": "template_default",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "DRAFT_LAYOUT",
+      "marker": null,
+      "text": {
+        "value": "Candidate template: TBL_CODED_TERM_HIERARCHY; layout preset: teae_soc_pt (agent_proposed_unconfirmed). No final statistical programming or generation approval.",
+        "source": "template_default",
+        "status": "resolved"
+      }
+    }
+  ],
+  "config": {
+    "event_counts": true
+  },
+  "page": {
+    "orientation": "landscape",
+    "paper": "letter",
+    "font": "Courier New",
+    "font_size_pt": 9,
+    "include_programming_notes": true
+  },
+  "issues": [
+    {
+      "question_id": "Q001",
+      "element_path": "columns.groups",
+      "kind": "needs_review",
+      "question": "Confirm complete set of group columns and labels.",
+      "answer": null
+    },
+    {
+      "question_id": "Q002",
+      "element_path": "columns.stub_header",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q003",
+      "element_path": "row_blocks[0].label",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q004",
+      "element_path": "row_blocks[1].label",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q005",
+      "element_path": "row_blocks[1].levels",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q006",
+      "element_path": "row_blocks[1].dictionary",
+      "kind": "missing",
+      "question": "Coding dictionary and version",
+      "answer": null
+    },
+    {
+      "question_id": "Q007",
+      "element_path": "footnotes[KB_1]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q008",
+      "element_path": "footnotes[KB_2]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q009",
+      "element_path": "footnotes[KB_3]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q010",
+      "element_path": "footnotes[KB_4]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q011",
+      "element_path": "footnotes[KB_5]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q012",
+      "element_path": "footnotes[FN_DENOM]",
+      "kind": "needs_review",
+      "question": "Confirm FN_DENOM study-specific definition",
+      "answer": null
+    },
+    {
+      "question_id": "Q013",
+      "element_path": "footnotes[FN_COUNT_ONCE]",
+      "kind": "needs_review",
+      "question": "Confirm FN_COUNT_ONCE study-specific definition",
+      "answer": null
+    },
+    {
+      "question_id": "Q014",
+      "element_path": "columns.groups",
+      "kind": "needs_review",
+      "question": "Confirm event-count (E) sub-column; SAP mentions event counts.",
+      "answer": null
+    },
+    {
+      "question_id": "Q015",
+      "element_path": "columns.groups",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Treatment groups / cohorts",
+      "answer": null
+    },
+    {
+      "question_id": "Q016",
+      "element_path": "columns.total",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Total column on/off and membership",
+      "answer": null
+    },
+    {
+      "question_id": "Q017",
+      "element_path": "row_blocks[coded_hierarchy].dictionary",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Coding dictionary and version",
+      "answer": null
+    },
+    {
+      "question_id": "Q018",
+      "element_path": "footnotes[FN_DENOM]",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Percentage denominator rule",
+      "answer": null
+    }
+  ],
+  "provenance": {
+    "content_list_entry": {
+      "original_tfl_number": "14.3.1.6",
+      "original_title": "Treatment-Emergent Adverse Events by System Organ Class, Preferred Term and maximum CTCAE grade – Safety Analysis Set",
+      "output_type": "table",
+      "source": "user_selected_target"
+    },
+    "template_file_sha256": "fc30cec50530fce6a74f43f01db50ef1356d21525f1f4909a1301cedc4dcfaf0",
+    "preset_file_sha256": {
+      "teae_soc_pt": "5d8f2fa4cc94b8a28f3943944127722c918be2561cf122b4c54827e8dfbbcc29"
+    },
+    "style_guide_version": "1.1.0",
+    "study_settings_version": "unconfirmed-agent-candidates-v1",
+    "match": {
+      "selected": "TBL_CODED_TERM_HIERARCHY",
+      "candidates": [
+        {
+          "template_id": "TBL_CODED_TERM_HIERARCHY"
+        },
+        {
+          "template_id": "TBL_CRITERION_COUNTS"
+        }
+      ],
+      "explanation": "Provisional agent recommendation; not confirmed. agent_proposed_unconfirmed"
+    },
+    "generated_by": "draft-shell-v1"
+  }
+}

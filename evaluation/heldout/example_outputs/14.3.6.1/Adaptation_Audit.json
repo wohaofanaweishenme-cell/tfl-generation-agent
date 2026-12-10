@@ -1,0 +1,1538 @@
+{
+  "version": "draft-shell-v1",
+  "status": "unconfirmed_draft",
+  "tfl_id": "14.3.6.1",
+  "sap_sha256": "01700c9d98314e587c49b1123a232b585c17b0046d0e27eefaadd7b0add9fe2a",
+  "template_id": "TBL_VARIABLE_SUMMARY",
+  "layout_preset": "exposure_compliance",
+  "preset_basis": "agent_proposed_unconfirmed",
+  "matching_protocol_valid": false,
+  "source_claims": [
+    {
+      "request_id": "8c12513dcce5c532520208f5984b5506d2f97ee96760a0785f2febc3b9cbe13e",
+      "claim_index": 0,
+      "raw_claim": {
+        "field": "endpoint",
+        "value": "Duration of treatment exposure",
+        "source": "sap",
+        "chunk_id": "chunk:bd23baeb42bcb24c4904",
+        "exact_quote": "Duration of Treatment Exposure: Duration of treatment exposure is defined as the time from first dose to last dose of drug.",
+        "applicability": "target_specific",
+        "reason": "Defines the duration of treatment exposure endpoint named in the target title."
+      },
+      "field": "endpoint",
+      "value": "Duration of treatment exposure",
+      "source": "sap",
+      "chunk_id": "chunk:bd23baeb42bcb24c4904",
+      "exact_quote": "Duration of Treatment Exposure: Duration of treatment exposure is defined as the time from first dose to last dose of drug.",
+      "applicability": "target_specific",
+      "reason": "Defines the duration of treatment exposure endpoint named in the target title.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p10:b4",
+          "page": 10,
+          "start": 36,
+          "end": 159
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "definition_only",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Defines treatment exposure duration calculation logic."
+    },
+    {
+      "request_id": "8c12513dcce5c532520208f5984b5506d2f97ee96760a0785f2febc3b9cbe13e",
+      "claim_index": 1,
+      "raw_claim": {
+        "field": "endpoint",
+        "value": "Treatment Exposure (day) = Last day of dosing – First Day of dosing + 1",
+        "source": "sap",
+        "chunk_id": "chunk:d342cfd01c1c18d7417d",
+        "exact_quote": "Treatment Exposure (day) = Last day of dosing – First Day of dosing + 1",
+        "applicability": "target_specific",
+        "reason": "Gives the derivation formula for treatment exposure duration."
+      },
+      "field": "endpoint",
+      "value": "Treatment Exposure (day) = Last day of dosing – First Day of dosing + 1",
+      "source": "sap",
+      "chunk_id": "chunk:d342cfd01c1c18d7417d",
+      "exact_quote": "Treatment Exposure (day) = Last day of dosing – First Day of dosing + 1",
+      "applicability": "target_specific",
+      "reason": "Gives the derivation formula for treatment exposure duration.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p18:b19",
+          "page": 18,
+          "start": 0,
+          "end": 71
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "method_only",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Formula for calculating duration of exposure."
+    },
+    {
+      "request_id": "8c12513dcce5c532520208f5984b5506d2f97ee96760a0785f2febc3b9cbe13e",
+      "claim_index": 2,
+      "raw_claim": {
+        "field": "endpoint",
+        "value": "treatment compliance is captured for each cycle in the eCRF and is expressed as percentage",
+        "source": "sap",
+        "chunk_id": "chunk:d342cfd01c1c18d7417d",
+        "exact_quote": "For each patient, the treatment compliance is captured for each cycle in the eCRF and is expressed as percentage.",
+        "applicability": "target_specific",
+        "reason": "Defines the compliance endpoint named in the target title."
+      },
+      "field": "endpoint",
+      "value": "treatment compliance is captured for each cycle in the eCRF and is expressed as percentage",
+      "source": "sap",
+      "chunk_id": "chunk:d342cfd01c1c18d7417d",
+      "exact_quote": "For each patient, the treatment compliance is captured for each cycle in the eCRF and is expressed as percentage.",
+      "applicability": "target_specific",
+      "reason": "Defines the compliance endpoint named in the target title.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p18:b21",
+          "page": 18,
+          "start": 39,
+          "end": 152
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "method_only",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Describes measurement capture method for treatment compliance."
+    },
+    {
+      "request_id": "8c12513dcce5c532520208f5984b5506d2f97ee96760a0785f2febc3b9cbe13e",
+      "claim_index": 3,
+      "raw_claim": {
+        "field": "statistics",
+        "value": "n, mean, median, standard deviation, minimum and maximum values",
+        "source": "sap",
+        "chunk_id": "chunk:5a165c5c7c70c1214a61",
+        "exact_quote": "Treatment compliance and the treatment exposure will be summarized descriptively (n, mean, median, standard deviation, minimum and maximum values) and will also be listed.",
+        "applicability": "target_specific",
+        "reason": "Explicit statistics for treatment exposure and compliance summaries."
+      },
+      "field": "statistics",
+      "value": "n, mean, median, standard deviation, minimum and maximum values",
+      "source": "sap",
+      "chunk_id": "chunk:5a165c5c7c70c1214a61",
+      "exact_quote": "Treatment compliance and the treatment exposure will be summarized descriptively (n, mean, median, standard deviation, minimum and maximum values) and will also be listed.",
+      "applicability": "target_specific",
+      "reason": "Explicit statistics for treatment exposure and compliance summaries.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p10:b13",
+          "page": 10,
+          "start": 71,
+          "end": 242
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Specifies summary statistics required for compliance and exposure."
+    },
+    {
+      "request_id": "8c12513dcce5c532520208f5984b5506d2f97ee96760a0785f2febc3b9cbe13e",
+      "claim_index": 4,
+      "raw_claim": {
+        "field": "statistics",
+        "value": "A descriptive summary of duration of treatment (days) will be provided",
+        "source": "sap",
+        "chunk_id": "chunk:d342cfd01c1c18d7417d",
+        "exact_quote": "A descriptive summary of duration of treatment (days) will be provided for each treatment group and by type of metastasis.",
+        "applicability": "target_specific",
+        "reason": "States descriptive summary of duration of treatment in days."
+      },
+      "field": "statistics",
+      "value": "A descriptive summary of duration of treatment (days) will be provided",
+      "source": "sap",
+      "chunk_id": "chunk:d342cfd01c1c18d7417d",
+      "exact_quote": "A descriptive summary of duration of treatment (days) will be provided for each treatment group and by type of metastasis.",
+      "applicability": "target_specific",
+      "reason": "States descriptive summary of duration of treatment in days.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p18:b19",
+          "page": 18,
+          "start": 72,
+          "end": 194
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "States requirement to summarize duration of treatment."
+    },
+    {
+      "request_id": "8c12513dcce5c532520208f5984b5506d2f97ee96760a0785f2febc3b9cbe13e",
+      "claim_index": 5,
+      "raw_claim": {
+        "field": "treatment_groups",
+        "value": "for each treatment group",
+        "source": "sap",
+        "chunk_id": "chunk:d342cfd01c1c18d7417d",
+        "exact_quote": "A descriptive summary of duration of treatment (days) will be provided for each treatment group and by type of metastasis.",
+        "applicability": "target_specific",
+        "reason": "Duration of treatment summarized by treatment group."
+      },
+      "field": "treatment_groups",
+      "value": "for each treatment group",
+      "source": "sap",
+      "chunk_id": "chunk:d342cfd01c1c18d7417d",
+      "exact_quote": "A descriptive summary of duration of treatment (days) will be provided for each treatment group and by type of metastasis.",
+      "applicability": "target_specific",
+      "reason": "Duration of treatment summarized by treatment group.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p18:b19",
+          "page": 18,
+          "start": 72,
+          "end": 194
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Requires summarizing by treatment group."
+    },
+    {
+      "request_id": "8c12513dcce5c532520208f5984b5506d2f97ee96760a0785f2febc3b9cbe13e",
+      "claim_index": 6,
+      "raw_claim": {
+        "field": "row_requirements",
+        "value": "by type of metastasis",
+        "source": "sap",
+        "chunk_id": "chunk:d342cfd01c1c18d7417d",
+        "exact_quote": "A descriptive summary of duration of treatment (days) will be provided for each treatment group and by type of metastasis.",
+        "applicability": "target_specific",
+        "reason": "Duration of treatment also summarized by type of metastasis."
+      },
+      "field": "row_requirements",
+      "value": "by type of metastasis",
+      "source": "sap",
+      "chunk_id": "chunk:d342cfd01c1c18d7417d",
+      "exact_quote": "A descriptive summary of duration of treatment (days) will be provided for each treatment group and by type of metastasis.",
+      "applicability": "target_specific",
+      "reason": "Duration of treatment also summarized by type of metastasis.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p18:b19",
+          "page": 18,
+          "start": 72,
+          "end": 194
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Requires reporting duration of treatment broken down by type of metastasis."
+    },
+    {
+      "request_id": "8c12513dcce5c532520208f5984b5506d2f97ee96760a0785f2febc3b9cbe13e",
+      "claim_index": 7,
+      "raw_claim": {
+        "field": "timepoints",
+        "value": "per Cycle",
+        "source": "sap",
+        "chunk_id": "chunk:d342cfd01c1c18d7417d",
+        "exact_quote": "The treatment compliance, will be summarized descriptively per Cycle for each treatment group.",
+        "applicability": "target_specific",
+        "reason": "Compliance summarized per cycle."
+      },
+      "field": "timepoints",
+      "value": "per Cycle",
+      "source": "sap",
+      "chunk_id": "chunk:d342cfd01c1c18d7417d",
+      "exact_quote": "The treatment compliance, will be summarized descriptively per Cycle for each treatment group.",
+      "applicability": "target_specific",
+      "reason": "Compliance summarized per cycle.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p18:b21",
+          "page": 18,
+          "start": 153,
+          "end": 247
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Specifies compliance needs to be summarized per Cycle."
+    },
+    {
+      "request_id": "8c12513dcce5c532520208f5984b5506d2f97ee96760a0785f2febc3b9cbe13e",
+      "claim_index": 8,
+      "raw_claim": {
+        "field": "treatment_groups",
+        "value": "for each treatment group",
+        "source": "sap",
+        "chunk_id": "chunk:d342cfd01c1c18d7417d",
+        "exact_quote": "The treatment compliance, will be summarized descriptively per Cycle for each treatment group.",
+        "applicability": "target_specific",
+        "reason": "Compliance summarized for each treatment group."
+      },
+      "field": "treatment_groups",
+      "value": "for each treatment group",
+      "source": "sap",
+      "chunk_id": "chunk:d342cfd01c1c18d7417d",
+      "exact_quote": "The treatment compliance, will be summarized descriptively per Cycle for each treatment group.",
+      "applicability": "target_specific",
+      "reason": "Compliance summarized for each treatment group.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p18:b21",
+          "page": 18,
+          "start": 153,
+          "end": 247
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Specifies compliance needs to be summarized per treatment group."
+    },
+    {
+      "request_id": "8c12513dcce5c532520208f5984b5506d2f97ee96760a0785f2febc3b9cbe13e",
+      "claim_index": 9,
+      "raw_claim": {
+        "field": "analysis_population",
+        "value": "Safety Analysis Set",
+        "source": "title",
+        "chunk_id": null,
+        "exact_quote": "Duration of Treatment Exposure and Compliance – Safety Analysis Set",
+        "applicability": "target_specific",
+        "reason": "Title names the Safety Analysis Set as the population."
+      },
+      "field": "analysis_population",
+      "value": "Safety Analysis Set",
+      "source": "title",
+      "chunk_id": null,
+      "exact_quote": "Duration of Treatment Exposure and Compliance – Safety Analysis Set",
+      "applicability": "target_specific",
+      "reason": "Title names the Safety Analysis Set as the population.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [],
+      "status": "title_explicit_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "title_only"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "title_explicit_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "likely",
+      "v2_reason": "Identifies the target analysis population from the title."
+    },
+    {
+      "request_id": "8c12513dcce5c532520208f5984b5506d2f97ee96760a0785f2febc3b9cbe13e",
+      "claim_index": 10,
+      "raw_claim": {
+        "field": "statistics",
+        "value": "number of patients (n), mean, standard deviation (SD), median, minimum, and maximum",
+        "source": "sap",
+        "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+        "exact_quote": "Continuous data will be summarized using descriptive statistics (number of patients (n), mean, standard deviation (SD), median, minimum, and maximum).",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Scope 'Continuous data' covers continuous duration/compliance summaries."
+      },
+      "field": "statistics",
+      "value": "number of patients (n), mean, standard deviation (SD), median, minimum, and maximum",
+      "source": "sap",
+      "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+      "exact_quote": "Continuous data will be summarized using descriptive statistics (number of patients (n), mean, standard deviation (SD), median, minimum, and maximum).",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Scope 'Continuous data' covers continuous duration/compliance summaries.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p11:b11",
+          "page": 11,
+          "start": 92,
+          "end": 242
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "General study rule for summarizing continuous variables."
+    },
+    {
+      "request_id": "8c12513dcce5c532520208f5984b5506d2f97ee96760a0785f2febc3b9cbe13e",
+      "claim_index": 11,
+      "raw_claim": {
+        "field": "statistics",
+        "value": "frequency counts and percentages",
+        "source": "sap",
+        "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+        "exact_quote": "Discrete data will be summarized using frequency counts and percentages and where appropriate, the 95% Confidence Intervals (CIs) will be presented.",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Scope 'Discrete data' covers categorical summaries."
+      },
+      "field": "statistics",
+      "value": "frequency counts and percentages",
+      "source": "sap",
+      "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+      "exact_quote": "Discrete data will be summarized using frequency counts and percentages and where appropriate, the 95% Confidence Intervals (CIs) will be presented.",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Scope 'Discrete data' covers categorical summaries.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p11:b11",
+          "page": 11,
+          "start": 432,
+          "end": 580
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "General study rule for summarizing discrete data."
+    },
+    {
+      "request_id": "8c12513dcce5c532520208f5984b5506d2f97ee96760a0785f2febc3b9cbe13e",
+      "claim_index": 12,
+      "raw_claim": {
+        "field": "confidence_intervals",
+        "value": "95% Confidence Intervals (CIs)",
+        "source": "sap",
+        "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+        "exact_quote": "Discrete data will be summarized using frequency counts and percentages and where appropriate, the 95% Confidence Intervals (CIs) will be presented.",
+        "applicability": "uncertain",
+        "reason": "Conditional 'where appropriate'; unclear whether CIs apply to this table."
+      },
+      "field": "confidence_intervals",
+      "value": "95% Confidence Intervals (CIs)",
+      "source": "sap",
+      "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+      "exact_quote": "Discrete data will be summarized using frequency counts and percentages and where appropriate, the 95% Confidence Intervals (CIs) will be presented.",
+      "applicability": "uncertain",
+      "reason": "Conditional 'where appropriate'; unclear whether CIs apply to this table.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p11:b11",
+          "page": 11,
+          "start": 432,
+          "end": 580
+        }
+      ],
+      "status": "needs_review",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "prior_uncertainty_or_location_ambiguity"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "needs_review",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "method_only",
+      "v2_confidence": "likely",
+      "v2_reason": "General rule regarding 95% CIs presentation where appropriate."
+    },
+    {
+      "request_id": "8c12513dcce5c532520208f5984b5506d2f97ee96760a0785f2febc3b9cbe13e",
+      "claim_index": 13,
+      "raw_claim": {
+        "field": "statistics",
+        "value": "the percentage will be suppressed when the count is zero",
+        "source": "sap",
+        "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+        "exact_quote": "When count data are presented, the percentage will be suppressed when the count is zero in order to draw attention to the non-zero counts.",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Scope 'When count data are presented' covers count tabulations."
+      },
+      "field": "analysis_methods",
+      "value": "the percentage will be suppressed when the count is zero",
+      "source": "sap",
+      "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+      "exact_quote": "When count data are presented, the percentage will be suppressed when the count is zero in order to draw attention to the non-zero counts.",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Scope 'When count data are presented' covers count tabulations.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p11:b11",
+          "page": 11,
+          "start": 581,
+          "end": 719
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "method_only",
+      "v2_confidence": "confirmed",
+      "v2_reason": "General formatting rule for suppressing zero percentages.",
+      "v2_original_field": "statistics"
+    },
+    {
+      "request_id": "8c12513dcce5c532520208f5984b5506d2f97ee96760a0785f2febc3b9cbe13e",
+      "claim_index": 14,
+      "raw_claim": {
+        "field": "missing_data",
+        "value": "A row denoted “Missing” will be included in count tabulations",
+        "source": "sap",
+        "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+        "exact_quote": "A row denoted “Missing” will be included in count tabulations where",
+        "applicability": "uncertain",
+        "reason": "Applies to count tabulations; unclear whether this table is a count tabulation."
+      },
+      "field": "missing_data",
+      "value": "A row denoted “Missing” will be included in count tabulations",
+      "source": "sap",
+      "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+      "exact_quote": "A row denoted “Missing” will be included in count tabulations where",
+      "applicability": "uncertain",
+      "reason": "Applies to count tabulations; unclear whether this table is a count tabulation.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p11:b11",
+          "page": 11,
+          "start": 720,
+          "end": 787
+        }
+      ],
+      "status": "needs_review",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "prior_uncertainty_or_location_ambiguity"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "needs_review",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "display_requirement",
+      "v2_confidence": "likely",
+      "v2_reason": "General rule for including a missing row in count tabulations."
+    },
+    {
+      "request_id": "8c12513dcce5c532520208f5984b5506d2f97ee96760a0785f2febc3b9cbe13e",
+      "claim_index": 15,
+      "raw_claim": {
+        "field": "denominator",
+        "value": "the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest",
+        "source": "sap",
+        "chunk_id": "chunk:155df904e1679db814d8",
+        "exact_quote": "Unless otherwise specified, the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest.",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Study-wide default denominator for percentages."
+      },
+      "field": "denominator",
+      "value": "the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest",
+      "source": "sap",
+      "chunk_id": "chunk:155df904e1679db814d8",
+      "exact_quote": "Unless otherwise specified, the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest.",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Study-wide default denominator for percentages.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p12:b2",
+          "page": 12,
+          "start": 56,
+          "end": 247
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope",
+        "conditional_general_rule"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "method_only",
+      "v2_confidence": "likely",
+      "v2_reason": "General rule defining denominator for percentage calculations."
+    },
+    {
+      "request_id": "8c12513dcce5c532520208f5984b5506d2f97ee96760a0785f2febc3b9cbe13e",
+      "claim_index": 16,
+      "raw_claim": {
+        "field": "treatment_groups",
+        "value": "All the patient data will be summarized by treatment group and overall",
+        "source": "sap",
+        "chunk_id": "chunk:155df904e1679db814d8",
+        "exact_quote": "All the patient data will be summarized by treatment group and overall.",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Scope 'All the patient data' covers this summary."
+      },
+      "field": "treatment_groups",
+      "value": "All the patient data will be summarized by treatment group and overall",
+      "source": "sap",
+      "chunk_id": "chunk:155df904e1679db814d8",
+      "exact_quote": "All the patient data will be summarized by treatment group and overall.",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Scope 'All the patient data' covers this summary.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p12:b2",
+          "page": 12,
+          "start": 248,
+          "end": 319
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "General rule specifying treatment groups and overall summary requirement."
+    },
+    {
+      "request_id": "8c12513dcce5c532520208f5984b5506d2f97ee96760a0785f2febc3b9cbe13e",
+      "claim_index": 17,
+      "raw_claim": {
+        "field": "treatment_groups",
+        "value": "Group 1: Tenalisib 800 mg BID and Group 2: Tenalisib 1200 mg BID",
+        "source": "sap",
+        "chunk_id": "chunk:6ff69edfb684e2627bad",
+        "exact_quote": "Eligible patients will be randomized to one of the two groups (Group 1: Tenalisib 800 mg BID and Group 2: Tenalisib 1200 mg BID) in 1:1 ratio based on the central randomization list generated by a validated software.",
+        "applicability": "uncertain",
+        "reason": "Defines the two treatment groups; not explicitly tied to this table."
+      },
+      "field": "treatment_groups",
+      "value": "Group 1: Tenalisib 800 mg BID and Group 2: Tenalisib 1200 mg BID",
+      "source": "sap",
+      "chunk_id": "chunk:6ff69edfb684e2627bad",
+      "exact_quote": "Eligible patients will be randomized to one of the two groups (Group 1: Tenalisib 800 mg BID and Group 2: Tenalisib 1200 mg BID) in 1:1 ratio based on the central randomization list generated by a validated software.",
+      "applicability": "uncertain",
+      "reason": "Defines the two treatment groups; not explicitly tied to this table.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p5:b10",
+          "page": 5,
+          "start": 97,
+          "end": 313
+        }
+      ],
+      "status": "needs_review",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "prior_uncertainty_or_location_ambiguity"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "needs_review",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "display_requirement",
+      "v2_confidence": "likely",
+      "v2_reason": "Defines the study treatment groups to be presented."
+    },
+    {
+      "request_id": "8c12513dcce5c532520208f5984b5506d2f97ee96760a0785f2febc3b9cbe13e",
+      "source": "sap",
+      "chunk_id": "chunk:6ff69edfb684e2627bad",
+      "exact_quote": "Eligible patients will be randomized to one of the two groups (Group 1: Tenalisib 800 mg BID and Group 2: Tenalisib 1200 mg BID) in 1:1 ratio based on the central randomization list generated by a validated software.",
+      "source_spans": [
+        {
+          "block_id": "sap:p5:b10",
+          "page": 5,
+          "start": 97,
+          "end": 313
+        }
+      ],
+      "exact_match": true,
+      "claim_index": 10000,
+      "field": "treatment_groups",
+      "value": "Group 1: Tenalisib 800 mg BID",
+      "literal_support": true,
+      "rule_route": "unverified_candidate",
+      "status": "derived_group_label",
+      "derived_from": 17,
+      "v2_confidence": "likely"
+    },
+    {
+      "request_id": "8c12513dcce5c532520208f5984b5506d2f97ee96760a0785f2febc3b9cbe13e",
+      "source": "sap",
+      "chunk_id": "chunk:6ff69edfb684e2627bad",
+      "exact_quote": "Eligible patients will be randomized to one of the two groups (Group 1: Tenalisib 800 mg BID and Group 2: Tenalisib 1200 mg BID) in 1:1 ratio based on the central randomization list generated by a validated software.",
+      "source_spans": [
+        {
+          "block_id": "sap:p5:b10",
+          "page": 5,
+          "start": 97,
+          "end": 313
+        }
+      ],
+      "exact_match": true,
+      "claim_index": 10001,
+      "field": "treatment_groups",
+      "value": "Group 2: Tenalisib 1200 mg BID",
+      "literal_support": true,
+      "rule_route": "unverified_candidate",
+      "status": "derived_group_label",
+      "derived_from": 17,
+      "v2_confidence": "likely"
+    }
+  ],
+  "bindings": [
+    {
+      "element_path": "population",
+      "value": "Safety Analysis Set",
+      "status": "title_candidate_needs_review",
+      "evidence": [
+        {
+          "source": "title",
+          "exact_quote": "Safety Analysis Set"
+        }
+      ]
+    },
+    {
+      "element_path": "columns.groups[0].label",
+      "value": "Tenalisib 800 mg BID",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        30000
+      ],
+      "evidence": [
+        {
+          "claim_index": 30000,
+          "field": "study_profile.display_groups",
+          "value": "Tenalisib 800 mg BID",
+          "source": "sap",
+          "chunk_id": "chunk:b071fdce3a9fc77f68c6",
+          "exact_quote": "Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).",
+          "source_spans": [
+            {
+              "page": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "columns.groups[1].label",
+      "value": "Tenalisib 1200 mg BID",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        30001
+      ],
+      "evidence": [
+        {
+          "claim_index": 30001,
+          "field": "study_profile.display_groups",
+          "value": "Tenalisib 1200 mg BID",
+          "source": "sap",
+          "chunk_id": "chunk:b071fdce3a9fc77f68c6",
+          "exact_quote": "Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).",
+          "source_spans": [
+            {
+              "page": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "columns.total.enabled",
+      "value": true,
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        16
+      ],
+      "evidence": [
+        {
+          "claim_index": 16,
+          "field": "treatment_groups",
+          "value": "All the patient data will be summarized by treatment group and overall",
+          "source": "sap",
+          "chunk_id": "chunk:155df904e1679db814d8",
+          "exact_quote": "All the patient data will be summarized by treatment group and overall.",
+          "source_spans": [
+            {
+              "block_id": "sap:p12:b2",
+              "page": 12,
+              "start": 248,
+              "end": 319
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "columns.total.label",
+      "value": "overall",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        30900
+      ],
+      "evidence": [
+        {
+          "claim_index": 30900,
+          "field": "study_profile.total_label",
+          "value": "overall",
+          "source": "sap",
+          "chunk_id": "chunk:256e13176cee17ccffa8",
+          "exact_quote": "A tabular presentation of the patient disposition data will be provided by treatment group and overall.",
+          "source_spans": [
+            {
+              "page": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "row_blocks[0].label",
+      "value": "Duration of exposure",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        0
+      ],
+      "evidence": [
+        {
+          "claim_index": 0,
+          "field": "endpoint",
+          "value": "Duration of treatment exposure",
+          "source": "sap",
+          "chunk_id": "chunk:bd23baeb42bcb24c4904",
+          "exact_quote": "Duration of Treatment Exposure: Duration of treatment exposure is defined as the time from first dose to last dose of drug.",
+          "source_spans": [
+            {
+              "block_id": "sap:p10:b4",
+              "page": 10,
+              "start": 36,
+              "end": 159
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "row_blocks[7].items[0]",
+      "value": "by type of metastasis",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        6
+      ],
+      "evidence": [
+        {
+          "claim_index": 6,
+          "field": "row_requirements",
+          "value": "by type of metastasis",
+          "source": "sap",
+          "chunk_id": "chunk:d342cfd01c1c18d7417d",
+          "exact_quote": "A descriptive summary of duration of treatment (days) will be provided for each treatment group and by type of metastasis.",
+          "source_spans": [
+            {
+              "block_id": "sap:p18:b19",
+              "page": 18,
+              "start": 72,
+              "end": 194
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "row_blocks[7].items[1]",
+      "value": "A descriptive summary of duration of treatment (days) will be provided",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        4
+      ],
+      "evidence": [
+        {
+          "claim_index": 4,
+          "field": "statistics",
+          "value": "A descriptive summary of duration of treatment (days) will be provided",
+          "source": "sap",
+          "chunk_id": "chunk:d342cfd01c1c18d7417d",
+          "exact_quote": "A descriptive summary of duration of treatment (days) will be provided for each treatment group and by type of metastasis.",
+          "source_spans": [
+            {
+              "block_id": "sap:p18:b19",
+              "page": 18,
+              "start": 72,
+              "end": 194
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "footnotes.denominator[0]",
+      "value": "[CANDIDATE] Unless otherwise specified, the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest.",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        15
+      ],
+      "evidence": [
+        {
+          "claim_index": 15,
+          "field": "denominator",
+          "value": "the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest",
+          "source": "sap",
+          "chunk_id": "chunk:155df904e1679db814d8",
+          "exact_quote": "Unless otherwise specified, the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest.",
+          "source_spans": [
+            {
+              "block_id": "sap:p12:b2",
+              "page": 12,
+              "start": 56,
+              "end": 247
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "footnotes.confidence_intervals[0]",
+      "value": "[CANDIDATE] Discrete data will be summarized using frequency counts and percentages and where appropriate, the 95% Confidence Intervals (CIs) will be presented.",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        12
+      ],
+      "evidence": [
+        {
+          "claim_index": 12,
+          "field": "confidence_intervals",
+          "value": "95% Confidence Intervals (CIs)",
+          "source": "sap",
+          "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+          "exact_quote": "Discrete data will be summarized using frequency counts and percentages and where appropriate, the 95% Confidence Intervals (CIs) will be presented.",
+          "source_spans": [
+            {
+              "block_id": "sap:p11:b11",
+              "page": 11,
+              "start": 432,
+              "end": 580
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "footnotes.missing_data[0]",
+      "value": "[CANDIDATE] A row denoted “Missing” will be included in count tabulations where",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        14
+      ],
+      "evidence": [
+        {
+          "claim_index": 14,
+          "field": "missing_data",
+          "value": "A row denoted “Missing” will be included in count tabulations",
+          "source": "sap",
+          "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+          "exact_quote": "A row denoted “Missing” will be included in count tabulations where",
+          "source_spans": [
+            {
+              "block_id": "sap:p11:b11",
+              "page": 11,
+              "start": 720,
+              "end": 787
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "footnotes.analysis_methods[0]",
+      "value": "[CANDIDATE] When count data are presented, the percentage will be suppressed when the count is zero in order to draw attention to the non-zero counts.",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        13
+      ],
+      "evidence": [
+        {
+          "claim_index": 13,
+          "field": "analysis_methods",
+          "value": "the percentage will be suppressed when the count is zero",
+          "source": "sap",
+          "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+          "exact_quote": "When count data are presented, the percentage will be suppressed when the count is zero in order to draw attention to the non-zero counts.",
+          "source_spans": [
+            {
+              "block_id": "sap:p11:b11",
+              "page": 11,
+              "start": 581,
+              "end": 719
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "question_id": "Q001",
+      "element_path": "columns.groups",
+      "kind": "needs_review",
+      "question": "Confirm complete set of group columns and labels.",
+      "answer": null
+    },
+    {
+      "question_id": "Q002",
+      "element_path": "columns.stub_header",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q003",
+      "element_path": "row_blocks[0].statistics",
+      "kind": "needs_review",
+      "question": "Statistic rows are provisional library format suggestions; association to this variable not established.",
+      "answer": null
+    },
+    {
+      "question_id": "Q004",
+      "element_path": "row_blocks[0].statistics",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q005",
+      "element_path": "row_blocks[0].unit",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q006",
+      "element_path": "row_blocks[1].label",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q007",
+      "element_path": "row_blocks[1].statistics",
+      "kind": "needs_review",
+      "question": "Statistic rows are provisional library format suggestions; association to this variable not established.",
+      "answer": null
+    },
+    {
+      "question_id": "Q008",
+      "element_path": "row_blocks[1].unit",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q009",
+      "element_path": "row_blocks[2].label",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q010",
+      "element_path": "row_blocks[2].statistics",
+      "kind": "needs_review",
+      "question": "Statistic rows are provisional library format suggestions; association to this variable not established.",
+      "answer": null
+    },
+    {
+      "question_id": "Q011",
+      "element_path": "row_blocks[2].unit",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q012",
+      "element_path": "row_blocks[3].label",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q013",
+      "element_path": "row_blocks[3].statistics",
+      "kind": "needs_review",
+      "question": "Statistic rows are provisional library format suggestions; association to this variable not established.",
+      "answer": null
+    },
+    {
+      "question_id": "Q014",
+      "element_path": "row_blocks[3].unit",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q015",
+      "element_path": "row_blocks[4].label",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q016",
+      "element_path": "row_blocks[4].categories",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q017",
+      "element_path": "row_blocks[4].missing_row",
+      "kind": "missing",
+      "question": "Missing-category display",
+      "answer": null
+    },
+    {
+      "question_id": "Q018",
+      "element_path": "row_blocks[5].label",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q019",
+      "element_path": "row_blocks[5].categories",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q020",
+      "element_path": "row_blocks[5].missing_row",
+      "kind": "missing",
+      "question": "Missing-category display",
+      "answer": null
+    },
+    {
+      "question_id": "Q021",
+      "element_path": "row_blocks[6].label",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q022",
+      "element_path": "row_blocks[6].categories",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q023",
+      "element_path": "row_blocks[6].missing_row",
+      "kind": "missing",
+      "question": "Missing-category display",
+      "answer": null
+    },
+    {
+      "question_id": "Q024",
+      "element_path": "row_blocks[7].items",
+      "kind": "needs_review",
+      "question": "Confirm all proposed row labels, statistic formats and placement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q025",
+      "element_path": "footnotes[KB_1]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q026",
+      "element_path": "footnotes[KB_2]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q027",
+      "element_path": "footnotes[KB_3]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q028",
+      "element_path": "footnotes[FN_DENOM]",
+      "kind": "needs_review",
+      "question": "Confirm FN_DENOM study-specific definition",
+      "answer": null
+    },
+    {
+      "question_id": "Q029",
+      "element_path": "columns.groups",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Treatment groups / cohorts",
+      "answer": null
+    },
+    {
+      "question_id": "Q030",
+      "element_path": "columns.total",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Total column on/off and membership",
+      "answer": null
+    },
+    {
+      "question_id": "Q031",
+      "element_path": "footnotes[FN_DENOM]",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Percentage denominator rule",
+      "answer": null
+    }
+  ],
+  "notes": [
+    "Only retained literal claims are mapped; mapping is not independent semantic validation.",
+    "Template proposals remain visible and do not establish study-specific requirements.",
+    "The local draft-only statistic placeholder and draft header do not change the approved style guide.",
+    "Some extracted claims may remain only in this audit rather than in the table.",
+    "Comparison columns/rows are not automatically mapped in this initial adapter."
+  ],
+  "clinical_confirmation": false,
+  "generation_authorized": false,
+  "new_llm_calls": 0,
+  "adaptation_mode": {
+    "enhanced_mapping": true,
+    "convention_kb": true,
+    "study_profile": true
+  },
+  "study_profile": {
+    "version": "study-profile-v3",
+    "study_id": "RP6530-2101",
+    "display_groups": [
+      {
+        "label": "Tenalisib 800 mg BID",
+        "chunk_id": "chunk:b071fdce3a9fc77f68c6",
+        "quote": "Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).",
+        "pages": [
+          5
+        ]
+      },
+      {
+        "label": "Tenalisib 1200 mg BID",
+        "chunk_id": "chunk:b071fdce3a9fc77f68c6",
+        "quote": "Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).",
+        "pages": [
+          5
+        ]
+      }
+    ],
+    "total_label": {
+      "label": "overall",
+      "chunk_id": "chunk:256e13176cee17ccffa8",
+      "quote": "A tabular presentation of the patient disposition data will be provided by treatment group and overall.",
+      "pages": [
+        14
+      ]
+    },
+    "visits": [
+      {
+        "label": "Screening",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "Screening -28 to 0 -",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "C1D1",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "C1D1 1 0",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "C1D15",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "C1D15 15 14 – 16",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "C2D1",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "C2D1 29 28 – 30",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "C2D15",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "C2D15 43 40 – 46",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "C3D1",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "C3D1 57 54 – 60",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "Monthly visits (C4 onward up to 2 year)",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "Monthly visits (C4 onward up to 2 year) - ±3",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "Efficacy Visits (C5, C7, C9… up to 2 year)",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "Efficacy Visits (C5, C7, C9… up to 2 year) - ±7",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "EOT",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "EOT - +7",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "EOS",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "EOS - +30",
+        "pages": [
+          9
+        ]
+      }
+    ],
+    "analysis_sets": [
+      {
+        "label": "Safety Population",
+        "chunk_id": "chunk:b2cafa0de56c60711665",
+        "quote": "The Safety Population will include all patients who receive at least 1 dose of the study medication.",
+        "pages": [
+          14
+        ]
+      }
+    ],
+    "coding": [
+      {
+        "label": "NCI-CTCAE Version 5.0",
+        "chunk_id": "chunk:5b46c97403faf7eda5d1",
+        "quote": "• Number of Serious adverse events (SAE) evaluated and graded using NCI-CTCAE Version 5.0.",
+        "pages": [
+          10
+        ]
+      }
+    ]
+  },
+  "convention_kb": {
+    "version": "0.1-draft",
+    "sha256": "c4b3609497273f02418dc733147530eae9d9547eaf30285a97ee06bcf5f7067d",
+    "entry": "TBL_VARIABLE_SUMMARY::exposure",
+    "match_basis": "title_trigger",
+    "defaults_used": [
+      {
+        "element_path": "columns.stub_header",
+        "value": "Parameter",
+        "kb_entry": "TBL_VARIABLE_SUMMARY::exposure"
+      },
+      {
+        "element_path": "row_blocks[0].statistics",
+        "value": [
+          "n",
+          "mean_sd",
+          "median",
+          "q1_q3",
+          "min_max"
+        ],
+        "kb_entry": "TBL_VARIABLE_SUMMARY::exposure"
+      },
+      {
+        "element_path": "row_blocks[6].label",
+        "value": "Duration category",
+        "kb_entry": "TBL_VARIABLE_SUMMARY::exposure"
+      },
+      {
+        "element_path": "row_blocks[6].categories",
+        "value": [
+          ">=1 day",
+          ">=1 month",
+          ">=3 months",
+          ">=6 months",
+          ">=12 months"
+        ],
+        "kb_entry": "TBL_VARIABLE_SUMMARY::exposure"
+      },
+      {
+        "element_path": "footnotes[KB_1]",
+        "value": "Duration of exposure = date of last dose - date of first dose + 1.",
+        "kb_entry": "TBL_VARIABLE_SUMMARY::exposure"
+      },
+      {
+        "element_path": "footnotes[KB_2]",
+        "value": "N = Number of participants in the Safety Analysis Set.",
+        "kb_entry": "TBL_VARIABLE_SUMMARY::exposure"
+      },
+      {
+        "element_path": "footnotes[KB_3]",
+        "value": "n = Number of participants in the specified category.",
+        "kb_entry": "TBL_VARIABLE_SUMMARY::exposure"
+      }
+    ]
+  }
+}

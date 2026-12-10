@@ -1,0 +1,634 @@
+{
+  "schema_version": "3.0",
+  "output_id": "14.3.6.1",
+  "output_type": "table",
+  "template_id": "TBL_VARIABLE_SUMMARY",
+  "template_version": "1.0.0",
+  "preset_ids": [
+    "exposure_compliance"
+  ],
+  "title": {
+    "value": "Duration of Treatment Exposure and Compliance – Safety Analysis Set",
+    "source": "content_list",
+    "status": "resolved"
+  },
+  "population": {
+    "value": "Safety Analysis Set",
+    "source": "content_list",
+    "status": "needs_review",
+    "note": "Explicit target-title suffix; not an independent SAP confirmation."
+  },
+  "columns": {
+    "stub_header": {
+      "value": "Parameter",
+      "source": "template_default",
+      "status": "needs_review",
+      "note": "Clinical convention default from KB entry TBL_VARIABLE_SUMMARY::exposure; not SAP evidence."
+    },
+    "groups": [
+      {
+        "id": "G1",
+        "label": {
+          "value": "Tenalisib 800 mg BID",
+          "source": "study_setting",
+          "status": "needs_review",
+          "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+        },
+        "show_n": true
+      },
+      {
+        "id": "G2",
+        "label": {
+          "value": "Tenalisib 1200 mg BID",
+          "source": "study_setting",
+          "status": "needs_review",
+          "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+        },
+        "show_n": true
+      }
+    ],
+    "total": {
+      "enabled": {
+        "value": true,
+        "source": "study_setting",
+        "status": "needs_review",
+        "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+      },
+      "label": {
+        "value": "overall",
+        "source": "study_setting",
+        "status": "needs_review",
+        "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+      }
+    }
+  },
+  "row_blocks": [
+    {
+      "block_id": "B1",
+      "block_type": "continuous",
+      "label": {
+        "value": "[CANDIDATE] Duration of exposure",
+        "source": "study_setting",
+        "status": "needs_review",
+        "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+      },
+      "statistics": {
+        "value": [
+          "n",
+          "mean_sd",
+          "median",
+          "q1_q3",
+          "min_max"
+        ],
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Clinical convention default from KB entry TBL_VARIABLE_SUMMARY::exposure; not SAP evidence."
+      },
+      "unit": {
+        "value": "[REVIEW] {settings:definitions.exposure_duration_unit}",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Provisional library layout, not a study requirement."
+      }
+    },
+    {
+      "block_id": "B2",
+      "block_type": "continuous",
+      "label": {
+        "value": "[REVIEW] Cumulative dose",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Provisional library layout, not a study requirement."
+      },
+      "statistics": {
+        "value": [
+          "n",
+          "mean_sd",
+          "median",
+          "min_max"
+        ],
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Statistic rows are provisional library format suggestions; association to this variable not established."
+      },
+      "unit": {
+        "value": "[REVIEW] {settings:definitions.dose_unit}",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Provisional library layout, not a study requirement."
+      }
+    },
+    {
+      "block_id": "B3",
+      "block_type": "continuous",
+      "label": {
+        "value": "[REVIEW] Relative dose intensity",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Provisional library layout, not a study requirement."
+      },
+      "statistics": {
+        "value": [
+          "n",
+          "mean_sd",
+          "median",
+          "min_max"
+        ],
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Statistic rows are provisional library format suggestions; association to this variable not established."
+      },
+      "unit": {
+        "value": "[REVIEW] %",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Provisional library layout, not a study requirement."
+      }
+    },
+    {
+      "block_id": "B4",
+      "block_type": "continuous",
+      "label": {
+        "value": "[REVIEW] Compliance",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Provisional library layout, not a study requirement."
+      },
+      "statistics": {
+        "value": [
+          "n",
+          "mean_sd",
+          "median",
+          "min_max"
+        ],
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Statistic rows are provisional library format suggestions; association to this variable not established."
+      },
+      "unit": {
+        "value": "[REVIEW] %",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Provisional library layout, not a study requirement."
+      }
+    },
+    {
+      "block_id": "B5",
+      "block_type": "categorical",
+      "label": {
+        "value": "[REVIEW] Subjects with at least one dose interruption",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Provisional library layout, not a study requirement."
+      },
+      "categories": {
+        "value": [
+          "[REVIEW] Yes",
+          "[REVIEW] No"
+        ],
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Provisional library layout, not a study requirement."
+      },
+      "missing_row": {
+        "value": null,
+        "source": "unresolved",
+        "status": "unresolved",
+        "question_id": "Q017",
+        "note": "Missing-category display"
+      }
+    },
+    {
+      "block_id": "B6",
+      "block_type": "categorical",
+      "label": {
+        "value": "[REVIEW] Subjects with at least one dose reduction",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Provisional library layout, not a study requirement."
+      },
+      "categories": {
+        "value": [
+          "[REVIEW] Yes",
+          "[REVIEW] No"
+        ],
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Provisional library layout, not a study requirement."
+      },
+      "missing_row": {
+        "value": null,
+        "source": "unresolved",
+        "status": "unresolved",
+        "question_id": "Q020",
+        "note": "Missing-category display"
+      }
+    },
+    {
+      "block_id": "B7",
+      "block_type": "categorical",
+      "label": {
+        "value": "[DEFAULT] Duration category",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Clinical convention default from KB entry TBL_VARIABLE_SUMMARY::exposure; not SAP evidence."
+      },
+      "categories": {
+        "value": [
+          ">=1 day",
+          ">=1 month",
+          ">=3 months",
+          ">=6 months",
+          ">=12 months"
+        ],
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Clinical convention default from KB entry TBL_VARIABLE_SUMMARY::exposure; not SAP evidence."
+      },
+      "missing_row": {
+        "value": null,
+        "source": "unresolved",
+        "status": "unresolved",
+        "question_id": "Q023",
+        "note": "Missing-category display"
+      }
+    },
+    {
+      "block_id": "B8",
+      "block_type": "criterion",
+      "label": {
+        "value": "Additional candidate rows",
+        "source": "template_default",
+        "status": "resolved"
+      },
+      "items": {
+        "value": [
+          {
+            "label": "[CANDIDATE] by type of metastasis",
+            "indent": 0,
+            "kind": "draft_unknown",
+            "where": "groups"
+          },
+          {
+            "label": "[CANDIDATE] A descriptive summary of duration of treatment (days) will be provided",
+            "indent": 0,
+            "kind": "draft_unknown",
+            "where": "groups"
+          }
+        ],
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Mixed provisional structure and literal candidate rows; see adaptation audit."
+      }
+    }
+  ],
+  "footnotes": [
+    {
+      "id": "E_denominator_0",
+      "marker": null,
+      "text": {
+        "value": "[CANDIDATE] Unless otherwise specified, the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest.",
+        "source": "study_setting",
+        "status": "needs_review",
+        "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+      }
+    },
+    {
+      "id": "E_confidence_intervals_0",
+      "marker": null,
+      "text": {
+        "value": "[CANDIDATE] Discrete data will be summarized using frequency counts and percentages and where appropriate, the 95% Confidence Intervals (CIs) will be presented.",
+        "source": "study_setting",
+        "status": "needs_review",
+        "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+      }
+    },
+    {
+      "id": "E_missing_data_0",
+      "marker": null,
+      "text": {
+        "value": "[CANDIDATE] A row denoted “Missing” will be included in count tabulations where",
+        "source": "study_setting",
+        "status": "needs_review",
+        "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+      }
+    },
+    {
+      "id": "E_analysis_methods_0",
+      "marker": null,
+      "text": {
+        "value": "[CANDIDATE] When count data are presented, the percentage will be suppressed when the count is zero in order to draw attention to the non-zero counts.",
+        "source": "study_setting",
+        "status": "needs_review",
+        "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+      }
+    },
+    {
+      "id": "KB_1",
+      "marker": null,
+      "text": {
+        "value": "[DEFAULT] Duration of exposure = date of last dose - date of first dose + 1.",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Clinical convention default from KB entry TBL_VARIABLE_SUMMARY::exposure; not SAP evidence."
+      }
+    },
+    {
+      "id": "KB_2",
+      "marker": null,
+      "text": {
+        "value": "[DEFAULT] N = Number of participants in the Safety Analysis Set.",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Clinical convention default from KB entry TBL_VARIABLE_SUMMARY::exposure; not SAP evidence."
+      }
+    },
+    {
+      "id": "KB_3",
+      "marker": null,
+      "text": {
+        "value": "[DEFAULT] n = Number of participants in the specified category.",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Clinical convention default from KB entry TBL_VARIABLE_SUMMARY::exposure; not SAP evidence."
+      }
+    }
+  ],
+  "programming_notes": [
+    {
+      "id": "DRAFT_NOTICE",
+      "marker": null,
+      "text": {
+        "value": "DRAFT - NOT CLINICALLY VALIDATED. [REVIEW] rows/format are template proposals; [CANDIDATE] values need scope confirmation. [DEFAULT] items are clinical-convention defaults, not SAP evidence. All numbers are placeholders. Group completeness, column layout, variable-specific statistics and missing requirements must be reviewed.",
+        "source": "template_default",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "DRAFT_LAYOUT",
+      "marker": null,
+      "text": {
+        "value": "Candidate template: TBL_VARIABLE_SUMMARY; layout preset: exposure_compliance (agent_proposed_unconfirmed). No final statistical programming or generation approval.",
+        "source": "template_default",
+        "status": "resolved"
+      }
+    }
+  ],
+  "config": {},
+  "page": {
+    "orientation": "landscape",
+    "paper": "letter",
+    "font": "Courier New",
+    "font_size_pt": 9,
+    "include_programming_notes": true
+  },
+  "issues": [
+    {
+      "question_id": "Q001",
+      "element_path": "columns.groups",
+      "kind": "needs_review",
+      "question": "Confirm complete set of group columns and labels.",
+      "answer": null
+    },
+    {
+      "question_id": "Q002",
+      "element_path": "columns.stub_header",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q003",
+      "element_path": "row_blocks[0].statistics",
+      "kind": "needs_review",
+      "question": "Statistic rows are provisional library format suggestions; association to this variable not established.",
+      "answer": null
+    },
+    {
+      "question_id": "Q004",
+      "element_path": "row_blocks[0].statistics",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q005",
+      "element_path": "row_blocks[0].unit",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q006",
+      "element_path": "row_blocks[1].label",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q007",
+      "element_path": "row_blocks[1].statistics",
+      "kind": "needs_review",
+      "question": "Statistic rows are provisional library format suggestions; association to this variable not established.",
+      "answer": null
+    },
+    {
+      "question_id": "Q008",
+      "element_path": "row_blocks[1].unit",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q009",
+      "element_path": "row_blocks[2].label",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q010",
+      "element_path": "row_blocks[2].statistics",
+      "kind": "needs_review",
+      "question": "Statistic rows are provisional library format suggestions; association to this variable not established.",
+      "answer": null
+    },
+    {
+      "question_id": "Q011",
+      "element_path": "row_blocks[2].unit",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q012",
+      "element_path": "row_blocks[3].label",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q013",
+      "element_path": "row_blocks[3].statistics",
+      "kind": "needs_review",
+      "question": "Statistic rows are provisional library format suggestions; association to this variable not established.",
+      "answer": null
+    },
+    {
+      "question_id": "Q014",
+      "element_path": "row_blocks[3].unit",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q015",
+      "element_path": "row_blocks[4].label",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q016",
+      "element_path": "row_blocks[4].categories",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q017",
+      "element_path": "row_blocks[4].missing_row",
+      "kind": "missing",
+      "question": "Missing-category display",
+      "answer": null
+    },
+    {
+      "question_id": "Q018",
+      "element_path": "row_blocks[5].label",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q019",
+      "element_path": "row_blocks[5].categories",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q020",
+      "element_path": "row_blocks[5].missing_row",
+      "kind": "missing",
+      "question": "Missing-category display",
+      "answer": null
+    },
+    {
+      "question_id": "Q021",
+      "element_path": "row_blocks[6].label",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q022",
+      "element_path": "row_blocks[6].categories",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q023",
+      "element_path": "row_blocks[6].missing_row",
+      "kind": "missing",
+      "question": "Missing-category display",
+      "answer": null
+    },
+    {
+      "question_id": "Q024",
+      "element_path": "row_blocks[7].items",
+      "kind": "needs_review",
+      "question": "Confirm all proposed row labels, statistic formats and placement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q025",
+      "element_path": "footnotes[KB_1]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q026",
+      "element_path": "footnotes[KB_2]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q027",
+      "element_path": "footnotes[KB_3]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q028",
+      "element_path": "footnotes[FN_DENOM]",
+      "kind": "needs_review",
+      "question": "Confirm FN_DENOM study-specific definition",
+      "answer": null
+    },
+    {
+      "question_id": "Q029",
+      "element_path": "columns.groups",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Treatment groups / cohorts",
+      "answer": null
+    },
+    {
+      "question_id": "Q030",
+      "element_path": "columns.total",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Total column on/off and membership",
+      "answer": null
+    },
+    {
+      "question_id": "Q031",
+      "element_path": "footnotes[FN_DENOM]",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Percentage denominator rule",
+      "answer": null
+    }
+  ],
+  "provenance": {
+    "content_list_entry": {
+      "original_tfl_number": "14.3.6.1",
+      "original_title": "Duration of Treatment Exposure and Compliance – Safety Analysis Set",
+      "output_type": "table",
+      "source": "user_selected_target"
+    },
+    "template_file_sha256": "2a9fcfb08381025fa64106e4ee13b41da7b2b1453a6f9084be6dfe01782a3c89",
+    "preset_file_sha256": {
+      "exposure_compliance": "c5f61ebb1bc3a3ca930edc42e87f672a0e9690e905b42b3bbde34583bc0ce1a9"
+    },
+    "style_guide_version": "1.1.0",
+    "study_settings_version": "unconfirmed-agent-candidates-v1",
+    "match": {
+      "selected": "TBL_VARIABLE_SUMMARY",
+      "candidates": [
+        {
+          "template_id": "TBL_VARIABLE_SUMMARY"
+        },
+        {
+          "template_id": "TBL_PARAMETER_BY_VISIT"
+        },
+        {
+          "template_id": "TBL_CRITERION_COUNTS"
+        }
+      ],
+      "explanation": "Provisional agent recommendation; not confirmed. agent_proposed_unconfirmed"
+    },
+    "generated_by": "draft-shell-v1"
+  }
+}

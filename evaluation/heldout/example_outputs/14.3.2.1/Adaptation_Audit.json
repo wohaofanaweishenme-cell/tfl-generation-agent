@@ -1,0 +1,1069 @@
+{
+  "version": "draft-shell-v1",
+  "status": "unconfirmed_draft",
+  "tfl_id": "14.3.2.1",
+  "sap_sha256": "01700c9d98314e587c49b1123a232b585c17b0046d0e27eefaadd7b0add9fe2a",
+  "template_id": "TBL_PARAMETER_BY_VISIT",
+  "layout_preset": "laboratory_by_visit",
+  "preset_basis": "agent_proposed_unconfirmed",
+  "matching_protocol_valid": false,
+  "source_claims": [
+    {
+      "request_id": "1ccf129d32041d0f3a4dfce0bc34fbf23d189fc7f198e33f87588f9c65657ef0",
+      "claim_index": 0,
+      "raw_claim": {
+        "field": "endpoint",
+        "value": "Hematology parameters",
+        "source": "title",
+        "chunk_id": null,
+        "exact_quote": "Descriptive Summary of Hematology parameters – Safety Analysis Set",
+        "applicability": "target_specific",
+        "reason": "Title names the endpoint summarized in this table."
+      },
+      "field": "endpoint",
+      "value": "Hematology parameters",
+      "source": "title",
+      "chunk_id": null,
+      "exact_quote": "Descriptive Summary of Hematology parameters – Safety Analysis Set",
+      "applicability": "target_specific",
+      "reason": "Title names the endpoint summarized in this table.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [],
+      "status": "title_explicit_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "title_only"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "title_explicit_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "likely",
+      "v2_reason": "Directly defines the target endpoint for this descriptive summary table."
+    },
+    {
+      "request_id": "1ccf129d32041d0f3a4dfce0bc34fbf23d189fc7f198e33f87588f9c65657ef0",
+      "claim_index": 1,
+      "raw_claim": {
+        "field": "analysis_population",
+        "value": "Safety Analysis Set",
+        "source": "title",
+        "chunk_id": null,
+        "exact_quote": "Descriptive Summary of Hematology parameters – Safety Analysis Set",
+        "applicability": "target_specific",
+        "reason": "Title explicitly names the analysis population for this table."
+      },
+      "field": "analysis_population",
+      "value": "Safety Analysis Set",
+      "source": "title",
+      "chunk_id": null,
+      "exact_quote": "Descriptive Summary of Hematology parameters – Safety Analysis Set",
+      "applicability": "target_specific",
+      "reason": "Title explicitly names the analysis population for this table.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [],
+      "status": "title_explicit_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "title_only"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "title_explicit_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "likely",
+      "v2_reason": "Directly defines the target analysis population for this table."
+    },
+    {
+      "request_id": "1ccf129d32041d0f3a4dfce0bc34fbf23d189fc7f198e33f87588f9c65657ef0",
+      "claim_index": 2,
+      "raw_claim": {
+        "field": "statistics",
+        "value": "n, mean, median, standard deviation, minimum and maximum values",
+        "source": "sap",
+        "chunk_id": "chunk:1e4e54851686d2df6e27",
+        "exact_quote": "Absolute and change from baseline values of laboratory parameters(viz. Total bilirubin, Hemoglobin, Alkaline phosphatase, Platelet count, ALT, Total WBC, AST, Absolute neutrophil count, GGT, creatinine) will be presented using descriptive statistics (n, mean, median, standard deviation, minimum and maximum values) for each cycle for each treatment group and overall.",
+        "applicability": "target_specific",
+        "reason": "States descriptive statistics for absolute and change from baseline laboratory parameters, which include hematology parameters."
+      },
+      "field": "statistics",
+      "value": "n, mean, median, standard deviation, minimum and maximum values",
+      "source": "sap",
+      "chunk_id": "chunk:1e4e54851686d2df6e27",
+      "exact_quote": "Absolute and change from baseline values of laboratory parameters(viz. Total bilirubin, Hemoglobin, Alkaline phosphatase, Platelet count, ALT, Total WBC, AST, Absolute neutrophil count, GGT, creatinine) will be presented using descriptive statistics (n, mean, median, standard deviation, minimum and maximum values) for each cycle for each treatment group and overall.",
+      "applicability": "target_specific",
+      "reason": "States descriptive statistics for absolute and change from baseline laboratory parameters, which include hematology parameters.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p20:b4",
+          "page": 20,
+          "start": 38,
+          "end": 406
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Explicitly specifies the descriptive statistics to display for laboratory parameters."
+    },
+    {
+      "request_id": "1ccf129d32041d0f3a4dfce0bc34fbf23d189fc7f198e33f87588f9c65657ef0",
+      "claim_index": 3,
+      "raw_claim": {
+        "field": "timepoints",
+        "value": "for each cycle",
+        "source": "sap",
+        "chunk_id": "chunk:1e4e54851686d2df6e27",
+        "exact_quote": "Absolute and change from baseline values of laboratory parameters(viz. Total bilirubin, Hemoglobin, Alkaline phosphatase, Platelet count, ALT, Total WBC, AST, Absolute neutrophil count, GGT, creatinine) will be presented using descriptive statistics (n, mean, median, standard deviation, minimum and maximum values) for each cycle for each treatment group and overall.",
+        "applicability": "target_specific",
+        "reason": "Specifies per-cycle presentation for laboratory parameters."
+      },
+      "field": "timepoints",
+      "value": "for each cycle",
+      "source": "sap",
+      "chunk_id": "chunk:1e4e54851686d2df6e27",
+      "exact_quote": "Absolute and change from baseline values of laboratory parameters(viz. Total bilirubin, Hemoglobin, Alkaline phosphatase, Platelet count, ALT, Total WBC, AST, Absolute neutrophil count, GGT, creatinine) will be presented using descriptive statistics (n, mean, median, standard deviation, minimum and maximum values) for each cycle for each treatment group and overall.",
+      "applicability": "target_specific",
+      "reason": "Specifies per-cycle presentation for laboratory parameters.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p20:b4",
+          "page": 20,
+          "start": 38,
+          "end": 406
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Specifies the timepoint visits/cycles to display."
+    },
+    {
+      "request_id": "1ccf129d32041d0f3a4dfce0bc34fbf23d189fc7f198e33f87588f9c65657ef0",
+      "claim_index": 4,
+      "raw_claim": {
+        "field": "treatment_groups",
+        "value": "for each treatment group and overall",
+        "source": "sap",
+        "chunk_id": "chunk:1e4e54851686d2df6e27",
+        "exact_quote": "Absolute and change from baseline values of laboratory parameters(viz. Total bilirubin, Hemoglobin, Alkaline phosphatase, Platelet count, ALT, Total WBC, AST, Absolute neutrophil count, GGT, creatinine) will be presented using descriptive statistics (n, mean, median, standard deviation, minimum and maximum values) for each cycle for each treatment group and overall.",
+        "applicability": "target_specific",
+        "reason": "States grouping by each treatment group and overall for laboratory summaries."
+      },
+      "field": "treatment_groups",
+      "value": "for each treatment group and overall",
+      "source": "sap",
+      "chunk_id": "chunk:1e4e54851686d2df6e27",
+      "exact_quote": "Absolute and change from baseline values of laboratory parameters(viz. Total bilirubin, Hemoglobin, Alkaline phosphatase, Platelet count, ALT, Total WBC, AST, Absolute neutrophil count, GGT, creatinine) will be presented using descriptive statistics (n, mean, median, standard deviation, minimum and maximum values) for each cycle for each treatment group and overall.",
+      "applicability": "target_specific",
+      "reason": "States grouping by each treatment group and overall for laboratory summaries.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p20:b4",
+          "page": 20,
+          "start": 38,
+          "end": 406
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Specifies column breakdown by treatment group and overall."
+    },
+    {
+      "request_id": "1ccf129d32041d0f3a4dfce0bc34fbf23d189fc7f198e33f87588f9c65657ef0",
+      "claim_index": 5,
+      "raw_claim": {
+        "field": "endpoint",
+        "value": "Absolute and change from baseline values of laboratory parameters",
+        "source": "sap",
+        "chunk_id": "chunk:1e4e54851686d2df6e27",
+        "exact_quote": "Absolute and change from baseline values of laboratory parameters(viz. Total bilirubin, Hemoglobin, Alkaline phosphatase, Platelet count, ALT, Total WBC, AST, Absolute neutrophil count, GGT, creatinine) will be presented using descriptive statistics (n, mean, median, standard deviation, minimum and maximum values) for each cycle for each treatment group and overall.",
+        "applicability": "target_specific",
+        "reason": "Defines the laboratory endpoint as absolute and change from baseline values."
+      },
+      "field": "endpoint",
+      "value": "Absolute and change from baseline values of laboratory parameters",
+      "source": "sap",
+      "chunk_id": "chunk:1e4e54851686d2df6e27",
+      "exact_quote": "Absolute and change from baseline values of laboratory parameters(viz. Total bilirubin, Hemoglobin, Alkaline phosphatase, Platelet count, ALT, Total WBC, AST, Absolute neutrophil count, GGT, creatinine) will be presented using descriptive statistics (n, mean, median, standard deviation, minimum and maximum values) for each cycle for each treatment group and overall.",
+      "applicability": "target_specific",
+      "reason": "Defines the laboratory endpoint as absolute and change from baseline values.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p20:b4",
+          "page": 20,
+          "start": 38,
+          "end": 406
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Defines the target laboratory endpoints including absolute and change from baseline values."
+    },
+    {
+      "request_id": "1ccf129d32041d0f3a4dfce0bc34fbf23d189fc7f198e33f87588f9c65657ef0",
+      "claim_index": 6,
+      "raw_claim": {
+        "field": "row_requirements",
+        "value": "Hemoglobin",
+        "source": "sap",
+        "chunk_id": "chunk:1e4e54851686d2df6e27",
+        "exact_quote": "Absolute and change from baseline values of laboratory parameters(viz. Total bilirubin, Hemoglobin, Alkaline phosphatase, Platelet count, ALT, Total WBC, AST, Absolute neutrophil count, GGT, creatinine) will be presented using descriptive statistics (n, mean, median, standard deviation, minimum and maximum values) for each cycle for each treatment group and overall.",
+        "applicability": "target_specific",
+        "reason": "Hemoglobin is a listed hematology parameter to be summarized."
+      },
+      "field": "row_requirements",
+      "value": "Hemoglobin",
+      "source": "sap",
+      "chunk_id": "chunk:1e4e54851686d2df6e27",
+      "exact_quote": "Absolute and change from baseline values of laboratory parameters(viz. Total bilirubin, Hemoglobin, Alkaline phosphatase, Platelet count, ALT, Total WBC, AST, Absolute neutrophil count, GGT, creatinine) will be presented using descriptive statistics (n, mean, median, standard deviation, minimum and maximum values) for each cycle for each treatment group and overall.",
+      "applicability": "target_specific",
+      "reason": "Hemoglobin is a listed hematology parameter to be summarized.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p20:b4",
+          "page": 20,
+          "start": 38,
+          "end": 406
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Explicitly lists Hemoglobin as a hematology parameter row requirement."
+    },
+    {
+      "request_id": "1ccf129d32041d0f3a4dfce0bc34fbf23d189fc7f198e33f87588f9c65657ef0",
+      "claim_index": 7,
+      "raw_claim": {
+        "field": "row_requirements",
+        "value": "Platelet count",
+        "source": "sap",
+        "chunk_id": "chunk:1e4e54851686d2df6e27",
+        "exact_quote": "Absolute and change from baseline values of laboratory parameters(viz. Total bilirubin, Hemoglobin, Alkaline phosphatase, Platelet count, ALT, Total WBC, AST, Absolute neutrophil count, GGT, creatinine) will be presented using descriptive statistics (n, mean, median, standard deviation, minimum and maximum values) for each cycle for each treatment group and overall.",
+        "applicability": "target_specific",
+        "reason": "Platelet count is a listed hematology parameter to be summarized."
+      },
+      "field": "row_requirements",
+      "value": "Platelet count",
+      "source": "sap",
+      "chunk_id": "chunk:1e4e54851686d2df6e27",
+      "exact_quote": "Absolute and change from baseline values of laboratory parameters(viz. Total bilirubin, Hemoglobin, Alkaline phosphatase, Platelet count, ALT, Total WBC, AST, Absolute neutrophil count, GGT, creatinine) will be presented using descriptive statistics (n, mean, median, standard deviation, minimum and maximum values) for each cycle for each treatment group and overall.",
+      "applicability": "target_specific",
+      "reason": "Platelet count is a listed hematology parameter to be summarized.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p20:b4",
+          "page": 20,
+          "start": 38,
+          "end": 406
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Explicitly lists Platelet count as a hematology parameter row requirement."
+    },
+    {
+      "request_id": "1ccf129d32041d0f3a4dfce0bc34fbf23d189fc7f198e33f87588f9c65657ef0",
+      "claim_index": 8,
+      "raw_claim": {
+        "field": "row_requirements",
+        "value": "Total WBC",
+        "source": "sap",
+        "chunk_id": "chunk:1e4e54851686d2df6e27",
+        "exact_quote": "Absolute and change from baseline values of laboratory parameters(viz. Total bilirubin, Hemoglobin, Alkaline phosphatase, Platelet count, ALT, Total WBC, AST, Absolute neutrophil count, GGT, creatinine) will be presented using descriptive statistics (n, mean, median, standard deviation, minimum and maximum values) for each cycle for each treatment group and overall.",
+        "applicability": "target_specific",
+        "reason": "Total WBC is a listed hematology parameter to be summarized."
+      },
+      "field": "row_requirements",
+      "value": "Total WBC",
+      "source": "sap",
+      "chunk_id": "chunk:1e4e54851686d2df6e27",
+      "exact_quote": "Absolute and change from baseline values of laboratory parameters(viz. Total bilirubin, Hemoglobin, Alkaline phosphatase, Platelet count, ALT, Total WBC, AST, Absolute neutrophil count, GGT, creatinine) will be presented using descriptive statistics (n, mean, median, standard deviation, minimum and maximum values) for each cycle for each treatment group and overall.",
+      "applicability": "target_specific",
+      "reason": "Total WBC is a listed hematology parameter to be summarized.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p20:b4",
+          "page": 20,
+          "start": 38,
+          "end": 406
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Explicitly lists Total WBC as a hematology parameter row requirement."
+    },
+    {
+      "request_id": "1ccf129d32041d0f3a4dfce0bc34fbf23d189fc7f198e33f87588f9c65657ef0",
+      "claim_index": 9,
+      "raw_claim": {
+        "field": "row_requirements",
+        "value": "Absolute neutrophil count",
+        "source": "sap",
+        "chunk_id": "chunk:1e4e54851686d2df6e27",
+        "exact_quote": "Absolute and change from baseline values of laboratory parameters(viz. Total bilirubin, Hemoglobin, Alkaline phosphatase, Platelet count, ALT, Total WBC, AST, Absolute neutrophil count, GGT, creatinine) will be presented using descriptive statistics (n, mean, median, standard deviation, minimum and maximum values) for each cycle for each treatment group and overall.",
+        "applicability": "target_specific",
+        "reason": "Absolute neutrophil count is a listed hematology parameter to be summarized."
+      },
+      "field": "row_requirements",
+      "value": "Absolute neutrophil count",
+      "source": "sap",
+      "chunk_id": "chunk:1e4e54851686d2df6e27",
+      "exact_quote": "Absolute and change from baseline values of laboratory parameters(viz. Total bilirubin, Hemoglobin, Alkaline phosphatase, Platelet count, ALT, Total WBC, AST, Absolute neutrophil count, GGT, creatinine) will be presented using descriptive statistics (n, mean, median, standard deviation, minimum and maximum values) for each cycle for each treatment group and overall.",
+      "applicability": "target_specific",
+      "reason": "Absolute neutrophil count is a listed hematology parameter to be summarized.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p20:b4",
+          "page": 20,
+          "start": 38,
+          "end": 406
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "display_requirement",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Explicitly lists Absolute neutrophil count as a hematology parameter row requirement."
+    },
+    {
+      "request_id": "1ccf129d32041d0f3a4dfce0bc34fbf23d189fc7f198e33f87588f9c65657ef0",
+      "claim_index": 10,
+      "raw_claim": {
+        "field": "statistics",
+        "value": "number of patients (n), mean, standard deviation (SD), median, minimum, and maximum",
+        "source": "sap",
+        "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+        "exact_quote": "Continuous data will be summarized using descriptive statistics (number of patients (n), mean, standard deviation (SD), median, minimum, and maximum).",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Study-wide rule for continuous data; scope words 'Continuous data will be summarized' cover this descriptive summary."
+      },
+      "field": "statistics",
+      "value": "number of patients (n), mean, standard deviation (SD), median, minimum, and maximum",
+      "source": "sap",
+      "chunk_id": "chunk:7b9c82cbc87e235ff8ae",
+      "exact_quote": "Continuous data will be summarized using descriptive statistics (number of patients (n), mean, standard deviation (SD), median, minimum, and maximum).",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Study-wide rule for continuous data; scope words 'Continuous data will be summarized' cover this descriptive summary.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p11:b11",
+          "page": 11,
+          "start": 92,
+          "end": 242
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "display_requirement",
+      "v2_confidence": "likely",
+      "v2_reason": "General study rule for summary statistics of continuous parameters."
+    },
+    {
+      "request_id": "1ccf129d32041d0f3a4dfce0bc34fbf23d189fc7f198e33f87588f9c65657ef0",
+      "claim_index": 16,
+      "raw_claim": {
+        "field": "treatment_groups",
+        "value": "All the patient data will be summarized by treatment group and overall",
+        "source": "sap",
+        "chunk_id": "chunk:155df904e1679db814d8",
+        "exact_quote": "All the patient data will be summarized by treatment group and overall.",
+        "applicability": "explicitly_applicable_study_rule",
+        "reason": "Study-wide grouping rule; scope words 'All the patient data' cover this table."
+      },
+      "field": "treatment_groups",
+      "value": "All the patient data will be summarized by treatment group and overall",
+      "source": "sap",
+      "chunk_id": "chunk:155df904e1679db814d8",
+      "exact_quote": "All the patient data will be summarized by treatment group and overall.",
+      "applicability": "explicitly_applicable_study_rule",
+      "reason": "Study-wide grouping rule; scope words 'All the patient data' cover this table.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p12:b2",
+          "page": 12,
+          "start": 248,
+          "end": 319
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [
+        "verify_rule_scope"
+      ],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "study_wide_applies",
+      "v2_role": "display_requirement",
+      "v2_confidence": "likely",
+      "v2_reason": "General rule specifying treatment group and overall column summaries across study tables."
+    },
+    {
+      "request_id": "1ccf129d32041d0f3a4dfce0bc34fbf23d189fc7f198e33f87588f9c65657ef0",
+      "claim_index": 17,
+      "raw_claim": {
+        "field": "endpoint",
+        "value": "Change from baseline for each visit will be defined as the visit value minus the baseline visit value",
+        "source": "sap",
+        "chunk_id": "chunk:f2171e833e4c4903f501",
+        "exact_quote": "Change from baseline for each visit will be defined as the visit value minus the baseline visit value.",
+        "applicability": "target_specific",
+        "reason": "Defines change from baseline for clinical laboratory evaluations, which include hematology parameters."
+      },
+      "field": "endpoint",
+      "value": "Change from baseline for each visit will be defined as the visit value minus the baseline visit value",
+      "source": "sap",
+      "chunk_id": "chunk:f2171e833e4c4903f501",
+      "exact_quote": "Change from baseline for each visit will be defined as the visit value minus the baseline visit value.",
+      "applicability": "target_specific",
+      "reason": "Defines change from baseline for clinical laboratory evaluations, which include hematology parameters.",
+      "exact_match": true,
+      "literal_support": true,
+      "quote_occurrences": 1,
+      "source_spans": [
+        {
+          "block_id": "sap:p11:b2",
+          "page": 11,
+          "start": 38,
+          "end": 140
+        }
+      ],
+      "status": "evidence_backed_candidate",
+      "issues": [],
+      "semantic_review": "unreviewed",
+      "clinical_confirmation": false,
+      "risk_flags": [],
+      "rule_route": "unverified_candidate",
+      "v1_status": "evidence_backed_candidate",
+      "v2_scope": "target_specific",
+      "v2_role": "definition_only",
+      "v2_confidence": "confirmed",
+      "v2_reason": "Defines the calculation method for lab change from baseline."
+    }
+  ],
+  "bindings": [
+    {
+      "element_path": "population",
+      "value": "Safety Analysis Set",
+      "status": "title_candidate_needs_review",
+      "evidence": [
+        {
+          "source": "title",
+          "exact_quote": "Safety Analysis Set"
+        }
+      ]
+    },
+    {
+      "element_path": "columns.groups[0].label",
+      "value": "Tenalisib 800 mg BID",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        30000
+      ],
+      "evidence": [
+        {
+          "claim_index": 30000,
+          "field": "study_profile.display_groups",
+          "value": "Tenalisib 800 mg BID",
+          "source": "sap",
+          "chunk_id": "chunk:b071fdce3a9fc77f68c6",
+          "exact_quote": "Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).",
+          "source_spans": [
+            {
+              "page": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "columns.groups[1].label",
+      "value": "Tenalisib 1200 mg BID",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        30001
+      ],
+      "evidence": [
+        {
+          "claim_index": 30001,
+          "field": "study_profile.display_groups",
+          "value": "Tenalisib 1200 mg BID",
+          "source": "sap",
+          "chunk_id": "chunk:b071fdce3a9fc77f68c6",
+          "exact_quote": "Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).",
+          "source_spans": [
+            {
+              "page": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "columns.total.enabled",
+      "value": true,
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        4,
+        16
+      ],
+      "evidence": [
+        {
+          "claim_index": 4,
+          "field": "treatment_groups",
+          "value": "for each treatment group and overall",
+          "source": "sap",
+          "chunk_id": "chunk:1e4e54851686d2df6e27",
+          "exact_quote": "Absolute and change from baseline values of laboratory parameters(viz. Total bilirubin, Hemoglobin, Alkaline phosphatase, Platelet count, ALT, Total WBC, AST, Absolute neutrophil count, GGT, creatinine) will be presented using descriptive statistics (n, mean, median, standard deviation, minimum and maximum values) for each cycle for each treatment group and overall.",
+          "source_spans": [
+            {
+              "block_id": "sap:p20:b4",
+              "page": 20,
+              "start": 38,
+              "end": 406
+            }
+          ]
+        },
+        {
+          "claim_index": 16,
+          "field": "treatment_groups",
+          "value": "All the patient data will be summarized by treatment group and overall",
+          "source": "sap",
+          "chunk_id": "chunk:155df904e1679db814d8",
+          "exact_quote": "All the patient data will be summarized by treatment group and overall.",
+          "source_spans": [
+            {
+              "block_id": "sap:p12:b2",
+              "page": 12,
+              "start": 248,
+              "end": 319
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "columns.total.label",
+      "value": "overall",
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        30900
+      ],
+      "evidence": [
+        {
+          "claim_index": 30900,
+          "field": "study_profile.total_label",
+          "value": "overall",
+          "source": "sap",
+          "chunk_id": "chunk:256e13176cee17ccffa8",
+          "exact_quote": "A tabular presentation of the patient disposition data will be provided by treatment group and overall.",
+          "source_spans": [
+            {
+              "page": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "row_blocks[0].parameters",
+      "value": [
+        "Hemoglobin",
+        "Platelet count",
+        "Total WBC",
+        "Absolute neutrophil count"
+      ],
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "evidence": [
+        {
+          "claim_index": 6,
+          "field": "row_requirements",
+          "value": "Hemoglobin",
+          "source": "sap",
+          "chunk_id": "chunk:1e4e54851686d2df6e27",
+          "exact_quote": "Absolute and change from baseline values of laboratory parameters(viz. Total bilirubin, Hemoglobin, Alkaline phosphatase, Platelet count, ALT, Total WBC, AST, Absolute neutrophil count, GGT, creatinine) will be presented using descriptive statistics (n, mean, median, standard deviation, minimum and maximum values) for each cycle for each treatment group and overall.",
+          "source_spans": [
+            {
+              "block_id": "sap:p20:b4",
+              "page": 20,
+              "start": 38,
+              "end": 406
+            }
+          ]
+        },
+        {
+          "claim_index": 7,
+          "field": "row_requirements",
+          "value": "Platelet count",
+          "source": "sap",
+          "chunk_id": "chunk:1e4e54851686d2df6e27",
+          "exact_quote": "Absolute and change from baseline values of laboratory parameters(viz. Total bilirubin, Hemoglobin, Alkaline phosphatase, Platelet count, ALT, Total WBC, AST, Absolute neutrophil count, GGT, creatinine) will be presented using descriptive statistics (n, mean, median, standard deviation, minimum and maximum values) for each cycle for each treatment group and overall.",
+          "source_spans": [
+            {
+              "block_id": "sap:p20:b4",
+              "page": 20,
+              "start": 38,
+              "end": 406
+            }
+          ]
+        },
+        {
+          "claim_index": 8,
+          "field": "row_requirements",
+          "value": "Total WBC",
+          "source": "sap",
+          "chunk_id": "chunk:1e4e54851686d2df6e27",
+          "exact_quote": "Absolute and change from baseline values of laboratory parameters(viz. Total bilirubin, Hemoglobin, Alkaline phosphatase, Platelet count, ALT, Total WBC, AST, Absolute neutrophil count, GGT, creatinine) will be presented using descriptive statistics (n, mean, median, standard deviation, minimum and maximum values) for each cycle for each treatment group and overall.",
+          "source_spans": [
+            {
+              "block_id": "sap:p20:b4",
+              "page": 20,
+              "start": 38,
+              "end": 406
+            }
+          ]
+        },
+        {
+          "claim_index": 9,
+          "field": "row_requirements",
+          "value": "Absolute neutrophil count",
+          "source": "sap",
+          "chunk_id": "chunk:1e4e54851686d2df6e27",
+          "exact_quote": "Absolute and change from baseline values of laboratory parameters(viz. Total bilirubin, Hemoglobin, Alkaline phosphatase, Platelet count, ALT, Total WBC, AST, Absolute neutrophil count, GGT, creatinine) will be presented using descriptive statistics (n, mean, median, standard deviation, minimum and maximum values) for each cycle for each treatment group and overall.",
+          "source_spans": [
+            {
+              "block_id": "sap:p20:b4",
+              "page": 20,
+              "start": 38,
+              "end": 406
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "element_path": "row_blocks[0].visits",
+      "value": [
+        "for each cycle"
+      ],
+      "status": "candidate_needs_review",
+      "claim_indices": [
+        3
+      ],
+      "evidence": [
+        {
+          "claim_index": 3,
+          "field": "timepoints",
+          "value": "for each cycle",
+          "source": "sap",
+          "chunk_id": "chunk:1e4e54851686d2df6e27",
+          "exact_quote": "Absolute and change from baseline values of laboratory parameters(viz. Total bilirubin, Hemoglobin, Alkaline phosphatase, Platelet count, ALT, Total WBC, AST, Absolute neutrophil count, GGT, creatinine) will be presented using descriptive statistics (n, mean, median, standard deviation, minimum and maximum values) for each cycle for each treatment group and overall.",
+          "source_spans": [
+            {
+              "block_id": "sap:p20:b4",
+              "page": 20,
+              "start": 38,
+              "end": 406
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "question_id": "Q001",
+      "element_path": "columns.groups",
+      "kind": "needs_review",
+      "question": "Confirm complete set of group columns and labels.",
+      "answer": null
+    },
+    {
+      "question_id": "Q002",
+      "element_path": "columns.stub_header",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q003",
+      "element_path": "row_blocks[0].cell_type",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q004",
+      "element_path": "row_blocks[0].change_from_baseline",
+      "kind": "missing",
+      "question": "Whether change-from-baseline rows are required",
+      "answer": null
+    },
+    {
+      "question_id": "Q005",
+      "element_path": "row_blocks[0].statistics",
+      "kind": "needs_review",
+      "question": "Statistic rows are provisional library format suggestions; association to this variable not established.",
+      "answer": null
+    },
+    {
+      "question_id": "Q006",
+      "element_path": "row_blocks[0].label",
+      "kind": "needs_review",
+      "question": "Provisional library layout, not a study requirement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q007",
+      "element_path": "footnotes[KB_1]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q008",
+      "element_path": "footnotes[KB_2]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q009",
+      "element_path": "footnotes[KB_3]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q010",
+      "element_path": "footnotes[FN_BASE]",
+      "kind": "needs_review",
+      "question": "Confirm FN_BASE study-specific definition",
+      "answer": null
+    },
+    {
+      "question_id": "Q011",
+      "element_path": "columns.groups",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Treatment groups / cohorts",
+      "answer": null
+    },
+    {
+      "question_id": "Q012",
+      "element_path": "columns.total",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Total column on/off and membership",
+      "answer": null
+    },
+    {
+      "question_id": "Q013",
+      "element_path": "row_blocks[parameter_visit].visits",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Visits / timepoints shown",
+      "answer": null
+    },
+    {
+      "question_id": "Q014",
+      "element_path": "row_blocks[parameter_visit].parameters",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Parameters and units",
+      "answer": null
+    },
+    {
+      "question_id": "Q015",
+      "element_path": "footnotes[FN_BASE]",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Baseline definition",
+      "answer": null
+    }
+  ],
+  "notes": [
+    "Only retained literal claims are mapped; mapping is not independent semantic validation.",
+    "Template proposals remain visible and do not establish study-specific requirements.",
+    "The local draft-only statistic placeholder and draft header do not change the approved style guide.",
+    "Some extracted claims may remain only in this audit rather than in the table.",
+    "Comparison columns/rows are not automatically mapped in this initial adapter."
+  ],
+  "clinical_confirmation": false,
+  "generation_authorized": false,
+  "new_llm_calls": 0,
+  "adaptation_mode": {
+    "enhanced_mapping": true,
+    "convention_kb": true,
+    "study_profile": true
+  },
+  "study_profile": {
+    "version": "study-profile-v3",
+    "study_id": "RP6530-2101",
+    "display_groups": [
+      {
+        "label": "Tenalisib 800 mg BID",
+        "chunk_id": "chunk:b071fdce3a9fc77f68c6",
+        "quote": "Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).",
+        "pages": [
+          5
+        ]
+      },
+      {
+        "label": "Tenalisib 1200 mg BID",
+        "chunk_id": "chunk:b071fdce3a9fc77f68c6",
+        "quote": "Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).",
+        "pages": [
+          5
+        ]
+      }
+    ],
+    "total_label": {
+      "label": "overall",
+      "chunk_id": "chunk:256e13176cee17ccffa8",
+      "quote": "A tabular presentation of the patient disposition data will be provided by treatment group and overall.",
+      "pages": [
+        14
+      ]
+    },
+    "visits": [
+      {
+        "label": "Screening",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "Screening -28 to 0 -",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "C1D1",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "C1D1 1 0",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "C1D15",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "C1D15 15 14 – 16",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "C2D1",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "C2D1 29 28 – 30",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "C2D15",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "C2D15 43 40 – 46",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "C3D1",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "C3D1 57 54 – 60",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "Monthly visits (C4 onward up to 2 year)",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "Monthly visits (C4 onward up to 2 year) - ±3",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "Efficacy Visits (C5, C7, C9… up to 2 year)",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "Efficacy Visits (C5, C7, C9… up to 2 year) - ±7",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "EOT",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "EOT - +7",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "EOS",
+        "chunk_id": "chunk:0a35377f8ad01c8d1907",
+        "quote": "EOS - +30",
+        "pages": [
+          9
+        ]
+      }
+    ],
+    "analysis_sets": [
+      {
+        "label": "Safety Population",
+        "chunk_id": "chunk:b2cafa0de56c60711665",
+        "quote": "The Safety Population will include all patients who receive at least 1 dose of the study medication.",
+        "pages": [
+          14
+        ]
+      }
+    ],
+    "coding": [
+      {
+        "label": "NCI-CTCAE Version 5.0",
+        "chunk_id": "chunk:5b46c97403faf7eda5d1",
+        "quote": "• Number of Serious adverse events (SAE) evaluated and graded using NCI-CTCAE Version 5.0.",
+        "pages": [
+          10
+        ]
+      }
+    ]
+  },
+  "convention_kb": {
+    "version": "0.1-draft",
+    "sha256": "c4b3609497273f02418dc733147530eae9d9547eaf30285a97ee06bcf5f7067d",
+    "entry": "TBL_PARAMETER_BY_VISIT::lab_vitals_by_visit",
+    "match_basis": "title_trigger",
+    "defaults_used": [
+      {
+        "element_path": "columns.stub_header",
+        "value": "Parameter / Visit",
+        "kb_entry": "TBL_PARAMETER_BY_VISIT::lab_vitals_by_visit"
+      },
+      {
+        "element_path": "footnotes[KB_1]",
+        "value": "Baseline is defined as the last non-missing value on or before the first dose of study treatment.",
+        "kb_entry": "TBL_PARAMETER_BY_VISIT::lab_vitals_by_visit"
+      },
+      {
+        "element_path": "footnotes[KB_2]",
+        "value": "Change from baseline = post-baseline value - baseline value; only participants with both values are included.",
+        "kb_entry": "TBL_PARAMETER_BY_VISIT::lab_vitals_by_visit"
+      },
+      {
+        "element_path": "footnotes[KB_3]",
+        "value": "N = Number of participants in the Safety Analysis Set.",
+        "kb_entry": "TBL_PARAMETER_BY_VISIT::lab_vitals_by_visit"
+      }
+    ]
+  }
+}

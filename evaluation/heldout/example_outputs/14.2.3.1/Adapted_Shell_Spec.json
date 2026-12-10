@@ -1,0 +1,452 @@
+{
+  "schema_version": "3.0",
+  "output_id": "14.2.3.1",
+  "output_type": "table",
+  "template_id": "TBL_TIME_TO_EVENT",
+  "template_version": "1.0.0",
+  "preset_ids": [
+    "event_time_summary"
+  ],
+  "title": {
+    "value": "Summary of Progression Free Survival – ITT Analysis Set",
+    "source": "content_list",
+    "status": "resolved"
+  },
+  "population": {
+    "value": "ITT Analysis Set",
+    "source": "content_list",
+    "status": "needs_review",
+    "note": "Explicit target-title suffix; not an independent SAP confirmation."
+  },
+  "columns": {
+    "stub_header": {
+      "value": "Statistic",
+      "source": "template_default",
+      "status": "needs_review",
+      "note": "Clinical convention default from KB entry TBL_TIME_TO_EVENT::survival; not SAP evidence."
+    },
+    "groups": [
+      {
+        "id": "G1",
+        "label": {
+          "value": "Tenalisib 800 mg BID",
+          "source": "study_setting",
+          "status": "needs_review",
+          "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+        },
+        "show_n": true
+      },
+      {
+        "id": "G2",
+        "label": {
+          "value": "Tenalisib 1200 mg BID",
+          "source": "study_setting",
+          "status": "needs_review",
+          "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+        },
+        "show_n": true
+      }
+    ],
+    "total": {
+      "enabled": {
+        "value": true,
+        "source": "study_setting",
+        "status": "needs_review",
+        "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+      },
+      "label": {
+        "value": "overall",
+        "source": "study_setting",
+        "status": "needs_review",
+        "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+      }
+    }
+  },
+  "row_blocks": [
+    {
+      "block_id": "B1",
+      "block_type": "endpoint",
+      "label": {
+        "value": "Candidate endpoint / criterion rows",
+        "source": "template_default",
+        "status": "resolved"
+      },
+      "items": {
+        "value": [
+          {
+            "label": "[REVIEW] Subjects included",
+            "indent": 0,
+            "kind": "n",
+            "where": "groups"
+          },
+          {
+            "label": "[DEFAULT] Events",
+            "indent": 0,
+            "kind": "n_pct",
+            "where": "groups"
+          },
+          {
+            "label": "[DEFAULT] Censored",
+            "indent": 0,
+            "kind": "n_pct",
+            "where": "groups"
+          },
+          {
+            "label": "[REVIEW] Time to event ([UNRESOLVED])",
+            "indent": 0,
+            "kind": "header",
+            "where": "groups"
+          },
+          {
+            "label": "[DEFAULT] 25th percentile (95% CI)",
+            "indent": 1,
+            "kind": "median_ci",
+            "where": "groups"
+          },
+          {
+            "label": "[REVIEW] Median (95% CI)",
+            "indent": 1,
+            "kind": "median_ci",
+            "where": "groups"
+          },
+          {
+            "label": "[DEFAULT] 75th percentile (95% CI)",
+            "indent": 1,
+            "kind": "median_ci",
+            "where": "groups"
+          },
+          {
+            "label": "[REVIEW] Min, Max",
+            "indent": 1,
+            "kind": "min_max",
+            "where": "groups"
+          },
+          {
+            "label": "[DEFAULT] Hazard ratio vs control (95% CI)",
+            "indent": 0,
+            "kind": "estimate_ci",
+            "where": "groups"
+          },
+          {
+            "label": "[DEFAULT] p-value (stratified log-rank)",
+            "indent": 0,
+            "kind": "p_value",
+            "where": "groups"
+          },
+          {
+            "label": "[CANDIDATE] further divided into progression or death",
+            "indent": 0,
+            "kind": "draft_unknown",
+            "where": "groups"
+          },
+          {
+            "label": "[CANDIDATE] further divided by reasons for censoring",
+            "indent": 0,
+            "kind": "draft_unknown",
+            "where": "groups"
+          },
+          {
+            "label": "[CANDIDATE] The number and % of patients censored (further divided by reasons for censoring) will be provided",
+            "indent": 0,
+            "kind": "draft_unknown",
+            "where": "groups"
+          }
+        ],
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Mixed provisional structure and literal candidate rows; see adaptation audit."
+      }
+    }
+  ],
+  "footnotes": [
+    {
+      "id": "E_denominator_0",
+      "marker": null,
+      "text": {
+        "value": "[CANDIDATE] Unless otherwise specified, the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest.",
+        "source": "study_setting",
+        "status": "needs_review",
+        "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+      }
+    },
+    {
+      "id": "E_confidence_intervals_0",
+      "marker": null,
+      "text": {
+        "value": "[CANDIDATE] The 95% CI for the Q1, median, and Q3 PFS time will be presented for each treatment group and metastasis group using Brookmeyer-Crowley method.",
+        "source": "study_setting",
+        "status": "needs_review",
+        "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+      }
+    },
+    {
+      "id": "E_missing_data_0",
+      "marker": null,
+      "text": {
+        "value": "[CANDIDATE] Patients who did not progress or die will be censored on the last date the patient is known to be radiologically progression free.",
+        "source": "study_setting",
+        "status": "needs_review",
+        "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+      }
+    },
+    {
+      "id": "E_analysis_methods_0",
+      "marker": null,
+      "text": {
+        "value": "[CANDIDATE] This variable will be analyzed via Kaplan-Meier methodology and displayed graphically for each treatment group and overall.",
+        "source": "study_setting",
+        "status": "needs_review",
+        "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+      }
+    },
+    {
+      "id": "E_footnotes_0",
+      "marker": null,
+      "text": {
+        "value": "[CANDIDATE] When count data are presented, the percentage will be suppressed when the count is zero in order to draw attention to the non-zero counts.",
+        "source": "study_setting",
+        "status": "needs_review",
+        "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+      }
+    },
+    {
+      "id": "E_footnotes_1",
+      "marker": null,
+      "text": {
+        "value": "[CANDIDATE] A row denoted “Missing” will be included in count tabulations where",
+        "source": "study_setting",
+        "status": "needs_review",
+        "note": "Unconfirmed candidate mapped from retained Agent claim(s); see Adaptation_Audit.json."
+      }
+    },
+    {
+      "id": "KB_1",
+      "marker": null,
+      "text": {
+        "value": "[DEFAULT] Censoring rules are defined in the SAP.",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Clinical convention default from KB entry TBL_TIME_TO_EVENT::survival; not SAP evidence."
+      }
+    },
+    {
+      "id": "KB_2",
+      "marker": null,
+      "text": {
+        "value": "[DEFAULT] N = Number of participants in the ITT Analysis Set.",
+        "source": "template_default",
+        "status": "needs_review",
+        "note": "Clinical convention default from KB entry TBL_TIME_TO_EVENT::survival; not SAP evidence."
+      }
+    }
+  ],
+  "programming_notes": [
+    {
+      "id": "DRAFT_NOTICE",
+      "marker": null,
+      "text": {
+        "value": "DRAFT - NOT CLINICALLY VALIDATED. [REVIEW] rows/format are template proposals; [CANDIDATE] values need scope confirmation. [DEFAULT] items are clinical-convention defaults, not SAP evidence. All numbers are placeholders. Group completeness, column layout, variable-specific statistics and missing requirements must be reviewed.",
+        "source": "template_default",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "DRAFT_LAYOUT",
+      "marker": null,
+      "text": {
+        "value": "Candidate template: TBL_TIME_TO_EVENT; layout preset: event_time_summary (agent_proposed_unconfirmed). No final statistical programming or generation approval.",
+        "source": "template_default",
+        "status": "resolved"
+      }
+    }
+  ],
+  "config": {
+    "comparison": "none"
+  },
+  "page": {
+    "orientation": "landscape",
+    "paper": "letter",
+    "font": "Courier New",
+    "font_size_pt": 9,
+    "include_programming_notes": true
+  },
+  "issues": [
+    {
+      "question_id": "Q001",
+      "element_path": "columns.groups",
+      "kind": "needs_review",
+      "question": "Table-level group text not among study arms: metastasis group",
+      "answer": null
+    },
+    {
+      "question_id": "Q002",
+      "element_path": "columns.groups",
+      "kind": "needs_review",
+      "question": "Confirm complete set of group columns and labels.",
+      "answer": null
+    },
+    {
+      "question_id": "Q003",
+      "element_path": "columns.stub_header",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q004",
+      "element_path": "row_blocks[0].items[1]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q005",
+      "element_path": "row_blocks[0].items[2]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q006",
+      "element_path": "row_blocks[0].items[4]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q007",
+      "element_path": "row_blocks[0].items[6]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q008",
+      "element_path": "row_blocks[0].items[8]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q009",
+      "element_path": "row_blocks[0].items[9]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q010",
+      "element_path": "row_blocks[0].items",
+      "kind": "needs_review",
+      "question": "Confirm all proposed row labels, statistic formats and placement.",
+      "answer": null
+    },
+    {
+      "question_id": "Q011",
+      "element_path": "footnotes[KB_1]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q012",
+      "element_path": "footnotes[KB_2]",
+      "kind": "needs_review",
+      "question": "Clinical convention default (not SAP evidence); confirm for this study.",
+      "answer": null
+    },
+    {
+      "question_id": "Q013",
+      "element_path": "footnotes[FN_CENSOR]",
+      "kind": "needs_review",
+      "question": "Confirm FN_CENSOR study-specific definition",
+      "answer": null
+    },
+    {
+      "question_id": "Q014",
+      "element_path": "footnotes[FN_CI]",
+      "kind": "needs_review",
+      "question": "Confirm FN_CI study-specific definition",
+      "answer": null
+    },
+    {
+      "question_id": "Q015",
+      "element_path": "columns.comparison_columns",
+      "kind": "needs_review",
+      "question": "Confirm whether comparison columns/rows are needed; not rendered.",
+      "answer": null
+    },
+    {
+      "question_id": "Q016",
+      "element_path": "columns.groups",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Treatment groups / cohorts",
+      "answer": null
+    },
+    {
+      "question_id": "Q017",
+      "element_path": "columns.total",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Total column on/off and membership",
+      "answer": null
+    },
+    {
+      "question_id": "Q018",
+      "element_path": "footnotes[FN_CENSOR]",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Censoring rule",
+      "answer": null
+    },
+    {
+      "question_id": "Q019",
+      "element_path": "footnotes[FN_CI]",
+      "kind": "needs_review",
+      "question": "Confirm required library field: CI method for quartiles",
+      "answer": null
+    },
+    {
+      "question_id": "Q020",
+      "element_path": "row_blocks[endpoint].items[time unit]",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Time unit",
+      "answer": null
+    },
+    {
+      "question_id": "Q021",
+      "element_path": "columns.comparison_columns",
+      "kind": "needs_review",
+      "question": "Confirm required library field: Between-group estimate and test labels",
+      "answer": null
+    }
+  ],
+  "provenance": {
+    "content_list_entry": {
+      "original_tfl_number": "14.2.3.1",
+      "original_title": "Summary of Progression Free Survival – ITT Analysis Set",
+      "output_type": "table",
+      "source": "user_selected_target"
+    },
+    "template_file_sha256": "a4c32bb90ff10c91b1ca3c2efbd899d8e8a9c910fc9d23f473896a8c0c3aed39",
+    "preset_file_sha256": {
+      "event_time_summary": "304817e4c1fd6de6b6aa1ad047b6a260acee523d4f50b5fec2ca204b981b1d0c"
+    },
+    "style_guide_version": "1.1.0",
+    "study_settings_version": "unconfirmed-agent-candidates-v1",
+    "match": {
+      "selected": "TBL_TIME_TO_EVENT",
+      "candidates": [
+        {
+          "template_id": "TBL_TIME_TO_EVENT"
+        },
+        {
+          "template_id": "TBL_RESPONSE_RATE"
+        },
+        {
+          "template_id": "TBL_PARAMETER_BY_VISIT"
+        }
+      ],
+      "explanation": "Provisional agent recommendation; not confirmed. agent_proposed_unconfirmed"
+    },
+    "generated_by": "draft-shell-v1"
+  }
+}
