@@ -1,0 +1,50 @@
+split,subset,arm,metric,value_pct,scored_cases,judgings,source,note
+test,all_7_cases,A_baseline,shell_strict_coverage_mean,23.8,5,3,heldout_repeat_summary.csv / Heldout_Summary.md,
+test,all_7_cases,A_baseline,shell_strict_coverage_sd,2.4,5,3,heldout_repeat_summary.csv / Heldout_Summary.md,SD across the 3 judgings of the macro mean
+test,all_7_cases,A_baseline,shell_partial_credit_coverage_mean,34.9,5,3,heldout_repeat_summary.csv / Heldout_Summary.md,
+test,all_7_cases,A_baseline,retained_claim_reference_coverage,30.4,,1,heldout_repeat_summary.csv / Heldout_Summary.md,requirement level; cases with complete reference requirements
+test,all_7_cases,A_baseline,retained_claim_precision,100.0,,1,heldout_repeat_summary.csv / Heldout_Summary.md,requirement level
+test,all_7_cases,E_full_system,shell_strict_coverage_mean,45.6,5,3,heldout_repeat_summary.csv / Heldout_Summary.md,
+test,all_7_cases,E_full_system,shell_strict_coverage_sd,0.3,5,3,heldout_repeat_summary.csv / Heldout_Summary.md,SD across the 3 judgings of the macro mean
+test,all_7_cases,E_full_system,shell_partial_credit_coverage_mean,55.6,5,3,heldout_repeat_summary.csv / Heldout_Summary.md,
+test,all_7_cases,E_full_system,retained_claim_reference_coverage,51.2,,1,heldout_repeat_summary.csv / Heldout_Summary.md,requirement level; cases with complete reference requirements
+test,all_7_cases,E_full_system,retained_claim_precision,98.0,,1,heldout_repeat_summary.csv / Heldout_Summary.md,requirement level
+test,never_targeted_5_cases,A_baseline,shell_strict_coverage_mean,25.3,4,3,heldout_repeat_summary.csv / Heldout_Summary.md,
+test,never_targeted_5_cases,A_baseline,shell_strict_coverage_sd,0.6,4,3,heldout_repeat_summary.csv / Heldout_Summary.md,SD across the 3 judgings of the macro mean
+test,never_targeted_5_cases,A_baseline,shell_partial_credit_coverage_mean,33.3,4,3,heldout_repeat_summary.csv / Heldout_Summary.md,
+test,never_targeted_5_cases,A_baseline,retained_claim_reference_coverage,25.4,,1,heldout_repeat_summary.csv / Heldout_Summary.md,requirement level; cases with complete reference requirements
+test,never_targeted_5_cases,A_baseline,retained_claim_precision,100.0,,1,heldout_repeat_summary.csv / Heldout_Summary.md,requirement level
+test,never_targeted_5_cases,E_full_system,shell_strict_coverage_mean,45.7,4,3,heldout_repeat_summary.csv / Heldout_Summary.md,
+test,never_targeted_5_cases,E_full_system,shell_strict_coverage_sd,1.1,4,3,heldout_repeat_summary.csv / Heldout_Summary.md,SD across the 3 judgings of the macro mean
+test,never_targeted_5_cases,E_full_system,shell_partial_credit_coverage_mean,54.8,4,3,heldout_repeat_summary.csv / Heldout_Summary.md,
+test,never_targeted_5_cases,E_full_system,retained_claim_reference_coverage,47.1,,1,heldout_repeat_summary.csv / Heldout_Summary.md,requirement level; cases with complete reference requirements
+test,never_targeted_5_cases,E_full_system,retained_claim_precision,98.2,,1,heldout_repeat_summary.csv / Heldout_Summary.md,requirement level
+test,all_7_cases,E_full_system,template_family_in_acceptable_set,100.0 (7/7),7,1,heldout_per_case.csv,
+dev,9_cases,E_full_system,shell_strict_coverage_mean,47.4,7,3,dev run 20261210T033044Z (technical document section 12),range across judgings 46.1-48.5
+dev,9_cases,E_full_system,shell_strict_coverage_sd,1.0,7,3,dev run 20261210T033044Z (technical document section 12),
+dev,9_cases,E_full_system,shell_partial_credit_coverage_mean,58.1,7,3,dev run 20261210T033044Z (technical document section 12),range 57.5-58.6
+dev,9_cases,E_full_system,shell_partial_credit_coverage_sd,0.5,7,3,dev run 20261210T033044Z (technical document section 12),
+dev,9_cases,E_full_system,retained_claim_precision,95.9,9,1,dev run 20261210T033044Z (technical document section 12),131 retained of 147 raw claims
+dev,9_cases,E_full_system,raw_claim_precision,93.9,9,1,dev run 20261210T033044Z (technical document section 12),
+dev,9_cases,E_full_system,retained_claim_reference_coverage,46.6,9,1,dev run 20261210T033044Z (technical document section 12),72 reference requirements
+dev,9_cases,E_full_system,template_family_in_acceptable_set,100.0 (9/9),9,1,dev run 20261210T033044Z (technical document section 12),
+dev_ablation,9_cases,ablation_A,shell_strict_coverage_mean,11.4,7,3,dev_ablation.csv,fixed retrieval and strict-instruction extraction; see README
+dev_ablation,9_cases,ablation_A,shell_strict_coverage_sd,1.5,7,3,dev_ablation.csv,
+dev_ablation,9_cases,ablation_A,shell_partial_credit_coverage_mean,22.4,7,3,dev_ablation.csv,
+dev_ablation,9_cases,ablation_A,retained_claim_reference_coverage,12.2,9,1,dev_ablation.csv,
+dev_ablation,9_cases,ablation_B,shell_strict_coverage_mean,15.2,7,3,dev_ablation.csv,fixed retrieval and strict-instruction extraction; see README
+dev_ablation,9_cases,ablation_B,shell_strict_coverage_sd,3.3,7,3,dev_ablation.csv,
+dev_ablation,9_cases,ablation_B,shell_partial_credit_coverage_mean,25.1,7,3,dev_ablation.csv,
+dev_ablation,9_cases,ablation_B,retained_claim_reference_coverage,35.9,9,1,dev_ablation.csv,
+dev_ablation,9_cases,ablation_C,shell_strict_coverage_mean,29.1,7,3,dev_ablation.csv,fixed retrieval and strict-instruction extraction; see README
+dev_ablation,9_cases,ablation_C,shell_strict_coverage_sd,2.0,7,3,dev_ablation.csv,
+dev_ablation,9_cases,ablation_C,shell_partial_credit_coverage_mean,39.3,7,3,dev_ablation.csv,
+dev_ablation,9_cases,ablation_C,retained_claim_reference_coverage,12.2,9,1,dev_ablation.csv,
+dev_ablation,9_cases,ablation_D,shell_strict_coverage_mean,22.3,7,3,dev_ablation.csv,fixed retrieval and strict-instruction extraction; see README
+dev_ablation,9_cases,ablation_D,shell_strict_coverage_sd,0.8,7,3,dev_ablation.csv,
+dev_ablation,9_cases,ablation_D,shell_partial_credit_coverage_mean,33.7,7,3,dev_ablation.csv,
+dev_ablation,9_cases,ablation_D,retained_claim_reference_coverage,35.9,9,1,dev_ablation.csv,
+dev_ablation,9_cases,ablation_E,shell_strict_coverage_mean,35.0,7,3,dev_ablation.csv,fixed retrieval and strict-instruction extraction; see README
+dev_ablation,9_cases,ablation_E,shell_strict_coverage_sd,0.9,7,3,dev_ablation.csv,
+dev_ablation,9_cases,ablation_E,shell_partial_credit_coverage_mean,47.5,7,3,dev_ablation.csv,
+dev_ablation,9_cases,ablation_E,retained_claim_reference_coverage,35.9,9,1,dev_ablation.csv,

@@ -1,0 +1,21 @@
+{
+  "fingerprint": "65f3db7047439c4279759eef4310daecff63259df96af067169b5b80e4c93bbc",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 3621,
+    "candidatesTokenCount": 810,
+    "totalTokenCount": 4431,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3621
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"claim_id\": 0,\n      \"status\": \"supported\",\n      \"reason\": \"The title confirms the endpoint is Adverse Events.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 1,\n      \"status\": \"supported\",\n      \"reason\": \"The title directly specifies categorization by MedDRA System Organ Class and Preferred Term, which aligns with reference requirement R004.\",\n      \"matched_reference_ids\": [\"R004\"]\n    },\n    {\n      \"claim_id\": 2,\n      \"status\": \"supported\",\n      \"reason\": \"The title specifies presenting data by Vaccination Group.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 3,\n      \"status\": \"supported\",\n      \"reason\": \"The title explicitly includes adverse events occurring in 5% of participants in any vaccination group, matching requirement R005 (though field is classified under row/filtering criteria rather than descriptive statistics, it is supported by the title).\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 4,\n      \"status\": \"supported\",\n      \"reason\": \"Section 7 specifies that all summaries and analysis of safety data will be presented for the Safety Population, matching R001.\",\n      \"matched_reference_ids\": [\"R001\"]\n    },\n    {\n      \"claim_id\": 5,\n      \"status\": \"supported\",\n      \"reason\": \"Section 7 states safety summaries will be presented by vaccination group.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 6,\n      \"status\": \"supported\",\n      \"reason\": \"Section 7.1.1 states unsolicited AEs will be summarized by MedDRA SOC and PT for each vaccination group, matching R004.\",\n      \"matched_reference_ids\": [\"R004\"]\n    },\n    {\n      \"claim_id\": 7,\n      \"status\": \"supported\",\n      \"reason\": \"Section 7.1.1 states the number and percentage of participants reporting each PT will be presented, matching R006.\",\n      \"matched_reference_ids\": [\"R006\"]\n    },\n    {\n      \"claim_id\": 8,\n      \"status\": \"supported\",\n      \"reason\": \"Section 7.1.1 specifies presenting 95% exact Clopper-Pearson CI for the underlying probability of the event, matching R007.\",\n      \"matched_reference_ids\": [\"R007\"]\n    },\n    {\n      \"claim_id\": 9,\n      \"status\": \"supported\",\n      \"reason\": \"Section 7 states the denominator for percentages may be based on non-missing observations or participants in a population.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 10,\n      \"status\": \"supported\",\n      \"reason\": \"Section 5.5 explicitly states no imputation will be performed for missing values.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 11,\n      \"status\": \"supported\",\n      \"reason\": \"Section 5.1 explicitly states the frequency and percentages (based on the non-missing sample size) of observed levels will be reported for all categorical measures.\",\n      \"matched_reference_ids\": []\n    }\n  ]\n}",
+  "seconds": 7.402
+}

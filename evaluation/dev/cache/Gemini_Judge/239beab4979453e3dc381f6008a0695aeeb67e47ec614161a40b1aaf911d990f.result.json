@@ -1,0 +1,21 @@
+{
+  "fingerprint": "239beab4979453e3dc381f6008a0695aeeb67e47ec614161a40b1aaf911d990f",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 3431,
+    "candidatesTokenCount": 575,
+    "totalTokenCount": 4006,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3431
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"claim_id\": 0,\n      \"status\": \"supported\",\n      \"reason\": \"The quote directly confirms that summary statistics will be calculated for the Safety Population.\",\n      \"matched_reference_ids\": [\"R001\"]\n    },\n    {\n      \"claim_id\": 1,\n      \"status\": \"supported\",\n      \"reason\": \"The quote directly confirms that demographic data will be summarised by treatment and overall.\",\n      \"matched_reference_ids\": [\"R002\"]\n    },\n    {\n      \"claim_id\": 2,\n      \"status\": \"supported\",\n      \"reason\": \"The source explicitly states summary statistics will be calculated, but it only partially covers general statistics requirements without meeting the full atomic details of R004-R006.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 3,\n      \"status\": \"supported\",\n      \"reason\": \"The source confirms that summary statistics will be calculated for age, race and gender, height, weight, and body mass index (BMI).\",\n      \"matched_reference_ids\": [\"R003\"]\n    },\n    {\n      \"claim_id\": 4,\n      \"status\": \"supported\",\n      \"reason\": \"The source explicitly lists these continuous summary statistics, but the claim omits the remaining atomic requirements in R004 (skewed continuous variables as median with IQR, normal data as mean with SD).\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 5,\n      \"status\": \"supported\",\n      \"reason\": \"The source explicitly mentions number and percentage n (%) for categorical/discrete variables, but does not satisfy the complete atomic requirement of R005 regarding formatting of zero counts and 100%.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 6,\n      \"status\": \"supported\",\n      \"reason\": \"The source explicitly states percentages will not be provided for a zero count, but this only partially covers R005.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 7,\n      \"status\": \"supported\",\n      \"reason\": \"The source explicitly confirms that no missing data will be replaced and will be shown in any summaries as missing for all analyses.\",\n      \"matched_reference_ids\": [\"R007\"]\n    }\n  ]\n}",
+  "seconds": 4.044
+}

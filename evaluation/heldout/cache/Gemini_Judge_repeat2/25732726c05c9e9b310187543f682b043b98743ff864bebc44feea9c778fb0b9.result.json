@@ -1,0 +1,28 @@
+{
+  "fingerprint": "25732726c05c9e9b310187543f682b043b98743ff864bebc44feea9c778fb0b9",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 2273,
+    "candidatesTokenCount": 1261,
+    "totalTokenCount": 3534,
+    "cachedContentTokenCount": 535,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2273
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 535
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"reference_id\": \"S001\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R2C1\",\n      \"generated_quote\": \"[REVIEW] [Parameter 1] ([unit])\",\n      \"reason\": \"Parameter and unit format is represented via a placeholder pattern rather than the reference text format.\"\n    },\n    {\n      \"reference_id\": \"S002\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"P3\",\n      \"generated_quote\": \"Safety Analysis Set\",\n      \"reason\": \"The population statement is fully matched.\"\n    },\n    {\n      \"reference_id\": \"S003\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"The specific treatment group 'Tenalisib 800 mg BID' is absent and replaced by an unresolved placeholder.\"\n    },\n    {\n      \"reference_id\": \"S004\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"The treatment group 'Tenalisib 1200 mg BID' is completely missing.\"\n    },\n    {\n      \"reference_id\": \"S005\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R1C3\",\n      \"generated_quote\": \"<<UNRESOLVED: Total | Q002>>\\n(N=xx)\",\n      \"reason\": \"Contains an unresolved placeholder for Total along with (N=xx), but not the concrete 'Overall (N=xx)' column.\"\n    },\n    {\n      \"reference_id\": \"S006\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"The sub-column 'Actual values' is absent.\"\n    },\n    {\n      \"reference_id\": \"S007\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"The sub-column 'Change from baseline values' is absent.\"\n    },\n    {\n      \"reference_id\": \"S008\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"The 'Baseline' visit row block is missing.\"\n    },\n    {\n      \"reference_id\": \"S009\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"The 'Cycle 1 Day 1' visit block is missing.\"\n    },\n    {\n      \"reference_id\": \"S010\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R4C1\",\n      \"generated_quote\": \"    n\",\n      \"reason\": \"The statistic is presented as 'n' instead of 'N'.\"\n    },\n    {\n      \"reference_id\": \"S011\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R5C1\",\n      \"generated_quote\": \"    Mean (SD)\",\n      \"reason\": \"Mean is combined with SD into 'Mean (SD)' rather than as an independent row.\"\n    },\n    {\n      \"reference_id\": \"S012\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R5C1\",\n      \"generated_quote\": \"    Mean (SD)\",\n      \"reason\": \"SD is combined with Mean into 'Mean (SD)' rather than as an independent row.\"\n    },\n    {\n      \"reference_id\": \"S013\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R6C1\",\n      \"generated_quote\": \"    Median\",\n      \"reason\": \"The statistic 'Median' is present.\"\n    },\n    {\n      \"reference_id\": \"S014\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R7C1\",\n      \"generated_quote\": \"    Min, Max\",\n      \"reason\": \"The statistic 'Min, Max' is present.\"\n    },\n    {\n      \"reference_id\": \"S015\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"The baseline measurement definition footnote is absent (only an unresolved marker appears in P5).\"\n    },\n    {\n      \"reference_id\": \"S016\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"The scheduled visits footnote is absent.\"\n    },\n    {\n      \"reference_id\": \"S017\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"The abbreviations footnote is absent.\"\n    },\n    {\n      \"reference_id\": \"S018\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"The instruction note 'Continue for all visits and parameters' is absent.\"\n    }\n  ],\n  \"extra_findings\": []\n}",
+  "seconds": 9.416
+}

@@ -1,0 +1,21 @@
+{
+  "fingerprint": "50f1e752e775b7dbf898470d8c8e442593e0b65cafeaf7eabcf33871ec71c613",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 1805,
+    "candidatesTokenCount": 828,
+    "totalTokenCount": 2633,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1805
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"reference_id\": \"S001\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"P2\",\n      \"generated_quote\": \"Prevalence of Patients with Cardiac Fixation at the Radionuclide Bone Scintigraphy and / or SPECT Performed – FAS1\",\n      \"reason\": \"The target population FAS1 is explicitly stated in the table title paragraph P2 (and repeated in P3).\"\n    },\n    {\n      \"reference_id\": \"S002\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R1C3\",\n      \"generated_quote\": \"Total\\n(N=xx)\",\n      \"reason\": \"The Total column header with N specification is matched in T1R1C3.\"\n    },\n    {\n      \"reference_id\": \"S003\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R1C1\",\n      \"generated_quote\": \"Variable\",\n      \"reason\": \"The variable header column is present as 'Variable' in T1R1C1.\"\n    },\n    {\n      \"reference_id\": \"S004\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"The primary endpoint row label 'Prevalence of patients with cardiac fixation at the radionuclide bone scintigraphy and /or SPECT performed' is absent; instead, generic placeholder rows like '[REVIEW] Yes', '[REVIEW] No', and '[DEFAULT] Rate' are generated.\"\n    },\n    {\n      \"reference_id\": \"S005\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R7C1\",\n      \"generated_quote\": \"  [REVIEW] 95% CI\",\n      \"reason\": \"The confidence interval row is represented as '[REVIEW] 95% CI' rather than 'IC95%', marked as an unconfirmed review template.\"\n    },\n    {\n      \"reference_id\": \"S006\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R3C3\",\n      \"generated_quote\": \"xx (xx.x)\",\n      \"reason\": \"Subject count and percentage placeholder is present in the table, but uses 'xx (xx.x)' without the required percentage symbol '%' inside parentheses.\"\n    },\n    {\n      \"reference_id\": \"S007\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R7C3\",\n      \"generated_quote\": \"(xx.x, xx.x)\",\n      \"reason\": \"The 95% CI placeholder is presented as '(xx.x, xx.x)' rather than the required format '[xx.x% - xx.x%]' with brackets and percentage signs.\"\n    }\n  ],\n  \"extra_findings\": [\n    {\n      \"generated_locator\": \"T1R1C2\",\n      \"generated_quote\": \"<<UNRESOLVED: Treatment group(s) / cohort(s) | Q001>>\\n(N=xx)\",\n      \"reason\": \"Introduced an unresolved treatment group/cohort column not specified in the single Total column shell.\"\n    },\n    {\n      \"generated_locator\": \"T1R8C1\",\n      \"generated_quote\": \"[DEFAULT] Responders\",\n      \"reason\": \"Introduced default generic binary response categorization rows ('Responders', 'Non-responders') not belonging to the radionuclide bone scintigraphy prevalence shell.\"\n    }\n  ]\n}",
+  "seconds": 6.556
+}

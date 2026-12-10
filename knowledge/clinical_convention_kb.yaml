@@ -1,0 +1,457 @@
+# Clinical Convention KB — draft v0.1 (2026-12-09)
+#
+# Purpose: default rows / columns / statistics / footnotes for common clinical
+# trial tables, used ONLY at shell-generation time when the SAP gives no
+# explicit, non-conflicting evidence. Every default is rendered with a
+# [DEFAULT] (strength: standard) or [DEFAULT?] (strength: common) marker;
+# strength: optional items go to the reviewer question list only.
+#
+# Precedence per shell element:
+#   SAP confirmed > SAP likely > KB standard > KB common > template preset > UNRESOLVED
+#
+# Fields
+#   family        one of the 9 library table families
+#   topic         sub-type, chosen from title keywords (triggers)
+#   triggers      case-insensitive regexes on the target title
+#   population    default analysis set if SAP/title gives none
+#   columns       default column layout; {groups} = arms from SAP claims
+#   rows          ordered row items; kind = header|continuous|categorical|count|estimate
+#   statistics    statistic set per row kind (labels follow library style IDs where possible)
+#   footnotes     default footnote text; {placeholders} filled from SAP claims or left as xx
+#   override_by   SAP claim fields that replace the default when present
+#   strength      standard (almost always present) | common | optional
+#   sources       keys into the `sources` section at the end
+#
+# Status: drafted by Claude from the public sources listed at the end, needs
+# review by Lyn / a statistician before use in evaluation. Nothing here is
+# study-specific; category lists are the usual defaults, not requirements.
+
+version: 0.1-draft
+
+global_conventions:
+  - id: G_COLUMNS_BY_ARM
+    rule: "One column per treatment arm/group, header shows arm label and (N=xx)."
+    strength: standard
+    sources: [FDA_STF_IG, ICH_E3]
+  - id: G_TOTAL_COLUMN
+    rule: "Add a Total / All Participants column for demographics, disposition, exposure and safety summaries; omit for efficacy comparison tables unless SAP says otherwise."
+    strength: common
+    sources: [FDA_STF_IG]
+  - id: G_COUNT_PERCENT
+    rule: "Categorical cells are n (%); percent denominator is the column N of the analysis set unless SAP defines another denominator."
+    strength: standard
+    sources: [FDA_STF_IG]
+  - id: G_CONTINUOUS_STATS
+    rule: "Continuous variables: n, Mean (SD), Median, Min, Max (Q1, Q3 common)."
+    strength: standard
+    sources: [FDA_STF_IG, PHUSE_CTM]
+  - id: G_MISSING_ROW
+    rule: "Add a Missing row under a categorical variable when data may be missing; footnote explains."
+    strength: common
+    sources: [FDA_STF_IG]
+  - id: G_SUBJECT_ONCE
+    rule: "A subject is counted once per category (per SOC, per PT, per row) at the worst severity / closest relationship."
+    strength: standard
+    sources: [FDA_STF_IG, VACCINE_SAP_EXAMPLE]
+  - id: G_FOOTNOTE_SOURCE
+    rule: "Last footnote lines: abbreviations; source datasets / program; population definition."
+    strength: common
+    sources: [FDA_STF_IG]
+
+# Abbreviation footnotes added to every table in enhanced mode (FDA ST&F / CDISC practice:
+# define N and n under the table). {population} is filled from the shell's population slot.
+global_footnotes:
+  - id: G_FN_BIG_N
+    text: "N = Number of participants in the {population}."
+    strength: standard
+    sources: [FDA_STF_IG]
+  - id: G_FN_SMALL_N
+    text: "n = Number of participants in the specified category."
+    strength: common
+    only_families: [TBL_VARIABLE_SUMMARY, TBL_CRITERION_COUNTS, TBL_RESPONSE_RATE, TBL_SHIFT_CROSSTAB]
+    sources: [FDA_STF_IG]
+  - id: G_FN_EVENTS
+    text: "n = Number of participants with at least one event; Events = number of events."
+    strength: common
+    only_families: [TBL_CODED_TERM_HIERARCHY]
+    sources: [FDA_STF_IG, VACCINE_SAP_EXAMPLE]
+
+entries:
+
+  # ---------------------------------------------------------------- VARIABLE_SUMMARY
+  - family: TBL_VARIABLE_SUMMARY
+    topic: demographics_baseline
+    stub_header: "Characteristic"
+    triggers: ["demograph", "baseline characteristic", "baseline disease", "subject characteristic"]
+    population: {default: "Safety Analysis Set", alt: ["Full Analysis Set", "Randomized Set"], strength: common}
+    columns: {layout: "{groups} + Total", header_n: true, strength: standard}
+    rows:
+      - {label: "Age (years)", kind: continuous, strength: standard}
+      - {label: "Age group (years)", kind: categorical, categories: ["<65", ">=65"], categories_from_sap: true, strength: optional}
+      - {label: "Sex", kind: categorical, categories: ["Male", "Female"], strength: standard}
+      - {label: "Race", kind: categorical, categories: ["American Indian or Alaska Native", "Asian", "Black or African American", "Native Hawaiian or Other Pacific Islander", "White", "Multiple", "Other", "Not reported / Unknown"], categories_from_sap: true, strength: standard}
+      - {label: "Ethnicity", kind: categorical, categories: ["Hispanic or Latino", "Not Hispanic or Latino", "Not reported / Unknown"], strength: optional}
+      - {label: "Country / Region", kind: categorical, categories_from_sap: true, strength: common}
+      - {label: "Weight (kg)", kind: continuous, strength: common}
+      - {label: "Height (cm)", kind: continuous, strength: common}
+      - {label: "BMI (kg/m2)", kind: continuous, strength: common}
+      - {label: "Baseline disease characteristics", kind: header, note: "fill from SAP stratification factors / key baseline measurements", strength: common}
+    statistics: {continuous: ["n", "Mean (SD)", "Median", "Q1, Q3", "Min, Max"], categorical: ["n (%)"]}
+    footnotes:
+      - {text: "Percentages are based on the number of participants in each group (N).", strength: standard}
+      - {text: "Age is calculated at the date of informed consent / first dose.", strength: optional}
+    override_by: [row_requirements, statistics, analysis_population, treatment_groups]
+    sources: [ICH_E3, FDA_STF_IG, CDISC_CT]
+
+  - family: TBL_VARIABLE_SUMMARY
+    topic: exposure
+    stub_header: "Parameter"
+    triggers: ["exposure", "duration of treatment", "extent of exposure", "compliance", "dose intensity"]
+    population: {default: "Safety Analysis Set", strength: standard}
+    columns: {layout: "{groups} + Total", header_n: true, strength: standard}
+    rows:
+      - {label: "Duration of exposure (days)", kind: continuous, strength: standard}
+      - {label: "Total exposure (person-years)", kind: count, strength: common}
+      - {label: "Duration category", kind: categorical, categories: [">=1 day", ">=1 month", ">=3 months", ">=6 months", ">=12 months"], categories_from_sap: true, strength: common}
+      - {label: "Number of doses received", kind: categorical, categories_from_sap: true, strength: common, note: "vaccine / fixed-dose schedules"}
+      - {label: "Compliance (%)", kind: continuous, strength: optional}
+    statistics: {continuous: ["n", "Mean (SD)", "Median", "Q1, Q3", "Min, Max"], categorical: ["n (%)"]}
+    footnotes:
+      - {text: "Duration of exposure = date of last dose - date of first dose + 1.", strength: common}
+    override_by: [row_requirements, statistics]
+    sources: [ICH_E3, FDA_STF_IG]
+
+
+  # ---------------------------------------------------------------- CRITERION_COUNTS
+  - family: TBL_CRITERION_COUNTS
+    topic: disposition
+    exclude_preset: ["Progressive disease"]
+    stub_header: "Participant Disposition"
+    triggers: ["disposition", "subject accountability", "participant flow", "enrol", "discontinu", "completion status"]
+    population: {default: "All Enrolled / Randomized Participants", strength: common}
+    columns: {layout: "{groups} + Total", header_n: true, strength: standard}
+    rows:
+      - {label: "Screened", kind: count, where: "Total only", strength: common}
+      - {label: "Screen failures", kind: count, where: "Total only", strength: common}
+      - {label: "Randomized / Enrolled", kind: count, strength: standard}
+      - {label: "Received study treatment (vaccinated / treated)", kind: count, strength: standard}
+      - {label: "Completed study treatment", kind: count, strength: standard}
+      - {label: "Discontinued study treatment", kind: count, strength: standard}
+      - {label: "Reason for treatment discontinuation", kind: header, indent: 1, strength: standard}
+      - {label: "Adverse event", kind: count, indent: 2, strength: standard}
+      - {label: "Withdrawal by participant", kind: count, indent: 2, strength: standard}
+      - {label: "Lost to follow-up", kind: count, indent: 2, strength: standard}
+      - {label: "Physician decision", kind: count, indent: 2, strength: common}
+      - {label: "Protocol deviation", kind: count, indent: 2, strength: common}
+      - {label: "Death", kind: count, indent: 2, strength: common}
+      - {label: "Other", kind: count, indent: 2, strength: standard}
+      - {label: "Completed study", kind: count, strength: standard}
+      - {label: "Discontinued study (with reasons as above)", kind: count, strength: standard}
+      - {label: "Completed visit", kind: count, per_timepoint: true, strength: common, note: "one row per SAP timepoint or study-profile visit, e.g. 'Completed Visit 2'"}
+      - {label: "Analysis sets", kind: count, from_profile: analysis_sets, strength: optional, note: "header + one row per study-profile analysis set; skipped when the profile has none"}
+    statistics: {count: ["n (%)"], screened: ["n"]}
+    footnotes:
+      - {text: "Percentages are based on the number of randomized (enrolled) participants in each group.", strength: standard}
+      - {text: "Reasons for discontinuation follow CDISC controlled terminology (NCOMPLT).", strength: optional}
+    override_by: [row_requirements, denominator, timepoints, treatment_groups]
+    sources: [ICH_E3, FDA_STF_IG, CDISC_CT]
+
+  - family: TBL_CRITERION_COUNTS
+    topic: analysis_populations
+    triggers: ["analysis set", "analysis population", "populations analy", "protocol deviation"]
+    columns: {layout: "{groups} + Total", header_n: true, strength: standard}
+    stub_header: "Analysis Set"
+    rows:
+      - {label: "Randomized / Enrolled", kind: count, strength: standard}
+      - {label: "Analysis sets", kind: count, from_profile: analysis_sets, strength: standard, note: "one row per study-profile analysis set, in SAP order"}
+      - {label: "Safety Analysis Set", kind: count, strength: optional}
+      - {label: "Full Analysis Set / ITT / mITT", kind: count, strength: optional}
+    statistics: {count: ["n (%)"]}
+    footnotes:
+      - {text: "Percentages are based on the number of randomized participants.", strength: standard}
+    override_by: [analysis_population, row_requirements]
+    sources: [ICH_E3, FDA_STF_IG]
+
+  - family: TBL_CRITERION_COUNTS
+    topic: ae_overview
+    stub_header: "Category"
+    triggers: ["overview of adverse", "summary of adverse", "overall summary", "teae summary", "adverse events? overview"]
+    population: {default: "Safety Analysis Set", strength: standard}
+    columns: {layout: "{groups} + Total", header_n: true, strength: standard, optional: "risk difference % (95% CI) vs control"}
+    rows:
+      - {label: "Any TEAE", kind: count, strength: standard}
+      - {label: "Any treatment-related TEAE", kind: count, strength: standard}
+      - {label: "Any serious TEAE (SAE)", kind: count, strength: standard}
+      - {label: "Any treatment-related SAE", kind: count, strength: common}
+      - {label: "Any TEAE leading to discontinuation of study treatment", kind: count, strength: standard}
+      - {label: "Any TEAE leading to study withdrawal", kind: count, strength: common}
+      - {label: "Any TEAE leading to death", kind: count, strength: standard}
+      - {label: "Any TEAE by maximum severity: Mild / Moderate / Severe (or Grade 1-5)", kind: categorical, strength: standard}
+      - {label: "Any adverse event of special interest (AESI)", kind: count, strength: optional}
+    statistics: {count: ["n (%)"], optional: ["number of events"]}
+    footnotes:
+      - {text: "TEAE = adverse event with onset on or after the first dose of study treatment, or a pre-existing event that worsened after first dose.", strength: standard}
+      - {text: "Participants are counted once in each category; for severity, at the maximum severity.", strength: standard}
+      - {text: "Adverse events are coded using MedDRA version xx.x.", strength: standard}
+    override_by: [row_requirements, statistics, footnotes]
+    sources: [FDA_STF_IG, ICH_E3]
+
+  # ---------------------------------------------------------------- CODED_TERM_HIERARCHY
+  - family: TBL_CODED_TERM_HIERARCHY
+    topic: ae_by_soc_pt
+    stub_header: "System Organ Class / Preferred Term"
+    triggers: ["system organ class", "soc", "preferred term", "adverse events? by", "teae by", "serious adverse", "leading to discontinuation", "related adverse"]
+    population: {default: "Safety Analysis Set", strength: standard}
+    columns: {layout: "{groups} + Total", header_n: true, strength: standard}
+    rows:
+      - {label: "Participants with at least one <event type>", kind: count, strength: standard, note: "<event type> = TEAE / SAE / related TEAE / TEAE leading to discontinuation, from title"}
+      - {label: "<System Organ Class>", kind: count, indent: 0, strength: standard}
+      - {label: "<Preferred Term>", kind: count, indent: 1, strength: standard}
+    sort: "SOC by descending total frequency (or alphabetical), PT by descending frequency within SOC"
+    statistics: {count: ["n (%)"], optional: ["number of events (E)"]}
+    variants:
+      - {when: "title has 'severity' or 'grade'", add_columns: "Mild / Moderate / Severe (or Grade 1..5) nested under each group", strength: standard}
+      - {when: "title has 'relationship' or 'related'", add_columns: "Related / Not related under each group", strength: standard}
+      - {when: "title has '>= x%' or 'common'", filter: "PT incidence >= x% in any group", strength: standard}
+    footnotes:
+      - {text: "Adverse events are coded using MedDRA version xx.x.", strength: standard}
+      - {text: "A participant with multiple events within a SOC or PT is counted once in that SOC or PT.", strength: standard}
+      - {text: "TEAE = adverse event with onset on or after the first dose of study treatment.", strength: standard}
+      - {text: "SOCs are sorted by decreasing frequency in the total column; PTs are sorted by decreasing frequency within SOC.", strength: common}
+      - {text: "Severity is graded according to <protocol scale / CTCAE vx.x>; participants are counted at the maximum severity.", strength: common, only_if: severity}
+    override_by: [row_requirements, statistics, footnotes, analysis_methods]
+    sources: [FDA_STF_IG, ICH_E3]
+
+  - family: TBL_CODED_TERM_HIERARCHY
+    topic: medical_history
+    triggers: ["medical history", "medical condition", "past medical", "surgical history"]
+    stub_header: "System Organ Class / Preferred Term"
+    population: {default: "Safety Analysis Set", strength: standard}
+    columns: {layout: "{groups} + Total", header_n: true, strength: common}
+    rows:
+      - {label: "Participants with at least one medical history condition", kind: count, strength: standard}
+    statistics: {count: ["n (%)"]}
+    footnotes:
+      - {text: "Medical history is coded using MedDRA version xx.x.", strength: standard}
+      - {text: "A participant with multiple conditions within a SOC or PT is counted once in that SOC or PT.", strength: standard}
+    override_by: [row_requirements, footnotes]
+    sources: [ICH_E3]
+
+  - family: TBL_CODED_TERM_HIERARCHY
+    topic: conmed
+    triggers: ["concomitant medication", "prior medication", "prior therap", "concomitant therap"]
+    population: {default: "Safety Analysis Set", strength: standard}
+    columns: {layout: "{groups} + Total", header_n: true, strength: standard}
+    stub_header: "ATC Class / Preferred Name"
+    rows:
+      - {label: "Participants with at least one medication", kind: count, strength: standard}
+      - {label: "<ATC level 2>", kind: count, strength: standard}
+      - {label: "<Preferred name>", kind: count, indent: 1, strength: standard}
+    statistics: {count: ["n (%)"]}
+    footnotes:
+      - {text: "Medications are coded using WHO Drug Dictionary version xx.", strength: standard}
+      - {text: "Concomitant medications are those taken on or after the first dose of study treatment.", strength: common}
+    override_by: [row_requirements, footnotes]
+    sources: [ICH_E3]
+
+  # ---------------------------------------------------------------- PARAMETER_BY_VISIT
+  - family: TBL_PARAMETER_BY_VISIT
+    topic: lab_vitals_by_visit
+    stub_header: "Parameter / Visit"
+    triggers: ["laboratory", "chemistry", "hematology", "haematology", "urinalysis", "vital sign", "ecg", "by visit", "change from baseline"]
+    population: {default: "Safety Analysis Set", strength: standard}
+    columns: {layout: "{groups}; under each: Observed value | Change from baseline", header_n: true, strength: standard}
+    rows:
+      - {label: "<Parameter (unit)>", kind: header, strength: standard}
+      - {label: "Baseline", kind: continuous, indent: 1, strength: standard}
+      - {label: "<Visit>", kind: continuous, indent: 1, categories_from_sap: true, strength: standard}
+      - {label: "End of treatment / last on-treatment value", kind: continuous, indent: 1, strength: common}
+    statistics: {continuous: ["n", "Mean (SD)", "Median", "Min, Max"]}
+    default_parameters:
+      vital_signs: ["Systolic blood pressure (mmHg)", "Diastolic blood pressure (mmHg)", "Pulse rate (beats/min)", "Respiratory rate (breaths/min)", "Temperature (C)", "Weight (kg)"]
+      chemistry: ["ALT (U/L)", "AST (U/L)", "Alkaline phosphatase (U/L)", "Total bilirubin (umol/L)", "Creatinine (umol/L)", "BUN / Urea", "Glucose", "Sodium", "Potassium", "Albumin"]
+      hematology: ["Hemoglobin (g/L)", "Hematocrit", "WBC (10^9/L)", "Neutrophils", "Lymphocytes", "Platelets (10^9/L)"]
+    footnotes:
+      - {text: "Baseline is defined as the last non-missing value on or before the first dose of study treatment.", strength: standard}
+      - {text: "Change from baseline = post-baseline value - baseline value; only participants with both values are included.", strength: standard}
+      - {text: "Unscheduled visits are mapped to analysis visits per the SAP visit windows.", strength: optional}
+    override_by: [row_requirements, timepoints, statistics, footnotes]
+    sources: [ICH_E3, FDA_STF_IG]
+
+  - family: TBL_PARAMETER_BY_VISIT
+    topic: immunogenicity
+    stub_header: "Assay / Visit"
+    triggers: ["immunogenicity", "antibody", "gmt", "geometric mean", "titer", "titre", "neutraliz", "seroconver", "serorespon"]
+    population: {default: "Per-Protocol Immunogenicity Set", alt: ["Immunogenicity Evaluable Set", "mITT"], strength: common}
+    columns: {layout: "{groups}", header_n: true, strength: standard}
+    rows:
+      - {label: "<Assay / antigen>", kind: header, strength: standard}
+      - {label: "<Visit / Day>", kind: estimate, indent: 1, categories_from_sap: true, strength: standard}
+    statistics:
+      estimate: ["n", "GMT (95% CI)", "GMFR from baseline (95% CI)", "Seroconversion n (%) (95% CI)"]
+      optional: ["Geometric SD", "Median", "Min, Max", "Seroresponse n (%) (95% CI)", "Difference vs placebo (95% CI)"]
+    footnotes:
+      - {text: "GMT and GMFR are computed by back-transforming the mean (and 95% CI based on the t-distribution) of log-transformed values.", strength: standard}
+      - {text: "Values below the LLOQ are assigned LLOQ/2.", strength: common}
+      - {text: "Seroconversion is defined as a >=4-fold rise from baseline; 95% CIs use the exact Clopper-Pearson method.", strength: common}
+    override_by: [statistics, timepoints, confidence_intervals, denominator, footnotes]
+    sources: [VACCINE_SAP_EXAMPLE]
+
+  # ---------------------------------------------------------------- CRITERION_COUNTS (vaccine reactogenicity)
+  - family: TBL_CRITERION_COUNTS
+    topic: vaccine_reactogenicity
+    stub_header: "Event"
+    triggers: ["solicited", "reactogenicity", "local reaction", "systemic reaction", "injection site"]
+    population: {default: "Safety Analysis Set (participants with diary data)", strength: common}
+    columns: {layout: "{groups} + Total; optionally nested by dose number", header_n: true, strength: common}
+    rows:
+      - {label: "Any solicited local reaction", kind: count, strength: standard}
+      - {label: "Pain / Tenderness / Erythema (redness) / Induration (swelling)", kind: categorical, indent: 1, categories_from_sap: true, strength: standard}
+      - {label: "Any solicited systemic reaction", kind: count, strength: standard}
+      - {label: "Fever / Fatigue / Headache / Myalgia / Arthralgia / Chills / Nausea", kind: categorical, indent: 1, categories_from_sap: true, strength: standard}
+      - {label: "By maximum severity", kind: header, indent: 1, strength: standard}
+      - {label: "Grade 1 (mild) / Grade 2 (moderate) / Grade 3 (severe) / Grade 4 (potentially life-threatening)", kind: categorical, indent: 2, strength: standard}
+    statistics: {count: ["n (%)"], optional: ["95% CI (Clopper-Pearson)"]}
+    footnotes:
+      - {text: "Solicited reactions are collected for 7 days (Day 1 to Day 7) after each vaccination.", strength: common}
+      - {text: "Severity is graded according to the FDA Toxicity Grading Scale for Healthy Adult and Adolescent Volunteers Enrolled in Preventive Vaccine Clinical Trials.", strength: common}
+      - {text: "Percentages are based on the number of participants with any diary data after the given dose.", strength: common}
+    override_by: [row_requirements, timepoints, denominator, footnotes]
+    sources: [FDA_VACCINE_TOX, VACCINE_SAP_EXAMPLE]
+
+  # ---------------------------------------------------------------- SHIFT_CROSSTAB
+  - family: TBL_SHIFT_CROSSTAB
+    topic: lab_shift
+    stub_header: "Parameter / Baseline"
+    triggers: ["shift", "baseline vs", "cross-tab", "worst post-baseline"]
+    population: {default: "Safety Analysis Set", strength: standard}
+    columns: {layout: "within each group: post-baseline category Low | Normal | High | Missing | Total", strength: standard}
+    rows:
+      - {label: "<Parameter>", kind: header, strength: standard}
+      - {label: "Baseline: Low / Normal / High / Missing / Total", kind: categorical, indent: 1, strength: standard}
+    variants:
+      - {when: "toxicity grade based", categories: ["Grade 0", "Grade 1", "Grade 2", "Grade 3", "Grade 4"], strength: standard}
+    statistics: {count: ["n (%)"]}
+    footnotes:
+      - {text: "Low / Normal / High are relative to the laboratory reference range.", strength: standard}
+      - {text: "Post-baseline category is the worst value during the on-treatment period.", strength: common}
+      - {text: "Percentages are based on the number of participants with baseline and post-baseline values.", strength: common}
+    override_by: [row_requirements, column_requirements, denominator, footnotes]
+    sources: [ICH_E3, FDA_STF_IG]
+
+  # ---------------------------------------------------------------- TIME_TO_EVENT
+  - family: TBL_TIME_TO_EVENT
+    topic: survival
+    stub_header: "Statistic"
+    triggers: ["time to", "survival", "progression-free", "overall survival", "kaplan", "event-free", "duration of response"]
+    population: {default: "Full Analysis Set / ITT", strength: standard}
+    columns: {layout: "{groups}", header_n: true, strength: standard}
+    rows:
+      - {label: "Participants with event", kind: count, strength: standard}
+      - {label: "Event type breakdown (e.g., progression, death)", kind: count, indent: 1, strength: optional}
+      - {label: "Censored", kind: count, strength: standard}
+      - {label: "Median time to event (95% CI)", kind: estimate, strength: standard}
+      - {label: "25th percentile (95% CI)", kind: estimate, strength: common}
+      - {label: "75th percentile (95% CI)", kind: estimate, strength: common}
+      - {label: "Kaplan-Meier event-free rate at <landmark> (95% CI)", kind: estimate, categories_from_sap: true, strength: common}
+      - {label: "Hazard ratio vs control (95% CI)", kind: estimate, strength: standard, only_if: "comparative design"}
+      - {label: "p-value (stratified log-rank)", kind: estimate, strength: standard, only_if: "comparative design"}
+    statistics: {count: ["n (%)"], estimate: ["xx.x (xx.x, xx.x)"], p: ["x.xxxx"]}
+    footnotes:
+      - {text: "Medians and percentiles are estimated using the Kaplan-Meier method; 95% CIs use the Brookmeyer-Crowley method with log-log transformation.", strength: standard}
+      - {text: "Hazard ratio is estimated from a Cox proportional hazards model stratified by <stratification factors>.", strength: standard, only_if: "comparative design"}
+      - {text: "Censoring rules are defined in the SAP.", strength: common}
+    override_by: [statistics, analysis_methods, confidence_intervals, missing_data, footnotes]
+    sources: [PHARMASUG_TTE, ICH_E9]
+
+  # ---------------------------------------------------------------- RESPONSE_RATE
+  - family: TBL_RESPONSE_RATE
+    topic: binary_response
+    stub_header: "Variable"
+    triggers: ["response rate", "responder", "proportion of", "rate of", "remission", "cure", "success", "culture conversion"]
+    population: {default: "Full Analysis Set / ITT", strength: standard}
+    columns: {layout: "{groups}", header_n: true, strength: standard}
+    rows:
+      - {label: "Responders", kind: count, strength: standard}
+      - {label: "Non-responders (including missing)", kind: count, strength: common}
+      - {label: "Response rate (95% CI)", kind: estimate, strength: standard}
+      - {label: "Difference vs control (95% CI)", kind: estimate, strength: standard, only_if: "comparative design"}
+      - {label: "Odds ratio (95% CI)", kind: estimate, strength: optional}
+      - {label: "p-value", kind: estimate, strength: common, only_if: "comparative design"}
+    statistics: {count: ["n (%)"], estimate: ["xx.x (xx.x, xx.x)"]}
+    footnotes:
+      - {text: "95% CI for the response rate uses the exact Clopper-Pearson method.", strength: common}
+      - {text: "Difference and 95% CI are estimated using the stratified Cochran-Mantel-Haenszel method (or Newcombe/Miettinen-Nurminen).", strength: common, only_if: "comparative design"}
+      - {text: "Participants with missing response assessment are considered non-responders.", strength: common}
+    override_by: [statistics, analysis_methods, confidence_intervals, missing_data, footnotes]
+    sources: [ICH_E9, VACCINE_SAP_EXAMPLE]
+
+  # ---------------------------------------------------------------- CONTINUOUS_COMPARISON
+  - family: TBL_CONTINUOUS_COMPARISON
+    topic: ancova_mmrm
+    stub_header: "Variable"
+    triggers: ["change from baseline in", "least squares", "ls mean", "ancova", "mmrm", "mean change", "primary endpoint"]
+    population: {default: "Full Analysis Set / ITT", strength: standard}
+    columns: {layout: "{groups}", header_n: true, strength: standard}
+    rows:
+      - {label: "Baseline: n, Mean (SD)", kind: continuous, strength: standard}
+      - {label: "<Timepoint>: n, Mean (SD)", kind: continuous, strength: standard}
+      - {label: "Change from baseline: n, Mean (SD)", kind: continuous, strength: standard}
+      - {label: "LS mean change (SE)", kind: estimate, strength: standard}
+      - {label: "95% CI", kind: estimate, strength: standard}
+      - {label: "Difference in LS means vs control (SE)", kind: estimate, strength: standard, only_if: "comparative design"}
+      - {label: "95% CI for difference", kind: estimate, strength: standard, only_if: "comparative design"}
+      - {label: "p-value", kind: estimate, strength: standard, only_if: "comparative design"}
+    statistics: {continuous: ["n", "Mean (SD)"], estimate: ["xx.x (xx.xx)", "(xx.x, xx.x)", "x.xxxx"]}
+    footnotes:
+      - {text: "LS means, SE and CIs are from an ANCOVA (or MMRM) model with treatment and <stratification factors> as fixed effects and baseline value as covariate.", strength: standard}
+      - {text: "Missing data are handled as specified in the SAP (e.g., MMRM under MAR / multiple imputation).", strength: common}
+    override_by: [statistics, analysis_methods, confidence_intervals, missing_data, timepoints, footnotes]
+    sources: [ICH_E9]
+
+  # ---------------------------------------------------------------- TIMEPOINT_STATISTICS_COLUMNS
+  - family: TBL_TIMEPOINT_STATISTICS_COLUMNS
+    topic: descriptive_by_timepoint
+    stub_header: "Timepoint"
+    triggers: ["summary statistics", "descriptive statistics", "by timepoint", "by time point", "pharmacokinetic", "concentration", "bactericidal", "log10 cfu", "time to positivity"]
+    population: {default: "Evaluable / PK Analysis Set", strength: common}
+    columns: {layout: "statistic columns: n | Mean | SD | Median | Min | Max (Q1, Q3, CV% / geometric mean for PK)", strength: standard}
+    rows:
+      - {label: "<Group>", kind: header, strength: standard}
+      - {label: "<Timepoint>", kind: continuous, indent: 1, categories_from_sap: true, strength: standard}
+    statistics: {continuous: ["n", "Mean", "SD", "Median", "Min", "Max"], pk_optional: ["Geometric mean", "Geometric CV%"]}
+    footnotes:
+      - {text: "Values below the limit of quantification are handled as specified in the SAP.", strength: common}
+    override_by: [statistics, timepoints, column_requirements, footnotes]
+    sources: [ICH_E3]
+
+sources:
+  ICH_E3:
+    title: "ICH E3 Structure and Content of Clinical Study Reports (sections 10.1, 11.2, 12.1-12.4, 14)"
+    url: "https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/FDA/E3-Structure-and-Content-of-Clinical-Study-Reports.pdf"
+  FDA_STF_IG:
+    title: "FDA Standard Safety Tables and Figures Integrated Guide (2025 version; tables 2-15 for demographics, disposition, exposure, AE)"
+    url: "https://pharmaverse.github.io/cardinal/quarto/assets/resources/2025_FDA-STF-IG.pdf"
+    landing_page: "https://www.fda.gov/drugs/development-resources/standard-safety-tables-and-figures-stfs"
+  FDA_VACCINE_TOX:
+    title: "FDA Guidance: Toxicity Grading Scale for Healthy Adult and Adolescent Volunteers Enrolled in Preventive Vaccine Clinical Trials"
+    url: "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/toxicity-grading-scale-healthy-adult-and-adolescent-volunteers-enrolled-preventive-vaccine-clinical"
+  VACCINE_SAP_EXAMPLE:
+    title: "Example public vaccine SAP (NCT06265012, PHV01-C-101): solicited reactions, GMT/GMFR, seroconversion, Clopper-Pearson CIs"
+    url: "https://cdn.clinicaltrials.gov/large-docs/12/NCT06265012/SAP_001.pdf"
+    caution: "One study's SAP, used only as an example of common practice; not used in the evaluation set."
+  PHARMASUG_TTE:
+    title: "PharmaSUG 2026 AS-160: mock shell and programs for PFS/OS summary (events, KM median, HR from stratified Cox, landmark rates)"
+    url: "https://pharmasug.org/proceedings/2026/AS/PharmaSUG-2026-AS-160.pdf"
+  ICH_E9:
+    title: "ICH E9 / E9(R1) Statistical Principles for Clinical Trials (estimands, missing data); general efficacy conventions"
+    url: "https://www.ema.europa.eu/en/ich-e9-statistical-principles-clinical-trials-scientific-guideline"
+    note: "Cited from background knowledge; page not opened during drafting."
+  PHUSE_CTM:
+    title: "PHUSE white papers on analyses and displays (central tendency, demographics/disposition/medications)"
+    url: "https://advance.phuse.global/x/bwMF"
+    note: "Listed from search results; page not opened during drafting."
+  CDISC_CT:
+    title: "CDISC Controlled Terminology (race, ethnicity, NCOMPLT reasons)"
+    url: "https://www.cdisc.org/standards/terminology/controlled-terminology"
+    note: "Cited from background knowledge; page not opened during drafting."

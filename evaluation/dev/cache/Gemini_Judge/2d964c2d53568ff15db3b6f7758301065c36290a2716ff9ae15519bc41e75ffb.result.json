@@ -1,0 +1,21 @@
+{
+  "fingerprint": "2d964c2d53568ff15db3b6f7758301065c36290a2716ff9ae15519bc41e75ffb",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 13598,
+    "candidatesTokenCount": 705,
+    "totalTokenCount": 14303,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 13598
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"requirements\": [\n    {\"field\": \"analysis_population\", \"requirement\": \"Summaries and analysis of safety data will be presented for the Safety Population.\", \"source_id\": \"chunk:3897ef482aec846e4c75\", \"quote\": \"All summaries and analysis of safety data will be presented for the Safety Population.\"},\n    {\"field\": \"treatment_groups\", \"requirement\": \"Summarize by vaccination group, including placebo participants as the fifth Vaccination Group.\", \"source_id\": \"chunk:5a698a3dff94cc7f8d8d\", \"quote\": \"For analysis purposes, participants will be grouped by vaccination regimen received, so placebo participants will be considered the fifth Vaccination Group.\"},\n    {\"field\": \"column_requirements\", \"requirement\": \"Structure summary tables with a column for each vaccination group in the order presented in the protocol, annotated with the total population size relevant to that table/vaccination group.\", \"source_id\": \"chunk:9f9a75cf4abe2c3816ca\", \"quote\": \"All summary tables will be structured with a column for each vaccination group in the order presented in the protocol and will be annotated with the total population size relevant to that table/vaccination group, including any missing observations.\"},\n    {\"field\": \"row_requirements\", \"requirement\": \"Categorize events by MedDRA System Organ Class (SOC) and Preferred Term (PT).\", \"source_id\": \"chunk:3897ef482aec846e4c75\", \"quote\": \"Unsolicited AEs will be listed and summarized by MedDRA system order class (SOC) and preferred term (PT) for each vaccination group.\"},\n    {\"field\": \"row_requirements\", \"requirement\": \"Include adverse events occurring in at least 5% of participants in any vaccination group.\", \"source_id\": \"TITLE\", \"quote\": \"Adverse Events Occurring in 5% of Participants in Any Vaccination Group by MedDRA System Organ Class and Preferred Term, and Vaccination Group\"},\n    {\"field\": \"statistics\", \"requirement\": \"Present the number and percentage of participants reporting each preferred term.\", \"source_id\": \"chunk:3897ef482aec846e4c75\", \"quote\": \"The number and percentage of participants reporting each PT, along with the associated 95% exact Clopper-Pearson CI for the underlying probability of the event, will be presented.\"},\n    {\"field\": \"confidence_intervals\", \"requirement\": \"Present 95% exact Clopper-Pearson confidence intervals for the underlying probability of each event.\", \"source_id\": \"chunk:3897ef482aec846e4c75\", \"quote\": \"along with the associated 95% exact Clopper-Pearson CI for the underlying probability of the event, will be presented.\"},\n    {\"field\": \"analysis_methods\", \"requirement\": \"A participant will be counted only once per PT per reporting period.\", \"source_id\": \"chunk:3897ef482aec846e4c75\", \"quote\": \"A participant will be counted only once per PT per reporting period.\"}\n  ]\n}",
+  "seconds": 34.086
+}

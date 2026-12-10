@@ -1,0 +1,28 @@
+{
+  "fingerprint": "2bac031365db7960be7d56a4361d07af5a47afd98587764d298447c11068dd15",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 2099,
+    "candidatesTokenCount": 890,
+    "totalTokenCount": 2989,
+    "cachedContentTokenCount": 433,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2099
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 433
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"reference_id\": \"S001\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"P1\",\n      \"generated_quote\": \"Table 14.1.3\",\n      \"reason\": \"The table number and title are present across P1 ('Table 14.1.3') and P2 ('Medical History').\"\n    },\n    {\n      \"reference_id\": \"S002\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"P3\",\n      \"generated_quote\": \"Safety Population\",\n      \"reason\": \"The target population 'Safety Population' is explicitly listed in P3.\"\n    },\n    {\n      \"reference_id\": \"S003\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Treatment group RESP301tds is absent; only an unresolved placeholder column and Total column appear.\"\n    },\n    {\n      \"reference_id\": \"S004\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Treatment group RESP301qd is absent.\"\n    },\n    {\n      \"reference_id\": \"S005\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Treatment group RESP301bd is absent.\"\n    },\n    {\n      \"reference_id\": \"S006\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Treatment group RESP301tdsHR is absent.\"\n    },\n    {\n      \"reference_id\": \"S007\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R2C2\",\n      \"generated_quote\": \"xx (xx.x)\",\n      \"reason\": \"The summary statistic indicator format n (%) is reflected by 'xx (xx.x)' in the data cells.\"\n    },\n    {\n      \"reference_id\": \"S008\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R2C1\",\n      \"generated_quote\": \"[REVIEW] Subjects with at least one medical history condition\",\n      \"reason\": \"Matches the overall condition flag summary row requirement ('Subjects With Any History').\"\n    },\n    {\n      \"reference_id\": \"S009\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R3C1\",\n      \"generated_quote\": \"[[REVIEW] System Organ Class 1]\",\n      \"reason\": \"Matches the SOC hierarchy category level row requirement ('SOC1').\"\n    },\n    {\n      \"reference_id\": \"S010\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R4C1\",\n      \"generated_quote\": \"  [[REVIEW] Preferred Term 1]\",\n      \"reason\": \"Matches the Preferred Term hierarchy level row requirement ('Preferred term 1').\"\n    },\n    {\n      \"reference_id\": \"S011\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R6C1\",\n      \"generated_quote\": \"  ...\",\n      \"reason\": \"The ellipsis '...' indicates repetition for subsequent SOC and Preferred Terms as per the instruction note.\"\n    }\n  ],\n  \"extra_findings\": [\n    {\n      \"generated_locator\": \"T1R1C3\",\n      \"generated_quote\": \"Total\\n(N=xx)\",\n      \"reason\": \"A 'Total' column was generated which is not specified in the reference shell.\"\n    }\n  ]\n}",
+  "seconds": 6.089
+}

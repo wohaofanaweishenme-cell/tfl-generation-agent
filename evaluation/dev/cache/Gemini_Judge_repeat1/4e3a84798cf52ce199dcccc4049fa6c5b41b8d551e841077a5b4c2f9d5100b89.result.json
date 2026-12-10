@@ -1,0 +1,28 @@
+{
+  "fingerprint": "4e3a84798cf52ce199dcccc4049fa6c5b41b8d551e841077a5b4c2f9d5100b89",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 4789,
+    "candidatesTokenCount": 858,
+    "totalTokenCount": 5647,
+    "cachedContentTokenCount": 2922,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4789
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2922
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"reference_id\": \"S001\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"P3\",\n      \"generated_quote\": \"Safety Population\",\n      \"reason\": \"The population title matches the required 'Safety Population'.\"\n    },\n    {\n      \"reference_id\": \"S002\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R11C1\",\n      \"generated_quote\": \"[DEFAULT] Sex, n (%)\",\n      \"reason\": \"Presents Male and Female under Sex instead of Gender, and is missing the specified Total category row.\"\n    },\n    {\n      \"reference_id\": \"S003\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R14C1\",\n      \"generated_quote\": \"[DEFAULT] Race, n (%)\",\n      \"reason\": \"Includes Race with some categories (Black or African American, White, Other) but uses different category definitions (missing Coloured, Caucasian, and Total rows).\"\n    },\n    {\n      \"reference_id\": \"S004\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R2C1\",\n      \"generated_quote\": \"[DEFAULT] Age ([REVIEW] years)\",\n      \"reason\": \"Continuous variable block for Age is present with descriptive statistics.\"\n    },\n    {\n      \"reference_id\": \"S005\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R25C1\",\n      \"generated_quote\": \"[DEFAULT] Weight ([REVIEW] kg)\",\n      \"reason\": \"Continuous variable block for Weight (kg) is present with descriptive statistics.\"\n    },\n    {\n      \"reference_id\": \"S006\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R31C1\",\n      \"generated_quote\": \"[DEFAULT] Height ([REVIEW] cm)\",\n      \"reason\": \"Height is present as a continuous variable block, but the unit is given as cm instead of m.\"\n    },\n    {\n      \"reference_id\": \"S007\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R37C1\",\n      \"generated_quote\": \"[DEFAULT] Body mass index ([REVIEW] kg/m^2)\",\n      \"reason\": \"Continuous variable block for Body mass index / BMI (kg/m^2) is present.\"\n    },\n    {\n      \"reference_id\": \"S008\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R3C1\",\n      \"generated_quote\": \"  n\",\n      \"reason\": \"Includes n, Mean (SD), Median, Q1, Q3, Min, Max, but Mean and SD are combined into a single line rather than separate rows.\"\n    }\n  ],\n  \"extra_findings\": [\n    {\n      \"generated_locator\": \"T1R8C1\",\n      \"generated_quote\": \"[DEFAULT] Age group, n (%)\",\n      \"reason\": \"Categorical Age group block is not specified in the reference shell.\"\n    },\n    {\n      \"generated_locator\": \"T1R21C1\",\n      \"generated_quote\": \"[REVIEW] Ethnicity, n (%)\",\n      \"reason\": \"Ethnicity section is not specified in the reference shell.\"\n    },\n    {\n      \"generated_locator\": \"T1R43C1\",\n      \"generated_quote\": \"[REVIEW] ECOG performance status, n (%)\",\n      \"reason\": \"ECOG performance status is not specified in the reference shell.\"\n    }\n  ]\n}",
+  "seconds": 6.922
+}

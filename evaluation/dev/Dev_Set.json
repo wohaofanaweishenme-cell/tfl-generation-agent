@@ -1,0 +1,1722 @@
+{
+  "split": "dev",
+  "description": "Development set: 9 tables from 3 public SAPs. Used during development (prompt contract, token-limit compatibility fixes, retrieval preparation, KB/validation/profile ablation and the end-to-end round). Results on these cases are development results, not an independent test.",
+  "source": "tfl_agent.agent.evaluation_dataset.STUDIES (same cases, pages and SHA-256)",
+  "library_overlap": "No study overlaps the six template-library studies (checked by evaluation_dataset.check_registry).",
+  "agent_input_rule": "Agent sees only body_pages. Reference pages start at or after boundary_page and never enter the agent.",
+  "case_id_note": "B3461058__15.1.2-FAS1-2 is an evaluation case ID (the shell covers FAS1 and FAS2); its printed table number must be checked against the shell page and is not used as a renderer table number.",
+  "cases": [
+    {
+      "case_id": "RV546__5",
+      "study_id": "RV546",
+      "nct": "NCT04658667",
+      "entry_id": "5",
+      "title": "Participant Disposition by Vaccination Group",
+      "sap_url": "https://cdn.clinicaltrials.gov/large-docs/67/NCT04658667/SAP_001.pdf",
+      "sap_sha256": "2212bc226a0ac72f8f37b82d8d870781e223582eb678916e844356f8f9f5192b",
+      "agent_input": {
+        "body_pages": [
+          8,
+          26
+        ],
+        "title": "Participant Disposition by Vaccination Group"
+      },
+      "reference_source": {
+        "kind": "SAP appendix table shell (official shell in the public SAP)",
+        "boundary_page": 28,
+        "boundary_marker": "APPENDIX 1. TABLE SHELLS",
+        "reference_pages": [
+          30
+        ]
+      },
+      "reference": {
+        "elements": [
+          {
+            "reference_id": "S001",
+            "kind": "other",
+            "requirement": "Table title",
+            "page": 30,
+            "quote": "Table 5: Participant Disposition by Vaccination Group"
+          },
+          {
+            "reference_id": "S002",
+            "kind": "column",
+            "requirement": "First stub column header",
+            "page": 30,
+            "quote": "Participant Disposition"
+          },
+          {
+            "reference_id": "S003",
+            "kind": "column",
+            "requirement": "Treatment group column Full IHV01/A244",
+            "page": 30,
+            "quote": "Full IHV01/A244 (N=X)"
+          },
+          {
+            "reference_id": "S004",
+            "kind": "column",
+            "requirement": "Treatment group column Fractional IHV01/A244",
+            "page": 30,
+            "quote": "Fractional IHV01/A244 (N=X)"
+          },
+          {
+            "reference_id": "S005",
+            "kind": "column",
+            "requirement": "Treatment group column Full IHV01/A244 + ALFQ",
+            "page": 30,
+            "quote": "Full IHV01/A244 + ALFQ (N=X)"
+          },
+          {
+            "reference_id": "S006",
+            "kind": "column",
+            "requirement": "Treatment group column Fractional IHV01/A244 + ALFQ",
+            "page": 30,
+            "quote": "Fractional IHV01/A244 + ALFQ (N=X)"
+          },
+          {
+            "reference_id": "S007",
+            "kind": "column",
+            "requirement": "Treatment group column Placebo",
+            "page": 30,
+            "quote": "Placebo (N=X)"
+          },
+          {
+            "reference_id": "S008",
+            "kind": "column",
+            "requirement": "Total column All Participants",
+            "page": 30,
+            "quote": "All Participants (N=X)"
+          },
+          {
+            "reference_id": "S009",
+            "kind": "statistic",
+            "requirement": "Sub-column statistic n",
+            "page": 30,
+            "quote": "n"
+          },
+          {
+            "reference_id": "S010",
+            "kind": "statistic",
+            "requirement": "Sub-column statistic %",
+            "page": 30,
+            "quote": "%"
+          },
+          {
+            "reference_id": "S011",
+            "kind": "row",
+            "requirement": "Disposition row Screened",
+            "page": 30,
+            "quote": "Screened"
+          },
+          {
+            "reference_id": "S012",
+            "kind": "row",
+            "requirement": "Disposition row Enrolled/Randomized",
+            "page": 30,
+            "quote": "Enrolled/Randomized"
+          },
+          {
+            "reference_id": "S013",
+            "kind": "row",
+            "requirement": "Disposition row Received Study Vaccination",
+            "page": 30,
+            "quote": "Received Study Vaccination (Visit 1, Day 0)"
+          },
+          {
+            "reference_id": "S014",
+            "kind": "row",
+            "requirement": "Disposition row Completed Visit 2",
+            "page": 30,
+            "quote": "Completed Visit 2 (Day 1)"
+          },
+          {
+            "reference_id": "S015",
+            "kind": "row",
+            "requirement": "Disposition row Completed Visit 3",
+            "page": 30,
+            "quote": "Completed Visit 3 (Day 7)"
+          },
+          {
+            "reference_id": "S016",
+            "kind": "row",
+            "requirement": "Disposition row Completed Visit 4",
+            "page": 30,
+            "quote": "Completed Visit 4 (Day 14)"
+          },
+          {
+            "reference_id": "S017",
+            "kind": "row",
+            "requirement": "Disposition row Completed Visit 5",
+            "page": 30,
+            "quote": "Completed Visit 5 (Day 168)"
+          },
+          {
+            "reference_id": "S018",
+            "kind": "row",
+            "requirement": "Disposition row Completed Follow-up",
+            "page": 30,
+            "quote": "Completed Follow-up (Visit 6, Day 336)"
+          },
+          {
+            "reference_id": "S019",
+            "kind": "row",
+            "requirement": "Disposition row Completed All Scheduled Blood Draws",
+            "page": 30,
+            "quote": "Completed All Scheduled Blood Draws"
+          },
+          {
+            "reference_id": "S020",
+            "kind": "footnote",
+            "requirement": "Footnote defining N",
+            "page": 30,
+            "quote": "Note: N = Number of randomized participants"
+          }
+        ],
+        "acceptable_templates": [
+          "TBL_CRITERION_COUNTS"
+        ],
+        "template_reason": "The table presents predefined participant disposition criteria rows with count and percentage (n, %) across vaccination groups and an overall column.",
+        "boundary_reason": "Table 5 is completely contained on page 30, starting from Table 5 title through the Note row at the bottom.",
+        "page_images": [
+          "reference_pages/RV546__5__Reference_Page_30.png"
+        ]
+      },
+      "reference_status": "elicited by the Gemini judge (gemini-3.8-flash) from the shell page images (reference) and the full SAP body (supporting_evidence); every element carries a verbatim quote; exported from dev run 20261210T033044Z; not yet manually reviewed",
+      "supporting_evidence": [
+        {
+          "reference_id": "R001",
+          "field": "treatment_groups",
+          "requirement": "Group participants by vaccination group with pooled placebo recipients as a fifth group (Group 1: Full IHV01/A244, Group 2: Fractional IHV01/A244, Group 3: Full IHV01/A244 + ALFQ, Group 4: Fractional IHV01/A244 + ALFQ, and Placebo).",
+          "quote": "For analysis purposes, participants will be grouped by vaccination regimen received, so placebo participants will be considered the fifth Vaccination Group."
+        },
+        {
+          "reference_id": "R002",
+          "field": "treatment_groups",
+          "requirement": "Present summary columns by vaccination group in the order specified in the protocol (Group 1 through Group 4 and Placebo) along with the pooled placebo group.",
+          "quote": "will be presented by vaccination group (with pooled placebo recipients)."
+        },
+        {
+          "reference_id": "R003",
+          "field": "column_requirements",
+          "requirement": "Structure summary tables with a column for each vaccination group in the order presented in the protocol and annotate with the total population size relevant to that table/vaccination group, including missing observations.",
+          "quote": "All summary tables will be structured with a column for each vaccination group in the order presented in the protocol and will be annotated with the total population size relevant to that table/vaccination group, including any missing observations."
+        },
+        {
+          "reference_id": "R004",
+          "field": "row_requirements",
+          "requirement": "Display the number of participants who enroll in the trial.",
+          "quote": "The number of participants who enroll in the trial"
+        },
+        {
+          "reference_id": "R005",
+          "field": "row_requirements",
+          "requirement": "Display participants who complete each assessment, overall completing visits, and study assessments.",
+          "quote": "Participant disposition variables will include the numbers of participants in each group and overall completing visits and study assessments."
+        },
+        {
+          "reference_id": "R006",
+          "field": "row_requirements",
+          "requirement": "Display participants who withdraw from the trial or discontinue the study drug, along with reasons for withdrawal or discontinuation.",
+          "quote": "The percentage of participants who withdraw from the trial or discontinue the study drug, and reasons for withdrawal or discontinuation, will be summarized by group"
+        },
+        {
+          "reference_id": "R007",
+          "field": "row_requirements",
+          "requirement": "Summarize randomized participants who withdraw before receiving study vaccination in participant disposition exhibits.",
+          "quote": "Any randomized participants who withdraw before receiving the study vaccination will be summarized in the participant disposition exhibits and reported in a listing."
+        },
+        {
+          "reference_id": "R008",
+          "field": "row_requirements",
+          "requirement": "Summarize missed visits and withdrawals due to COVID-19 by group if there are sufficiently many.",
+          "quote": "Missed visits and withdrawals due to COVID-19 will be listed, and they will be summarized by group if there are sufficiently many of these."
+        },
+        {
+          "reference_id": "R009",
+          "field": "statistics",
+          "requirement": "Report counts (number) and percentages for participant disposition categories, including assessment completions and study withdrawals/discontinuations.",
+          "quote": "the number and percentage of participants who complete each assessment, will be presented by vaccination group (with pooled placebo recipients). The percentage of participants who withdraw from the trial or discontinue the study drug"
+        },
+        {
+          "reference_id": "R010",
+          "field": "statistics",
+          "requirement": "Report percentages to the nearest whole number, presenting values greater than zero but less than 1% as '<1' and values greater than 99% but less than 100% as '>99%'.",
+          "quote": "Percentages will be reported to the nearest whole number; values greater than zero but less than 1% will be presented as “<1”; values greater than 99% but less than 100% will be reported as “>99%”."
+        },
+        {
+          "reference_id": "R011",
+          "field": "missing_data",
+          "requirement": "Do not perform imputation for missing values.",
+          "quote": "No imputation will be performed for missing values."
+        }
+      ]
+    },
+    {
+      "case_id": "RV546__14",
+      "study_id": "RV546",
+      "nct": "NCT04658667",
+      "entry_id": "14",
+      "title": "Adverse Events Occurring in 5% of Participants in Any Vaccination Group by MedDRA System Organ Class and Preferred Term, and Vaccination Group",
+      "sap_url": "https://cdn.clinicaltrials.gov/large-docs/67/NCT04658667/SAP_001.pdf",
+      "sap_sha256": "2212bc226a0ac72f8f37b82d8d870781e223582eb678916e844356f8f9f5192b",
+      "agent_input": {
+        "body_pages": [
+          8,
+          26
+        ],
+        "title": "Adverse Events Occurring in 5% of Participants in Any Vaccination Group by MedDRA System Organ Class and Preferred Term, and Vaccination Group"
+      },
+      "reference_source": {
+        "kind": "SAP appendix table shell (official shell in the public SAP)",
+        "boundary_page": 28,
+        "boundary_marker": "APPENDIX 1. TABLE SHELLS",
+        "reference_pages": [
+          39
+        ]
+      },
+      "reference": {
+        "elements": [
+          {
+            "reference_id": "S001",
+            "kind": "row",
+            "requirement": "Section header for Serious Adverse Events",
+            "page": 39,
+            "quote": "Serious Adverse Events"
+          },
+          {
+            "reference_id": "S002",
+            "kind": "row",
+            "requirement": "Overall term row 'All' for SOC and PT",
+            "page": 39,
+            "quote": "All"
+          },
+          {
+            "reference_id": "S003",
+            "kind": "row",
+            "requirement": "Hierarchical MedDRA SOC row placeholder",
+            "page": 39,
+            "quote": "SOC1"
+          },
+          {
+            "reference_id": "S004",
+            "kind": "row",
+            "requirement": "Hierarchical MedDRA Preferred Term row placeholder",
+            "page": 39,
+            "quote": "PT1"
+          },
+          {
+            "reference_id": "S005",
+            "kind": "row",
+            "requirement": "Section header for Other (Non-Serious) Adverse Events",
+            "page": 39,
+            "quote": "Other (Non-Serious) Adverse Events"
+          },
+          {
+            "reference_id": "S006",
+            "kind": "row",
+            "requirement": "Section header for Solicited Adverse Events",
+            "page": 39,
+            "quote": "Solicited Adverse Events"
+          },
+          {
+            "reference_id": "S007",
+            "kind": "row",
+            "requirement": "Section header for Clinical Laboratory Adverse Events",
+            "page": 39,
+            "quote": "Clinical Laboratory Adverse Events"
+          },
+          {
+            "reference_id": "S008",
+            "kind": "column",
+            "requirement": "Column for MedDRA System Organ Class",
+            "page": 39,
+            "quote": "MedDRA System Organ Class"
+          },
+          {
+            "reference_id": "S009",
+            "kind": "column",
+            "requirement": "Column for MedDRA Preferred Term",
+            "page": 39,
+            "quote": "MedDRA Preferred Term"
+          },
+          {
+            "reference_id": "S010",
+            "kind": "column",
+            "requirement": "Treatment group column: Full IHV01/A244",
+            "page": 39,
+            "quote": "Full IHV01/A244 (N=X)"
+          },
+          {
+            "reference_id": "S011",
+            "kind": "column",
+            "requirement": "Treatment group column: Fractional IHV01/A244",
+            "page": 39,
+            "quote": "Fractional IHV01/A244 (N=X)"
+          },
+          {
+            "reference_id": "S012",
+            "kind": "column",
+            "requirement": "Treatment group column: Full IHV01/A244 + ALFQ",
+            "page": 39,
+            "quote": "Full IHV01/A244 + ALFQ (N=X)"
+          },
+          {
+            "reference_id": "S013",
+            "kind": "column",
+            "requirement": "Treatment group column: Fractional IHV01/A244 + ALFQ",
+            "page": 39,
+            "quote": "Fractional IHV01/A244 + ALFQ (N=X)"
+          },
+          {
+            "reference_id": "S014",
+            "kind": "column",
+            "requirement": "Treatment group column: Placebo",
+            "page": 39,
+            "quote": "Placebo (N=X)"
+          },
+          {
+            "reference_id": "S015",
+            "kind": "column",
+            "requirement": "Total column: All Participants",
+            "page": 39,
+            "quote": "All Participants (N=X)"
+          },
+          {
+            "reference_id": "S016",
+            "kind": "statistic",
+            "requirement": "Sub-column for subject count n",
+            "page": 39,
+            "quote": "n"
+          },
+          {
+            "reference_id": "S017",
+            "kind": "statistic",
+            "requirement": "Sub-column for percentage %",
+            "page": 39,
+            "quote": "%"
+          },
+          {
+            "reference_id": "S018",
+            "kind": "statistic",
+            "requirement": "Sub-column for event count Events",
+            "page": 39,
+            "quote": "Events"
+          },
+          {
+            "reference_id": "S019",
+            "kind": "population",
+            "requirement": "Safety Population definition for N",
+            "page": 39,
+            "quote": "Note: N = Number of participants in the Safety Population;"
+          },
+          {
+            "reference_id": "S020",
+            "kind": "footnote",
+            "requirement": "Definitions of abbreviations N, n, and Events",
+            "page": 39,
+            "quote": "Note: N = Number of participants in the Safety Population; n = Number of participants reporting event; Events = Total frequency of events reported."
+          }
+        ],
+        "acceptable_templates": [
+          "TBL_CODED_TERM_HIERARCHY"
+        ],
+        "template_reason": "The table reports MedDRA System Organ Class and Preferred Term hierarchies under distinct categories of adverse events (Serious, Non-Serious, Solicited, Clinical Laboratory) with participant counts (n), percentages (%), and total event counts across treatment groups and overall.",
+        "boundary_reason": "",
+        "page_images": [
+          "reference_pages/RV546__14__Reference_Page_39.png"
+        ]
+      },
+      "reference_status": "elicited by the Gemini judge (gemini-3.8-flash) from the shell page images (reference) and the full SAP body (supporting_evidence); every element carries a verbatim quote; exported from dev run 20261210T033044Z; not yet manually reviewed",
+      "supporting_evidence": [
+        {
+          "reference_id": "R001",
+          "field": "analysis_population",
+          "requirement": "Summaries and analysis of safety data will be presented for the Safety Population.",
+          "quote": "All summaries and analysis of safety data will be presented for the Safety Population."
+        },
+        {
+          "reference_id": "R002",
+          "field": "treatment_groups",
+          "requirement": "Summarize by vaccination group, including placebo participants as the fifth Vaccination Group.",
+          "quote": "For analysis purposes, participants will be grouped by vaccination regimen received, so placebo participants will be considered the fifth Vaccination Group."
+        },
+        {
+          "reference_id": "R003",
+          "field": "column_requirements",
+          "requirement": "Structure summary tables with a column for each vaccination group in the order presented in the protocol, annotated with the total population size relevant to that table/vaccination group.",
+          "quote": "All summary tables will be structured with a column for each vaccination group in the order presented in the protocol and will be annotated with the total population size relevant to that table/vaccination group, including any missing observations."
+        },
+        {
+          "reference_id": "R004",
+          "field": "row_requirements",
+          "requirement": "Categorize events by MedDRA System Organ Class (SOC) and Preferred Term (PT).",
+          "quote": "Unsolicited AEs will be listed and summarized by MedDRA system order class (SOC) and preferred term (PT) for each vaccination group."
+        },
+        {
+          "reference_id": "R005",
+          "field": "row_requirements",
+          "requirement": "Include adverse events occurring in at least 5% of participants in any vaccination group.",
+          "quote": "Adverse Events Occurring in 5% of Participants in Any Vaccination Group by MedDRA System Organ Class and Preferred Term, and Vaccination Group"
+        },
+        {
+          "reference_id": "R006",
+          "field": "statistics",
+          "requirement": "Present the number and percentage of participants reporting each preferred term.",
+          "quote": "The number and percentage of participants reporting each PT, along with the associated 95% exact Clopper-Pearson CI for the underlying probability of the event, will be presented."
+        },
+        {
+          "reference_id": "R007",
+          "field": "confidence_intervals",
+          "requirement": "Present 95% exact Clopper-Pearson confidence intervals for the underlying probability of each event.",
+          "quote": "along with the associated 95% exact Clopper-Pearson CI for the underlying probability of the event, will be presented."
+        },
+        {
+          "reference_id": "R008",
+          "field": "analysis_methods",
+          "requirement": "A participant will be counted only once per PT per reporting period.",
+          "quote": "A participant will be counted only once per PT per reporting period."
+        }
+      ]
+    },
+    {
+      "case_id": "RV546__16",
+      "study_id": "RV546",
+      "nct": "NCT04658667",
+      "entry_id": "16",
+      "title": "Number and Percentage of Participants Experiencing Solicited Reactogenicity Events with 95% Confidence Intervals, by Event and Vaccination Group",
+      "sap_url": "https://cdn.clinicaltrials.gov/large-docs/67/NCT04658667/SAP_001.pdf",
+      "sap_sha256": "2212bc226a0ac72f8f37b82d8d870781e223582eb678916e844356f8f9f5192b",
+      "agent_input": {
+        "body_pages": [
+          8,
+          26
+        ],
+        "title": "Number and Percentage of Participants Experiencing Solicited Reactogenicity Events with 95% Confidence Intervals, by Event and Vaccination Group"
+      },
+      "reference_source": {
+        "kind": "SAP appendix table shell (official shell in the public SAP)",
+        "boundary_page": 28,
+        "boundary_marker": "APPENDIX 1. TABLE SHELLS",
+        "reference_pages": [
+          41
+        ]
+      },
+      "reference": {
+        "elements": [
+          {
+            "reference_id": "S001",
+            "kind": "column",
+            "requirement": "Group column: Full IHV01/A244 (N=X)",
+            "page": 41,
+            "quote": "Full \nIHV01/A244 \n(N=X)"
+          },
+          {
+            "reference_id": "S002",
+            "kind": "column",
+            "requirement": "Group column: Fractional IHV01/A244 (N=X)",
+            "page": 41,
+            "quote": "Fractional \nIHV01/A244 \n(N=X)"
+          },
+          {
+            "reference_id": "S003",
+            "kind": "column",
+            "requirement": "Group column: Full IHV01/A244 + ALFQ (N=X)",
+            "page": 41,
+            "quote": "Full \nIHV01/A244 + \nALFQ \n(N=X)"
+          },
+          {
+            "reference_id": "S004",
+            "kind": "column",
+            "requirement": "Group column: Fractional IHV01/A244 + ALFQ (N=X)",
+            "page": 41,
+            "quote": "Fractional \nIHV01/A244 + \nALFQ \n(N=X)"
+          },
+          {
+            "reference_id": "S005",
+            "kind": "column",
+            "requirement": "Group column: Placebo (N=X)",
+            "page": 41,
+            "quote": "Placebo \n(N=X)"
+          },
+          {
+            "reference_id": "S006",
+            "kind": "column",
+            "requirement": "Total column: All Participants (N = X)",
+            "page": 41,
+            "quote": "All Participants \n(N = X)"
+          },
+          {
+            "reference_id": "S007",
+            "kind": "statistic",
+            "requirement": "Count n",
+            "page": 41,
+            "quote": "n"
+          },
+          {
+            "reference_id": "S008",
+            "kind": "statistic",
+            "requirement": "Percentage %",
+            "page": 41,
+            "quote": "%"
+          },
+          {
+            "reference_id": "S009",
+            "kind": "statistic",
+            "requirement": "Confidence Interval: 95% CI",
+            "page": 41,
+            "quote": "95% CI"
+          },
+          {
+            "reference_id": "S010",
+            "kind": "row",
+            "requirement": "Row header: Event",
+            "page": 41,
+            "quote": "Event"
+          },
+          {
+            "reference_id": "S011",
+            "kind": "row",
+            "requirement": "Category row: Any Reactogenicity",
+            "page": 41,
+            "quote": "Any \nReactogenicity"
+          },
+          {
+            "reference_id": "S012",
+            "kind": "row",
+            "requirement": "Category row: Any Systemic Reactogenicity",
+            "page": 41,
+            "quote": "Any Systemic \nReactogenicity"
+          },
+          {
+            "reference_id": "S013",
+            "kind": "row",
+            "requirement": "Category row placeholder: [Systemic Event 1]",
+            "page": 41,
+            "quote": "[Systemic Event 1]"
+          },
+          {
+            "reference_id": "S014",
+            "kind": "row",
+            "requirement": "Category row placeholder: [Systemic Event 2]",
+            "page": 41,
+            "quote": "[Systemic Event 2]"
+          },
+          {
+            "reference_id": "S015",
+            "kind": "row",
+            "requirement": "Category row: Any Local Reactogenicity",
+            "page": 41,
+            "quote": "Any Local \nReactogenicity"
+          },
+          {
+            "reference_id": "S016",
+            "kind": "row",
+            "requirement": "Category row placeholder: [Local Event 1]",
+            "page": 41,
+            "quote": "[Local Event 1]"
+          },
+          {
+            "reference_id": "S017",
+            "kind": "row",
+            "requirement": "Category row placeholder: [Local Event 2]",
+            "page": 41,
+            "quote": "[Local Event 2]"
+          },
+          {
+            "reference_id": "S018",
+            "kind": "population",
+            "requirement": "Safety Population defined in note",
+            "page": 41,
+            "quote": "Safety Population"
+          },
+          {
+            "reference_id": "S019",
+            "kind": "footnote",
+            "requirement": "Note explaining denominator N",
+            "page": 41,
+            "quote": "Note: N = Number of participants in the Safety Population"
+          }
+        ],
+        "acceptable_templates": [
+          "TBL_RESPONSE_RATE"
+        ],
+        "template_reason": "The table displays rates with 95% confidence intervals (n, %, 95% CI) for binary solicited reactogenicity event occurrences across treatment groups, fitting TBL_RESPONSE_RATE (rate n (%) with confidence interval).",
+        "boundary_reason": "Table 16 is fully contained on page 41, delimited by the title 'Table 16: Number and Percentage of Participants Experiencing Solicited Reactogenicity Events with 95% Confidence Intervals, by Event and Vaccination Group' and ending with the footnote note block before 'Tables with similar format:'.",
+        "page_images": [
+          "reference_pages/RV546__16__Reference_Page_41.png"
+        ]
+      },
+      "reference_status": "elicited by the Gemini judge (gemini-3.8-flash) from the shell page images (reference) and the full SAP body (supporting_evidence); every element carries a verbatim quote; exported from dev run 20261210T033044Z; not yet manually reviewed",
+      "supporting_evidence": [
+        {
+          "reference_id": "R001",
+          "field": "analysis_population",
+          "requirement": "Summaries and analysis of safety data will be presented for the Safety Population (defined as all participants who received the active vaccination or placebo, and for whom any post-dose data is available).",
+          "quote": "All summaries and analysis of safety data will be presented for the Safety Population."
+        },
+        {
+          "reference_id": "R002",
+          "field": "treatment_groups",
+          "requirement": "Participants will be grouped by vaccination regimen received, with placebo participants considered the fifth Vaccination Group (Group 1: Full IHV01/A244; Group 2: Fractional IHV01/A244; Group 3: Full IHV01/A244 + ALFQ; Group 4: Fractional IHV01/A244 + ALFQ; and placebo).",
+          "quote": "For analysis purposes, participants will be grouped by vaccination regimen received, so placebo participants will be considered the fifth Vaccination Group."
+        },
+        {
+          "reference_id": "R003",
+          "field": "column_requirements",
+          "requirement": "Summary tables will be structured with a column for each vaccination group in the order presented in the protocol and annotated with the total population size relevant to that table/vaccination group, including any missing observations.",
+          "quote": "All summary tables will be structured with a column for each vaccination group in the order presented in the protocol and will be annotated with the total population size relevant to that table/vaccination group, including any missing observations."
+        },
+        {
+          "reference_id": "R004",
+          "field": "endpoint",
+          "requirement": "Solicited local reactogenicity symptoms include erythema, induration, pain/tenderness, swelling, and limitation of leg movement; solicited systemic reactogenicity symptoms include fever, tiredness, chills, myalgia, arthralgia, headache, nausea, and rash.",
+          "quote": "symptoms of local (at the injection site) reactogenicity: erythema, induration, pain/tenderness, swelling and limitation of leg movement, and for symptoms of systemic reactogenicity: fever, tiredness, chills, myalgia, arthralgia, headache, nausea, and rash."
+        },
+        {
+          "reference_id": "R005",
+          "field": "timepoints",
+          "requirement": "The reactogenicity period evaluated is the first 7 days after vaccination (at any point during the reactogenicity period).",
+          "quote": "at any point during the reactogenicity period (first 7 days after vaccination)"
+        },
+        {
+          "reference_id": "R006",
+          "field": "statistics",
+          "requirement": "Report the number and percentage (or proportion) of participants experiencing each safety event.",
+          "quote": "the number and proportion of participants experiencing each safety event at any point during the reactogenicity period (first 7 days after vaccination)"
+        },
+        {
+          "reference_id": "R007",
+          "field": "statistics",
+          "requirement": "Percentages will be reported to the nearest whole number; values greater than zero but less than 1% will be presented as '<1'; values greater than 99% but less than 100% will be reported as '>99%'. Proportions, if presented, will be given to two decimal places (values greater than zero but less than 0.01 as '<0.01').",
+          "quote": "Proportions will be presented as two decimal places; values greater than zero but less than 0.01 will be presented as “<0.01”. Percentages will be reported to the nearest whole number; values greater than zero but less than 1% will be presented as “<1”; values greater than 99% but less than 100% will be reported as “>99%”."
+        },
+        {
+          "reference_id": "R008",
+          "field": "confidence_intervals",
+          "requirement": "Report the associated exact 95% Clopper-Pearson confidence interval for the underlying probability of the event.",
+          "quote": "associated 95% exact Clopper-Pearson CI for the underlying probability of the event"
+        },
+        {
+          "reference_id": "R009",
+          "field": "analysis_methods",
+          "requirement": "Calculated confidence intervals will be used to compare pairs of individual vaccination groups instead of formal hypothesis testing; when CIs for the same event in two groups do not overlap, this corresponds to a p-value of less than 0.05 for the analogous exact binomial test. Collapsed comparisons between collapsed groups (Groups 1+2 vs. Groups 3+4 and Groups 1+3 vs. Groups 2+4) will be evaluated via exact binomial tests (or Chi-squared tests if computational challenges arise).",
+          "quote": "The likelihood of reporting AEs, SAEs, and AESIs will be compared between collapsed groups (Groups 1+2 vs. Groups 3+4 to assess ALFQ safety, Groups 1+3 vs. Groups 2+4 to assess vaccine dose) via exact binomial tests. If computational challenges arise, Chi-squared tests may be used instead. Calculated confidence intervals will be used to compare pairs of individual vaccination groups, instead of formal hypothesis testing; when CIs for the same event in two groups do not overlap, this corresponds to a p-value of less than 0.05 for the analogous exact binomial test."
+        },
+        {
+          "reference_id": "R010",
+          "field": "missing_data",
+          "requirement": "No imputation will be performed for missing values, and the number of non-missing values in each group will be described.",
+          "quote": "No imputation will be performed for missing values. Outliers will not be excluded from the primary analyses but will be discussed in the analysis report. The number of non-missing values in each group will be described for all analyses."
+        },
+        {
+          "reference_id": "R011",
+          "field": "denominator",
+          "requirement": "The denominator for percentages will be based on the number of non-missing observations for an assessment or based on the number of participants in a population, described for each exhibit.",
+          "quote": "The denominator for the percentages may be based on the number of non-missing observations for an assessment or based on the number of participants in a population. This will be described for each exhibit."
+        }
+      ]
+    },
+    {
+      "case_id": "RESP30X-EBA__14.1.2",
+      "study_id": "RESP30X-EBA",
+      "nct": "NCT06041919",
+      "entry_id": "14.1.2",
+      "title": "Demographic Data",
+      "sap_url": "https://cdn.clinicaltrials.gov/large-docs/19/NCT06041919/SAP_001.pdf",
+      "sap_sha256": "a761ce97ee702acef9a457bb5b39c4d2a82eab5009885cec9f4f562a1887e93e",
+      "agent_input": {
+        "body_pages": [
+          1,
+          36
+        ],
+        "title": "Demographic Data"
+      },
+      "reference_source": {
+        "kind": "SAP appendix table shell (official shell in the public SAP)",
+        "boundary_page": 37,
+        "boundary_marker": "12.1 Table Shells",
+        "reference_pages": [
+          38,
+          39
+        ]
+      },
+      "reference": {
+        "elements": [
+          {
+            "reference_id": "S001",
+            "kind": "population",
+            "requirement": "Analysis population stated as Safety Population",
+            "page": 38,
+            "quote": "Safety Population"
+          },
+          {
+            "reference_id": "S002",
+            "kind": "row",
+            "requirement": "Categorical variable block for Gender with categories Male, Female, Total",
+            "page": 38,
+            "quote": "Gender\nMale\nFemale\nTotal"
+          },
+          {
+            "reference_id": "S003",
+            "kind": "row",
+            "requirement": "Categorical variable block for Race with categories Caucasian, Black, Coloured, Other, Total",
+            "page": 38,
+            "quote": "Race\nCaucasian\nBlack\nColoured\nOther\nTotal"
+          },
+          {
+            "reference_id": "S004",
+            "kind": "row",
+            "requirement": "Continuous variable block for Age (yr)",
+            "page": 39,
+            "quote": "Age (yr)"
+          },
+          {
+            "reference_id": "S005",
+            "kind": "row",
+            "requirement": "Continuous variable block for Weight (kg)",
+            "page": 39,
+            "quote": "Weight (kg)"
+          },
+          {
+            "reference_id": "S006",
+            "kind": "row",
+            "requirement": "Continuous variable block for Height (m)",
+            "page": 39,
+            "quote": "Height (m)"
+          },
+          {
+            "reference_id": "S007",
+            "kind": "row",
+            "requirement": "Continuous variable block for BMI (kg/m^2)",
+            "page": 39,
+            "quote": "BMI (kg/m^2)"
+          },
+          {
+            "reference_id": "S008",
+            "kind": "statistic",
+            "requirement": "Descriptive statistics for continuous parameters: n, Mean, SD, Median, Q1-Q3, Min-Max",
+            "page": 39,
+            "quote": "n\nMean\nSD\nMedian\nQ1-Q3\nMin- Max"
+          }
+        ],
+        "acceptable_templates": [
+          "TBL_VARIABLE_SUMMARY"
+        ],
+        "template_reason": "The table summarizes demographic variables at baseline across treatment groups and an overall column, presenting categorical variables (Gender, Race) as counts and percentages (n (%)) and continuous variables (Age, Weight, Height, BMI) as descriptive summary statistics (n, Mean, SD, Median, Q1-Q3, Min-Max). This fits TBL_VARIABLE_SUMMARY.",
+        "boundary_reason": "The complete target table spans pages 38 and 39 under the title 'Table 14.1.2: Demographic Data' with clearly defined table headers, categorical demographics on page 38, continuous demographics on page 39, and a closing bottom border.",
+        "page_images": [
+          "reference_pages/RESP30X-EBA__14.1.2__Reference_Page_38.png",
+          "reference_pages/RESP30X-EBA__14.1.2__Reference_Page_39.png"
+        ]
+      },
+      "reference_status": "elicited by the Gemini judge (gemini-3.8-flash) from the shell page images (reference) and the full SAP body (supporting_evidence); every element carries a verbatim quote; exported from dev run 20261210T033044Z; not yet manually reviewed",
+      "supporting_evidence": [
+        {
+          "reference_id": "R001",
+          "field": "analysis_population",
+          "requirement": "The demographic data analysis will be performed on the Safety Population (defined as all randomised participants who took at least one dose of study treatment).",
+          "quote": "Summary statistics will be calculated for age, race and gender, height, weight, and body mass index (BMI) for the Safety Population."
+        },
+        {
+          "reference_id": "R002",
+          "field": "treatment_groups",
+          "requirement": "Demographic data will be summarised by treatment and overall.",
+          "quote": "Demographic data will be summarised by treatment and overall."
+        },
+        {
+          "reference_id": "R003",
+          "field": "endpoint",
+          "requirement": "Demographic characteristics to be summarised include age, race, gender, height, weight, and body mass index (BMI).",
+          "quote": "Summary statistics will be calculated for age, race and gender, height, weight, and body mass index (BMI) for the Safety Population."
+        },
+        {
+          "reference_id": "R004",
+          "field": "statistics",
+          "requirement": "Summary statistics for continuous variables will include number (n), mean, standard deviations (SD), median, first quartile (Q1), third quartile (Q3), minimum (min), and maximum (max); skewed continuous variables will be expressed as median with inter-quartile range, and normal data as mean with SD.",
+          "quote": "Descriptive summaries will be presented using summary statistics (e.g. number (n), mean, standard deviations (SD), median, first quartile (Q1), third quartile (Q3), minimum (min), maximum (max)) for continuous variables or number and percentage n (%) for categorical/discrete variables. Continuous variables will be expressed as median with inter- quartile range for skewed data and mean with SD for normal data."
+        },
+        {
+          "reference_id": "R005",
+          "field": "statistics",
+          "requirement": "Categorical/discrete variables will be summarised using number and percentage n (%). Percentages will not be provided for a zero count, and 100% will be provided to zero decimal places.",
+          "quote": "number and percentage n (%) for categorical/discrete variables. Continuous variables will be expressed as median with inter- quartile range for skewed data and mean with SD for normal data. The percentages will not be provided for a zero count. The mean, median, SD, Q1, and Q3 will be presented to 1 more decimal place (dp) than the raw data, and min and max to the same number of dps as the raw data. Percentages will not be provided for a zero count and 100% will be provided to zero dps."
+        },
+        {
+          "reference_id": "R006",
+          "field": "statistics",
+          "requirement": "Decimal presentation rules: mean, median, SD, Q1, and Q3 will be presented to 1 more decimal place than the raw data; min and max will be presented to the same number of decimal places as the raw data.",
+          "quote": "The mean, median, SD, Q1, and Q3 will be presented to 1 more decimal place (dp) than the raw data, and min and max to the same number of dps as the raw data."
+        },
+        {
+          "reference_id": "R007",
+          "field": "missing_data",
+          "requirement": "No missing data will be replaced, and missing values will be shown in summaries as missing.",
+          "quote": "Handling of Dropouts or Missing Data: No missing data will be replaced, and it will be shown in any summaries as missing for all analyses."
+        },
+        {
+          "reference_id": "R008",
+          "field": "timepoints",
+          "requirement": "In the event of more than a single data point prior to the administration of trial medication, baseline is defined as the first of these observations.",
+          "quote": "In the event of more than a single data point (for a particular variable) prior to the administration of trial medication, “baseline” will be regarded as the first of these observations."
+        }
+      ]
+    },
+    {
+      "case_id": "RESP30X-EBA__14.1.3",
+      "study_id": "RESP30X-EBA",
+      "nct": "NCT06041919",
+      "entry_id": "14.1.3",
+      "title": "Medical History",
+      "sap_url": "https://cdn.clinicaltrials.gov/large-docs/19/NCT06041919/SAP_001.pdf",
+      "sap_sha256": "a761ce97ee702acef9a457bb5b39c4d2a82eab5009885cec9f4f562a1887e93e",
+      "agent_input": {
+        "body_pages": [
+          1,
+          36
+        ],
+        "title": "Medical History"
+      },
+      "reference_source": {
+        "kind": "SAP appendix table shell (official shell in the public SAP)",
+        "boundary_page": 37,
+        "boundary_marker": "12.1 Table Shells",
+        "reference_pages": [
+          40
+        ]
+      },
+      "reference": {
+        "elements": [
+          {
+            "reference_id": "S001",
+            "kind": "row",
+            "requirement": "Table title displaying table number and description",
+            "page": 40,
+            "quote": "Table 14.1.3: Medical History"
+          },
+          {
+            "reference_id": "S002",
+            "kind": "population",
+            "requirement": "Target population definition",
+            "page": 40,
+            "quote": "Safety Population"
+          },
+          {
+            "reference_id": "S003",
+            "kind": "column",
+            "requirement": "Treatment group column header 1",
+            "page": 40,
+            "quote": "RESP301tds"
+          },
+          {
+            "reference_id": "S004",
+            "kind": "column",
+            "requirement": "Treatment group column header 2",
+            "page": 40,
+            "quote": "RESP301qd"
+          },
+          {
+            "reference_id": "S005",
+            "kind": "column",
+            "requirement": "Treatment group column header 3",
+            "page": 40,
+            "quote": "RESP301bd"
+          },
+          {
+            "reference_id": "S006",
+            "kind": "column",
+            "requirement": "Treatment group column header 4",
+            "page": 40,
+            "quote": "RESP301tdsHR"
+          },
+          {
+            "reference_id": "S007",
+            "kind": "statistic",
+            "requirement": "Reported summary statistics indicator",
+            "page": 40,
+            "quote": "n (%)"
+          },
+          {
+            "reference_id": "S008",
+            "kind": "row",
+            "requirement": "Overall condition flag summary row",
+            "page": 40,
+            "quote": "Subjects With Any History"
+          },
+          {
+            "reference_id": "S009",
+            "kind": "row",
+            "requirement": "System Organ Class hierarchy category level row",
+            "page": 40,
+            "quote": "SOC1"
+          },
+          {
+            "reference_id": "S010",
+            "kind": "row",
+            "requirement": "Preferred term hierarchy row",
+            "page": 40,
+            "quote": "Preferred term 1"
+          },
+          {
+            "reference_id": "S011",
+            "kind": "row",
+            "requirement": "Instruction note for repeating SOC and PT rows",
+            "page": 40,
+            "quote": "< repeat for all SOC and Preferred Terms >"
+          }
+        ],
+        "acceptable_templates": [
+          "TBL_CODED_TERM_HIERARCHY"
+        ],
+        "template_reason": "The table presents subject counts and percentages, n (%), for dictionary-coded hierarchy terms (System Organ Class and Preferred Term) under an overall 'Subjects With Any History' row, organized across treatment columns and an 'All participants' column.",
+        "boundary_reason": "The entire shell for Table 14.1.3: Medical History is fully visible and self-contained on page 40.",
+        "page_images": [
+          "reference_pages/RESP30X-EBA__14.1.3__Reference_Page_40.png"
+        ]
+      },
+      "reference_status": "elicited by the Gemini judge (gemini-3.8-flash) from the shell page images (reference) and the full SAP body (supporting_evidence); every element carries a verbatim quote; exported from dev run 20261210T033044Z; not yet manually reviewed",
+      "supporting_evidence": [
+        {
+          "reference_id": "R001",
+          "field": "analysis_population",
+          "requirement": "The analysis will be conducted on the Safety Population.",
+          "quote": "The results of the medical history (refer to Adverse Events for an explanation regarding the coding of medical history), vital signs, safety laboratory values, and physical examination at baseline/screening will be tabulated by treatment for the Safety Population."
+        },
+        {
+          "reference_id": "R002",
+          "field": "treatment_groups",
+          "requirement": "Medical history results will be tabulated by treatment group.",
+          "quote": "The results of the medical history (refer to Adverse Events for an explanation regarding the coding of medical history), vital signs, safety laboratory values, and physical examination at baseline/screening will be tabulated by treatment for the Safety Population."
+        },
+        {
+          "reference_id": "R003",
+          "field": "timepoints",
+          "requirement": "Medical history evaluated at baseline/screening.",
+          "quote": "The results of the medical history (refer to Adverse Events for an explanation regarding the coding of medical history), vital signs, safety laboratory values, and physical examination at baseline/screening will be tabulated by treatment for the Safety Population."
+        },
+        {
+          "reference_id": "R004",
+          "field": "analysis_methods",
+          "requirement": "Medical history will be coded following the coding explanation provided for Adverse Events (using MedDRA).",
+          "quote": "The results of the medical history (refer to Adverse Events for an explanation regarding the coding of medical history), vital signs, safety laboratory values, and physical examination at baseline/screening will be tabulated by treatment for the Safety Population."
+        },
+        {
+          "reference_id": "R005",
+          "field": "row_requirements",
+          "requirement": "Events are coded using the Medical Dictionary for Regulatory Activities (MedDRA) and presented by Preferred Term within each MedDRA System Organ Class (SOC).",
+          "quote": "All adverse events will be coded using the Medical Dictionary for Regulatory Activities (MedDRA) and will be presented by Preferred Term within each MedDRA System Organ Class (SOC)."
+        },
+        {
+          "reference_id": "R006",
+          "field": "missing_data",
+          "requirement": "No missing data will be replaced; missing data will be shown in summaries as missing.",
+          "quote": "Handling of Dropouts or Missing Data: No missing data will be replaced, and it will be shown in any summaries as missing for all analyses."
+        },
+        {
+          "reference_id": "R007",
+          "field": "statistics",
+          "requirement": "Categorical/discrete variables will be summarized using count and percentage n (%). Percentages will not be provided for zero counts, and 100% will be displayed to 0 decimal places.",
+          "quote": "Descriptive summaries will be presented using summary statistics (e.g. number (n), mean, standard deviations (SD), median, first quartile (Q1), third quartile (Q3), minimum (min), maximum (max)) for continuous variables or number and percentage n (%) for categorical/discrete variables. Continuous variables will be expressed as median with inter- quartile range for skewed data and mean with SD for normal data. The percentages will not be provided for a zero count. The mean, median, SD, Q1, and Q3 will be presented to 1 more decimal place (dp) than the raw data, and min and max to the same number of dps as the raw data. Percentages will not be provided for a zero count and 100% will be provided to zero dps."
+        }
+      ]
+    },
+    {
+      "case_id": "RESP30X-EBA__14.3.2.1.2",
+      "study_id": "RESP30X-EBA",
+      "nct": "NCT06041919",
+      "entry_id": "14.3.2.1.2",
+      "title": "Clinical Safety Laboratory Tests – Haematology Change from Baseline over time",
+      "sap_url": "https://cdn.clinicaltrials.gov/large-docs/19/NCT06041919/SAP_001.pdf",
+      "sap_sha256": "a761ce97ee702acef9a457bb5b39c4d2a82eab5009885cec9f4f562a1887e93e",
+      "agent_input": {
+        "body_pages": [
+          1,
+          36
+        ],
+        "title": "Clinical Safety Laboratory Tests – Haematology Change from Baseline over time"
+      },
+      "reference_source": {
+        "kind": "SAP appendix table shell (official shell in the public SAP)",
+        "boundary_page": 37,
+        "boundary_marker": "12.1 Table Shells",
+        "reference_pages": [
+          51
+        ]
+      },
+      "reference": {
+        "elements": [
+          {
+            "reference_id": "S001",
+            "kind": "other",
+            "requirement": "Table title",
+            "page": 51,
+            "quote": "Table 14.3.2.1.2: Clinical Safety Laboratory Tests – Haematology Change from Baseline over time"
+          },
+          {
+            "reference_id": "S002",
+            "kind": "population",
+            "requirement": "Target population",
+            "page": 51,
+            "quote": "Safety Population"
+          },
+          {
+            "reference_id": "S003",
+            "kind": "column",
+            "requirement": "All participants column header",
+            "page": 51,
+            "quote": "All participants"
+          },
+          {
+            "reference_id": "S004",
+            "kind": "column",
+            "requirement": "Treatment group RESP301tds column header with n (%) subheader",
+            "page": 51,
+            "quote": "RESP301tds \nn (%)"
+          },
+          {
+            "reference_id": "S005",
+            "kind": "column",
+            "requirement": "Treatment group RESP301qd column header with n (%) subheader",
+            "page": 51,
+            "quote": "RESP301qd \nn (%)"
+          },
+          {
+            "reference_id": "S006",
+            "kind": "column",
+            "requirement": "Treatment group RESP301bd column header with n (%) subheader",
+            "page": 51,
+            "quote": "RESP301bd \nn (%)"
+          },
+          {
+            "reference_id": "S007",
+            "kind": "column",
+            "requirement": "Treatment group RESP301tdsHR column header with n (%) subheader",
+            "page": 51,
+            "quote": "RESP301tdsHR \nn (%)"
+          },
+          {
+            "reference_id": "S008",
+            "kind": "row",
+            "requirement": "Parameter row header",
+            "page": 51,
+            "quote": "Basophils (%)"
+          },
+          {
+            "reference_id": "S009",
+            "kind": "row",
+            "requirement": "Timepoint row header",
+            "page": 51,
+            "quote": "Day 1"
+          },
+          {
+            "reference_id": "S010",
+            "kind": "statistic",
+            "requirement": "Sample size statistic row",
+            "page": 51,
+            "quote": "n"
+          },
+          {
+            "reference_id": "S011",
+            "kind": "statistic",
+            "requirement": "Mean statistic row",
+            "page": 51,
+            "quote": "Mean"
+          },
+          {
+            "reference_id": "S012",
+            "kind": "statistic",
+            "requirement": "Standard Deviation statistic row",
+            "page": 51,
+            "quote": "SD"
+          },
+          {
+            "reference_id": "S013",
+            "kind": "statistic",
+            "requirement": "Median statistic row",
+            "page": 51,
+            "quote": "Median"
+          },
+          {
+            "reference_id": "S014",
+            "kind": "statistic",
+            "requirement": "First and third quartiles statistic row",
+            "page": 51,
+            "quote": "Q1-Q3"
+          },
+          {
+            "reference_id": "S015",
+            "kind": "statistic",
+            "requirement": "Minimum and maximum statistic row",
+            "page": 51,
+            "quote": "Min- Max"
+          },
+          {
+            "reference_id": "S016",
+            "kind": "other",
+            "requirement": "Parameter repetition instruction",
+            "page": 51,
+            "quote": "< repeat for all parameters >"
+          }
+        ],
+        "acceptable_templates": [
+          "TBL_PARAMETER_BY_VISIT"
+        ],
+        "template_reason": "The table presents descriptive summary statistics for continuous laboratory parameters (e.g., Basophils (%)) repeated across timepoints/visits (e.g., Day 1) across treatment groups and an overall column.",
+        "boundary_reason": "The full table shell 14.3.2.1.2 is contained on page 51, marked by the title and table borders.",
+        "page_images": [
+          "reference_pages/RESP30X-EBA__14.3.2.1.2__Reference_Page_51.png"
+        ]
+      },
+      "reference_status": "elicited by the Gemini judge (gemini-3.8-flash) from the shell page images (reference) and the full SAP body (supporting_evidence); every element carries a verbatim quote; exported from dev run 20261210T033044Z; not yet manually reviewed",
+      "supporting_evidence": [
+        {
+          "reference_id": "R001",
+          "field": "analysis_population",
+          "requirement": "Summaries will be presented for the Safety Population (all randomised participants who took at least one dose of study treatment).",
+          "quote": "The Safety analysis population will consist of all randomised participants who took at least one dose of study treatment."
+        },
+        {
+          "reference_id": "R002",
+          "field": "endpoint",
+          "requirement": "Safety laboratory haematology parameters change from baseline.",
+          "quote": "The recorded values and the change from baseline will be summarized by treatment and time of collection."
+        },
+        {
+          "reference_id": "R003",
+          "field": "treatment_groups",
+          "requirement": "Summaries are presented by treatment group.",
+          "quote": "The recorded values and the change from baseline will be summarized by treatment and time of collection."
+        },
+        {
+          "reference_id": "R004",
+          "field": "timepoints",
+          "requirement": "Summaries are evaluated and reported by time of collection over the course of the study.",
+          "quote": "The recorded values and the change from baseline will be summarized by treatment and time of collection."
+        },
+        {
+          "reference_id": "R005",
+          "field": "timepoints",
+          "requirement": "Baseline is defined as the first observation in the event of more than a single data point prior to trial medication administration.",
+          "quote": "In the event of more than a single data point (for a particular variable) prior to the administration of trial medication, “baseline” will be regarded as the first of these observations."
+        },
+        {
+          "reference_id": "R006",
+          "field": "statistics",
+          "requirement": "Descriptive summary statistics for continuous variables will include number (n), mean, SD, median, Q1, Q3, minimum, and maximum, expressed as median with inter-quartile range for skewed data and mean with SD for normal data.",
+          "quote": "Descriptive summaries will be presented using summary statistics (e.g. number (n), mean, standard deviations (SD), median, first quartile (Q1), third quartile (Q3), minimum (min), maximum (max)) for continuous variables or number and percentage n (%) for categorical/discrete variables. Continuous variables will be expressed as median with inter- quartile range for skewed data and mean with SD for normal data."
+        },
+        {
+          "reference_id": "R007",
+          "field": "missing_data",
+          "requirement": "No missing data will be replaced, and missing data will be presented as missing in all summaries.",
+          "quote": "Handling of Dropouts or Missing Data: No missing data will be replaced, and it will be shown in any summaries as missing for all analyses."
+        }
+      ]
+    },
+    {
+      "case_id": "B3461058__15.1.1",
+      "study_id": "B3461058",
+      "nct": "NCT03842163",
+      "entry_id": "15.1.1",
+      "title": "Number and Percentage of Patients in Each Analysis Set",
+      "sap_url": "https://cdn.clinicaltrials.gov/large-docs/63/NCT03842163/SAP_001.pdf",
+      "sap_sha256": "ea04be230aa6d79e40bbc2cef6a1048b7915ae8e9f5d3077cf8177959be11a6e",
+      "agent_input": {
+        "body_pages": [
+          1,
+          17
+        ],
+        "title": "Number and Percentage of Patients in Each Analysis Set"
+      },
+      "reference_source": {
+        "kind": "SAP appendix table shell (official shell in the public SAP)",
+        "boundary_page": 18,
+        "boundary_marker": "LIST OF TABLES AND TABLE SHELLS",
+        "reference_pages": [
+          18
+        ]
+      },
+      "reference": {
+        "elements": [
+          {
+            "reference_id": "S001",
+            "kind": "row",
+            "requirement": "Stub header for analysis set categories",
+            "page": 18,
+            "quote": "Analysis \nSet"
+          },
+          {
+            "reference_id": "S002",
+            "kind": "column",
+            "requirement": "Grade 0 column with sample size N",
+            "page": 18,
+            "quote": "Grade 0\n(N=XX)"
+          },
+          {
+            "reference_id": "S003",
+            "kind": "column",
+            "requirement": "Grade 1 column with sample size N",
+            "page": 18,
+            "quote": "Grade 1\n(N=XX)"
+          },
+          {
+            "reference_id": "S004",
+            "kind": "column",
+            "requirement": "Grade 2 column with sample size N",
+            "page": 18,
+            "quote": "Grade 2\n(N=XX)"
+          },
+          {
+            "reference_id": "S005",
+            "kind": "column",
+            "requirement": "Grade 3 column with sample size N",
+            "page": 18,
+            "quote": "Grade 3\n(N=XX)"
+          },
+          {
+            "reference_id": "S006",
+            "kind": "column",
+            "requirement": "Unknown grade column with sample size N",
+            "page": 18,
+            "quote": "Unknown grade\n(N=XX)"
+          },
+          {
+            "reference_id": "S007",
+            "kind": "column",
+            "requirement": "Total column with sample size N",
+            "page": 18,
+            "quote": "Total\n(N=XX)"
+          },
+          {
+            "reference_id": "S008",
+            "kind": "row",
+            "requirement": "Selected row category with No and Yes subrows",
+            "page": 18,
+            "quote": "Selected\nNo\nxx (xx.x%)\nYes\nxx (xx.x%)"
+          },
+          {
+            "reference_id": "S009",
+            "kind": "row",
+            "requirement": "FAS1 row category with No and Yes subrows",
+            "page": 18,
+            "quote": "FAS1\nNo\nxx (xx.x%) xx (xx.x%) xx (xx.x%) xx (xx.x%)\nxx (xx.x%)\nxx (xx.x%)\nYes xx (xx.x%) xx (xx.x%) xx (xx.x%) xx (xx.x%)\nxx (xx.x%)\nxx (xx.x%)"
+          },
+          {
+            "reference_id": "S010",
+            "kind": "row",
+            "requirement": "FAS2 row category with No and Yes subrows",
+            "page": 18,
+            "quote": "FAS2\nNo\nxx (xx.x%) xx (xx.x%) xx (xx.x%)\nxx (xx.x%)\nxx (xx.x%)\nYes\nxx (xx.x%) xx (xx.x%) xx (xx.x%)\nxx (xx.x%)\nxx (xx.x%)"
+          },
+          {
+            "reference_id": "S011",
+            "kind": "row",
+            "requirement": "FAS3 row category with No and Yes subrows",
+            "page": 18,
+            "quote": "FAS3\nNo\nxx (xx.x%) xx (xx.x%) xx (xx.x%)\nxx (xx.x%)\nxx (xx.x%)\nYes\nxx (xx.x%) xx (xx.x%) xx (xx.x%)\nxx (xx.x%)\nxx (xx.x%)"
+          },
+          {
+            "reference_id": "S012",
+            "kind": "row",
+            "requirement": "FAS4 row category with No and Yes subrows",
+            "page": 18,
+            "quote": "FAS4\nNo\nxx (xx.x%) xx (xx.x%) xx (xx.x%)\nxx (xx.x%)\nxx (xx.x%)\nYes\nxx (xx.x%) xx (xx.x%) xx (xx.x%)\nxx (xx.x%)\nxx (xx.x%)"
+          },
+          {
+            "reference_id": "S013",
+            "kind": "row",
+            "requirement": "Safety Set row category with No and Yes subrows",
+            "page": 18,
+            "quote": "Safety Set No\nxx (xx.x%) xx (xx.x%) xx (xx.x%) xx (xx.x%)\nxx (xx.x%)\nxx (xx.x%)\nYes xx (xx.x%) xx (xx.x%) xx (xx.x%) xx (xx.x%)\nxx (xx.x%)\nxx (xx.x%)"
+          },
+          {
+            "reference_id": "S014",
+            "kind": "statistic",
+            "requirement": "Count and percentage format",
+            "page": 18,
+            "quote": "xx (xx.x%)"
+          }
+        ],
+        "acceptable_templates": [
+          "TBL_CRITERION_COUNTS"
+        ],
+        "template_reason": "The table summarizes subject counts and percentages meeting predefined analysis-set criteria (Selected, FAS1, FAS2, FAS3, FAS4, Safety Set) with Yes/No status broken down across Grade cohorts and Total.",
+        "boundary_reason": "The entire table shell for Table 15.1.1 is fully visible within the clip on page 18, bounded between the table title and the bottom horizontal rule.",
+        "page_images": [
+          "reference_pages/B3461058__15.1.1__Reference_Page_18.png"
+        ]
+      },
+      "reference_status": "elicited by the Gemini judge (gemini-3.8-flash) from the shell page images (reference) and the full SAP body (supporting_evidence); every element carries a verbatim quote; exported from dev run 20261210T033044Z; not yet manually reviewed",
+      "supporting_evidence": [
+        {
+          "reference_id": "R001",
+          "field": "statistics",
+          "requirement": "Report the number and percentage of patients for each analysis set",
+          "quote": "Number and Percentage of Patients in Each Analysis Set"
+        },
+        {
+          "reference_id": "R002",
+          "field": "row_requirements",
+          "requirement": "Report categories for each analysis set including Full Analysis Set 1 (FAS1), Full Analysis Set 2 (FAS2), Full Analysis Set 3 (FAS3 with FAS 3.1 and FAS 3.2), and Safety Analysis Set (SAF)",
+          "quote": "5 ANALYSIS SETS/POPULATIONS 5.1 FULL ANALYSIS SET Full Analysis Set 1 – Primary population Full Analysis Set 1 (FAS1) includes all patients who meet eligibility (inclusion/exclusion) criteria and with a radionuclide bone scintigraphy and/or SPECT performed with 99mTc-DPD/99mTc-PYP/99mTc-HMDP. Full Analysis Set 2 – All FAS1 patients with positive scintigraphy (grade 1, 2 or 3) Full Analysis Set 2 (FAS2) is a subset of FAS1 patients with grading of cardiac retention equal to grade 1, grade 2 or grade 3."
+        },
+        {
+          "reference_id": "R003",
+          "field": "missing_data",
+          "requirement": "Missing data will not be imputed",
+          "quote": "Missing data will not be imputed."
+        }
+      ]
+    },
+    {
+      "case_id": "B3461058__15.1.2-FAS1-2",
+      "study_id": "B3461058",
+      "nct": "NCT03842163",
+      "entry_id": "15.1.2-FAS1-2",
+      "title": "Demography and Baseline Characteristics – FAS1, 2",
+      "sap_url": "https://cdn.clinicaltrials.gov/large-docs/63/NCT03842163/SAP_001.pdf",
+      "sap_sha256": "ea04be230aa6d79e40bbc2cef6a1048b7915ae8e9f5d3077cf8177959be11a6e",
+      "agent_input": {
+        "body_pages": [
+          1,
+          17
+        ],
+        "title": "Demography and Baseline Characteristics – FAS1, 2"
+      },
+      "reference_source": {
+        "kind": "SAP appendix table shell (official shell in the public SAP)",
+        "boundary_page": 18,
+        "boundary_marker": "LIST OF TABLES AND TABLE SHELLS",
+        "reference_pages": [
+          18,
+          19
+        ]
+      },
+      "reference": {
+        "elements": [
+          {
+            "reference_id": "S001",
+            "kind": "population",
+            "requirement": "Target population FAS1, 2",
+            "page": 18,
+            "quote": "Table 15.1.2 Demography and Baseline Characteristics – FAS1, 2"
+          },
+          {
+            "reference_id": "S002",
+            "kind": "column",
+            "requirement": "Grade 0 column",
+            "page": 18,
+            "quote": "Grade 0"
+          },
+          {
+            "reference_id": "S003",
+            "kind": "column",
+            "requirement": "FAS 2 super-header spanning Grade 1, Grade 2, Grade 3, Grade 1 or 2 or 3",
+            "page": 18,
+            "quote": "FAS 2"
+          },
+          {
+            "reference_id": "S004",
+            "kind": "column",
+            "requirement": "Grade 1 sub-column",
+            "page": 18,
+            "quote": "Grade 1"
+          },
+          {
+            "reference_id": "S005",
+            "kind": "column",
+            "requirement": "Grade 2 sub-column",
+            "page": 18,
+            "quote": "Grade 2"
+          },
+          {
+            "reference_id": "S006",
+            "kind": "column",
+            "requirement": "Grade 3 sub-column",
+            "page": 18,
+            "quote": "Grade 3"
+          },
+          {
+            "reference_id": "S007",
+            "kind": "column",
+            "requirement": "Grade 1 or 2 or 3 sub-column",
+            "page": 18,
+            "quote": "Grade 1 or 2 \nor 3"
+          },
+          {
+            "reference_id": "S008",
+            "kind": "column",
+            "requirement": "Total (FAS 1) column",
+            "page": 18,
+            "quote": "Total (FAS 1)"
+          },
+          {
+            "reference_id": "S009",
+            "kind": "row",
+            "requirement": "Age (years) continuous summary block",
+            "page": 18,
+            "quote": "Age (years)"
+          },
+          {
+            "reference_id": "S010",
+            "kind": "statistic",
+            "requirement": "Continuous summary statistics",
+            "page": 18,
+            "quote": "Mean ± SD"
+          },
+          {
+            "reference_id": "S011",
+            "kind": "statistic",
+            "requirement": "Continuous quartiles statistic",
+            "page": 18,
+            "quote": "Q1 ; Q3"
+          },
+          {
+            "reference_id": "S012",
+            "kind": "statistic",
+            "requirement": "Continuous range statistic",
+            "page": 18,
+            "quote": "Min. ; Max."
+          },
+          {
+            "reference_id": "S013",
+            "kind": "statistic",
+            "requirement": "Missing count",
+            "page": 18,
+            "quote": "Missing"
+          },
+          {
+            "reference_id": "S014",
+            "kind": "row",
+            "requirement": "Age (in class) categorical summary block",
+            "page": 18,
+            "quote": "Age (in class)"
+          },
+          {
+            "reference_id": "S015",
+            "kind": "row",
+            "requirement": "Gender categorical summary block",
+            "page": 19,
+            "quote": "Gender"
+          },
+          {
+            "reference_id": "S016",
+            "kind": "row",
+            "requirement": "Weight (kg) continuous summary block",
+            "page": 19,
+            "quote": "Weight (kg)"
+          },
+          {
+            "reference_id": "S017",
+            "kind": "row",
+            "requirement": "BMI (kg/m²) continuous summary block",
+            "page": 19,
+            "quote": "BMI (kg/m²)"
+          }
+        ],
+        "acceptable_templates": [
+          "TBL_VARIABLE_SUMMARY"
+        ],
+        "template_reason": "The output presents baseline demographic and characteristics variables (Age, Gender, Weight, BMI) summarised across cohorts/grades using descriptive statistics (N, Mean ± SD, Median, Q1 ; Q3, Min. ; Max., Missing) for continuous measures and counts/percentages for categorical categories.",
+        "boundary_reason": "Table 15.1.2 Demography and Baseline Characteristics – FAS1, 2 starts on page 18 at title 'Table 15.1.2 Demography and Baseline Characteristics – FAS1, 2' and continues on page 19 until an ellipsis ('…') indicating a break before the start of a separate table titled 'Table 15.1.2 Demography and Baseline Characteristics – FAS 2&3'.",
+        "page_images": [
+          "reference_pages/B3461058__15.1.2-FAS1-2__Reference_Page_18.png",
+          "reference_pages/B3461058__15.1.2-FAS1-2__Reference_Page_19.png"
+        ]
+      },
+      "reference_status": "elicited by the Gemini judge (gemini-3.8-flash) from the shell page images (reference) and the full SAP body (supporting_evidence); every element carries a verbatim quote; exported from dev run 20261210T033044Z; not yet manually reviewed",
+      "supporting_evidence": [
+        {
+          "reference_id": "R001",
+          "field": "analysis_population",
+          "requirement": "Full Analysis Set 1 (FAS1) and Full Analysis Set 2 (FAS2)",
+          "quote": "FAS1, 2"
+        },
+        {
+          "reference_id": "R002",
+          "field": "analysis_population",
+          "requirement": "FAS1 comprises all patients meeting eligibility (inclusion/exclusion) criteria who had a radionuclide bone scintigraphy and/or SPECT performed with 99mTc-DPD/99mTc-PYP/99mTc-HMDP.",
+          "quote": "Full Analysis Set 1 (FAS1) includes all patients who meet eligibility (inclusion/exclusion) criteria and with a radionuclide bone scintigraphy and/or SPECT performed with 99mTc-DPD/99mTc-PYP/99mTc-HMDP."
+        },
+        {
+          "reference_id": "R003",
+          "field": "analysis_population",
+          "requirement": "FAS2 is a subset of FAS1 patients with grading of cardiac retention equal to grade 1, grade 2 or grade 3.",
+          "quote": "Full Analysis Set 2 (FAS2) is a subset of FAS1 patients with grading of cardiac retention equal to grade 1, grade 2 or grade 3."
+        },
+        {
+          "reference_id": "R004",
+          "field": "endpoint",
+          "requirement": "Demography and baseline characteristics",
+          "quote": "Demography and Baseline Characteristics"
+        },
+        {
+          "reference_id": "R005",
+          "field": "missing_data",
+          "requirement": "Missing data will not be imputed.",
+          "quote": "Missing data will not be imputed."
+        },
+        {
+          "reference_id": "R006",
+          "field": "statistics",
+          "requirement": "For quantitative variables, summarize number of filled and missing data, mean, standard deviation, median, 1st and 3rd quartiles, minimum, and maximum.",
+          "quote": "Quantitative variables will be described using number of filled and missing data, mean, standard deviation, median, 1st and 3rd quartiles, minimum and maximum."
+        },
+        {
+          "reference_id": "R007",
+          "field": "confidence_intervals",
+          "requirement": "The 95% CI of the mean will be provided for quantitative variables assuming a normal distribution.",
+          "quote": "The 95%CI of the mean will also be provided, assuming a normal distribution."
+        },
+        {
+          "reference_id": "R008",
+          "field": "statistics",
+          "requirement": "In case of departure from normality for quantitative variables, results will be interpreted based on median and IQR.",
+          "quote": "In case of departure from normality, results will be interpreted based on median and Interquartile Range (IQR)."
+        },
+        {
+          "reference_id": "R009",
+          "field": "statistics",
+          "requirement": "For qualitative variables, summarize number of filled and missing data, and for each modality, frequency and percentage.",
+          "quote": "Qualitative variables will be described using number of filled and missing data and, for each modality, the frequency and percentage (referring to filled data)."
+        },
+        {
+          "reference_id": "R010",
+          "field": "denominator",
+          "requirement": "Percentages for qualitative variables refer to filled data.",
+          "quote": "frequency and percentage (referring to filled data)."
+        },
+        {
+          "reference_id": "R011",
+          "field": "confidence_intervals",
+          "requirement": "A 95% confidence interval will be associated to binomial proportions using the Wilson score method.",
+          "quote": "A 95% confidence interval (CI) will be associated to binomial proportions using the Wilson score method."
+        }
+      ]
+    },
+    {
+      "case_id": "B3461058__15.2.1",
+      "study_id": "B3461058",
+      "nct": "NCT03842163",
+      "entry_id": "15.2.1",
+      "title": "Prevalence of Patients with Cardiac Fixation at the Radionuclide Bone Scintigraphy and / or SPECT Performed – FAS1",
+      "sap_url": "https://cdn.clinicaltrials.gov/large-docs/63/NCT03842163/SAP_001.pdf",
+      "sap_sha256": "ea04be230aa6d79e40bbc2cef6a1048b7915ae8e9f5d3077cf8177959be11a6e",
+      "agent_input": {
+        "body_pages": [
+          1,
+          17
+        ],
+        "title": "Prevalence of Patients with Cardiac Fixation at the Radionuclide Bone Scintigraphy and / or SPECT Performed – FAS1"
+      },
+      "reference_source": {
+        "kind": "SAP appendix table shell (official shell in the public SAP)",
+        "boundary_page": 18,
+        "boundary_marker": "LIST OF TABLES AND TABLE SHELLS",
+        "reference_pages": [
+          20
+        ]
+      },
+      "reference": {
+        "elements": [
+          {
+            "reference_id": "S001",
+            "kind": "population",
+            "requirement": "Target population FAS1 specified in title",
+            "page": 20,
+            "quote": "FAS1"
+          },
+          {
+            "reference_id": "S002",
+            "kind": "column",
+            "requirement": "Total column with N header",
+            "page": 20,
+            "quote": "Total\n(N=XX)"
+          },
+          {
+            "reference_id": "S003",
+            "kind": "column",
+            "requirement": "Variable header column",
+            "page": 20,
+            "quote": "Variable(s)"
+          },
+          {
+            "reference_id": "S004",
+            "kind": "row",
+            "requirement": "Primary endpoint row label",
+            "page": 20,
+            "quote": "Prevalence of patients with cardiac fixation at the radionuclide bone scintigraphy and \n/or SPECT performed"
+          },
+          {
+            "reference_id": "S005",
+            "kind": "row",
+            "requirement": "Confidence interval row label",
+            "page": 20,
+            "quote": "IC95%"
+          },
+          {
+            "reference_id": "S006",
+            "kind": "statistic",
+            "requirement": "Subject count and percentage",
+            "page": 20,
+            "quote": "xx (xx.x%)"
+          },
+          {
+            "reference_id": "S007",
+            "kind": "statistic",
+            "requirement": "95% confidence interval bounds",
+            "page": 20,
+            "quote": "[xx.x% - xx.x%]"
+          }
+        ],
+        "acceptable_templates": [
+          "TBL_RESPONSE_RATE"
+        ],
+        "template_reason": "The table summarizes a single binary prevalence endpoint displaying subject count, percentage (rate), and a 95% confidence interval ('IC95%') in a single Total column, matching TBL_RESPONSE_RATE.",
+        "boundary_reason": "The table is clearly identified on page 20 under the title header 'Table 15.2.1 Prevalence of Patients with Cardiac Fixation at the Radionuclide Bone Scintigraphy and / or SPECT Performed – FAS1' and ends prior to the subsequent title 'Table 15.2.2 Factors Associated to Positive Scintigraphy (Logistic Regression Model) – FAS1'.",
+        "page_images": [
+          "reference_pages/B3461058__15.2.1__Reference_Page_20.png"
+        ]
+      },
+      "reference_status": "elicited by the Gemini judge (gemini-3.8-flash) from the shell page images (reference) and the full SAP body (supporting_evidence); every element carries a verbatim quote; exported from dev run 20261210T033044Z; not yet manually reviewed",
+      "supporting_evidence": [
+        {
+          "reference_id": "R001",
+          "field": "analysis_population",
+          "requirement": "The analysis must be conducted on Full Analysis Set 1 (FAS1), defined as all patients who meet eligibility (inclusion/exclusion) criteria and have a radionuclide bone scintigraphy and/or SPECT performed with 99mTc-DPD/99mTc-PYP/99mTc-HMDP.",
+          "quote": "Full Analysis Set 1 (FAS1) includes all patients who meet eligibility (inclusion/exclusion) criteria and with a radionuclide bone scintigraphy and/or SPECT performed with 99mTc-DPD/99mTc-PYP/99mTc-HMDP."
+        },
+        {
+          "reference_id": "R002",
+          "field": "endpoint",
+          "requirement": "Prevalence of patients with cardiac fixation at the radionuclide bone scintigraphy and/or SPECT performed with 99mTc-DPD or 99mTc-PYP or 99mTc-HMDP, where cardiac fixation is defined as cardiac retention of grade 1, grade 2, or grade 3, and without cardiac fixation is defined as grade 0.",
+          "quote": "Patients with cardiac fixation at the radionuclide bone scintigraphy and/or SPECT performed with 99mTc-DPD or 99mTc-PYP or 99mTc-HMDP will be defined as patients with a cardiac retention of grade 1, grade 2 or grade 3. Patients without cardiac fixation at the radionuclide bone scintigraphy performed and/or SPECT with 99mTc-DPD or 99mTc-PYP or 99mTc-HMDP will be defined as patients with a cardiac retention of grade 0."
+        },
+        {
+          "reference_id": "R003",
+          "field": "statistics",
+          "requirement": "Provide the count (frequency) and percentage/prevalence along with the number of filled and missing data.",
+          "quote": "Qualitative variables will be described using number of filled and missing data and, for each modality, the frequency and percentage (referring to filled data)."
+        },
+        {
+          "reference_id": "R004",
+          "field": "confidence_intervals",
+          "requirement": "Report a 95% confidence interval for the percentage/prevalence calculated using the Wilson score method for binomial proportions.",
+          "quote": "A 95% confidence interval (CI) will be associated to binomial proportions using the Wilson score method."
+        },
+        {
+          "reference_id": "R005",
+          "field": "denominator",
+          "requirement": "Percentages must refer to filled data.",
+          "quote": "Qualitative variables will be described using number of filled and missing data and, for each modality, the frequency and percentage (referring to filled data)."
+        },
+        {
+          "reference_id": "R006",
+          "field": "missing_data",
+          "requirement": "Missing data will not be imputed.",
+          "quote": "Missing data will not be imputed."
+        }
+      ]
+    }
+  ],
+  "reference_note": "reference.elements: atomic shell requirements (title, columns, rows, statistics, population, footnotes) with page and verbatim quote, read from reference_pages/*.png. supporting_evidence: requirements the SAP body states for this table, with verbatim body quotes. Both were produced by the evaluation judge, which never sees the agent's output."
+}

@@ -1,0 +1,21 @@
+{
+  "fingerprint": "cdef5831a1a249096acb3c9023f70688e12234c490da3fdb87da3bef621b700c",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 5221,
+    "candidatesTokenCount": 725,
+    "totalTokenCount": 5946,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 5221
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"claim_id\": 0,\n      \"status\": \"supported\",\n      \"reason\": \"The quote defines cardiac fixation at radionuclide bone scintigraphy and/or SPECT as cardiac retention of grade 1, 2, or 3, matching part of R002.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 1,\n      \"status\": \"supported\",\n      \"reason\": \"The quote confirms patients without cardiac fixation are defined as grade 0, matching the definition component in R002.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 2,\n      \"status\": \"supported\",\n      \"reason\": \"The source explicitly states that the primary endpoint is evaluated in FAS1.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 3,\n      \"status\": \"supported\",\n      \"reason\": \"Fully specifies FAS1 definition matching R001 completely.\",\n      \"matched_reference_ids\": [\"R001\"]\n    },\n    {\n      \"claim_id\": 4,\n      \"status\": \"supported\",\n      \"reason\": \"Accurately extracted from SAP for the analysis of objectives, partially covering R003/R004.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 5,\n      \"status\": \"supported\",\n      \"reason\": \"Explicitly stated that a 95% CI will be assessed.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 6,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by the quote regarding reporting overall and by subgroups.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 7,\n      \"status\": \"supported\",\n      \"reason\": \"Supported by the source context under sensitivity analyses.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 8,\n      \"status\": \"supported\",\n      \"reason\": \"Supported by the text describing sensitivity analysis timepoints/cohorts.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 9,\n      \"status\": \"contradicted\",\n      \"reason\": \"The claim applies 'No statistical test will be performed' to the target table, but the source explicitly states this restriction under 'Safety analyses' only.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 10,\n      \"status\": \"supported\",\n      \"reason\": \"Directly quotes section 4.2 stating the analysis will be mainly descriptive.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 11,\n      \"status\": \"supported\",\n      \"reason\": \"Directly quotes section 4.2 stating all statistical tests will be exploratory in nature.\",\n      \"matched_reference_ids\": []\n    }\n  ]\n}",
+  "seconds": 6.222
+}

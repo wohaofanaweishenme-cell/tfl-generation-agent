@@ -1,0 +1,25 @@
+{
+  "fingerprint": "911f05a86c102507f75466b15d04674ddcf2832e2d0a1e0e09ef9e1fa58c7655",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 10766,
+    "candidatesTokenCount": 918,
+    "totalTokenCount": 11684,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 9674
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1092
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"target_identified\": true,\n  \"isolated\": true,\n  \"boundary_reason\": \"The full table shell 14.3.2.1.2 is contained on page 51, marked by the title and table borders.\",\n  \"acceptable_templates\": [\"TBL_PARAMETER_BY_VISIT\"],\n  \"template_reason\": \"The table presents descriptive summary statistics for continuous laboratory parameters (e.g., Basophils (%)) repeated across timepoints/visits (e.g., Day 1) across treatment groups and an overall column.\",\n  \"elements\": [\n    {\n      \"kind\": \"other\",\n      \"requirement\": \"Table title\",\n      \"page\": 51,\n      \"quote\": \"Table 14.3.2.1.2: Clinical Safety Laboratory Tests – Haematology Change from Baseline over time\"\n    },\n    {\n      \"kind\": \"population\",\n      \"requirement\": \"Target population\",\n      \"page\": 51,\n      \"quote\": \"Safety Population\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"All participants column header\",\n      \"page\": 51,\n      \"quote\": \"All participants\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group RESP301tds column header with n (%) subheader\",\n      \"page\": 51,\n      \"quote\": \"RESP301tds \\nn (%)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group RESP301qd column header with n (%) subheader\",\n      \"page\": 51,\n      \"quote\": \"RESP301qd \\nn (%)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group RESP301bd column header with n (%) subheader\",\n      \"page\": 51,\n      \"quote\": \"RESP301bd \\nn (%)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group RESP301tdsHR column header with n (%) subheader\",\n      \"page\": 51,\n      \"quote\": \"RESP301tdsHR \\nn (%)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Parameter row header\",\n      \"page\": 51,\n      \"quote\": \"Basophils (%)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Timepoint row header\",\n      \"page\": 51,\n      \"quote\": \"Day 1\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Sample size statistic row\",\n      \"page\": 51,\n      \"quote\": \"n\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Mean statistic row\",\n      \"page\": 51,\n      \"quote\": \"Mean\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Standard Deviation statistic row\",\n      \"page\": 51,\n      \"quote\": \"SD\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Median statistic row\",\n      \"page\": 51,\n      \"quote\": \"Median\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"First and third quartiles statistic row\",\n      \"page\": 51,\n      \"quote\": \"Q1-Q3\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Minimum and maximum statistic row\",\n      \"page\": 51,\n      \"quote\": \"Min- Max\"\n    },\n    {\n      \"kind\": \"other\",\n      \"requirement\": \"Parameter repetition instruction\",\n      \"page\": 51,\n      \"quote\": \"< repeat for all parameters >\"\n    }\n  ]\n}",
+  "seconds": 16.052
+}

@@ -1,0 +1,22 @@
+{
+  "fingerprint": "212e8a053333846db3753ab88b388db5807368e9d023fbfca6f4856edfac3fc8",
+  "status": "response_received",
+  "model": "gemini-3.6-flash",
+  "http_status": 200,
+  "model_version": "gemini-3.6-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 4323,
+    "candidatesTokenCount": 792,
+    "totalTokenCount": 5115,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4323
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"decisions\": [\n    {\n      \"claim_id\": 0,\n      \"scope\": \"target_specific\",\n      \"role\": \"definition_only\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Defines cardiac fixation definition for radionuclide bone scintigraphy/SPECT.\"\n    },\n    {\n      \"claim_id\": 1,\n      \"scope\": \"target_specific\",\n      \"role\": \"definition_only\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Defines absence of cardiac fixation (grade 0).\"\n    },\n    {\n      \"claim_id\": 2,\n      \"scope\": \"target_specific\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Specifies the primary target endpoint population and table objective.\"\n    },\n    {\n      \"claim_id\": 3,\n      \"scope\": \"target_specific\",\n      \"role\": \"definition_only\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Defines the FAS1 analysis population.\"\n    },\n    {\n      \"claim_id\": 4,\n      \"scope\": \"study_wide_applies\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"General rule specifying percentage/prevalence with 95% CI display.\"\n    },\n    {\n      \"claim_id\": 5,\n      \"scope\": \"study_wide_applies\",\n      \"role\": \"method_only\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"General rule regarding 95% CI estimation.\"\n    },\n    {\n      \"claim_id\": 6,\n      \"scope\": \"study_wide_applies\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"likely\",\n      \"reason\": \"General instruction to present results overall and by subgroups.\"\n    },\n    {\n      \"claim_id\": 7,\n      \"scope\": \"other_output\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"reject\",\n      \"reason\": \"Describes a sensitivity analysis regarding protocol amendment 2.\"\n    },\n    {\n      \"claim_id\": 8,\n      \"scope\": \"other_output\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"reject\",\n      \"reason\": \"Subgroup/timeframe breakdown specific to sensitivity analysis.\"\n    },\n    {\n      \"claim_id\": 9,\n      \"scope\": \"target_specific\",\n      \"role\": \"method_only\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Specifies no statistical testing for descriptive summary.\"\n    },\n    {\n      \"claim_id\": 10,\n      \"scope\": \"study_wide_applies\",\n      \"role\": \"method_only\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Study-wide rule stating analysis is descriptive.\"\n    },\n    {\n      \"claim_id\": 11,\n      \"scope\": \"study_wide_applies\",\n      \"role\": \"method_only\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Study-wide rule on exploratory nature of statistical tests.\"\n    }\n  ],\n  \"groups\": [],\n  \"total_column\": {\n    \"decision\": \"yes\",\n    \"claim_id\": 4\n  }\n}",
+  "seconds": 3.493
+}

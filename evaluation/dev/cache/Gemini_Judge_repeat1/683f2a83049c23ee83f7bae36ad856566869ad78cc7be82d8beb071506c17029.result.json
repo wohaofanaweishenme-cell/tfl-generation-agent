@@ -1,0 +1,28 @@
+{
+  "fingerprint": "683f2a83049c23ee83f7bae36ad856566869ad78cc7be82d8beb071506c17029",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 4789,
+    "candidatesTokenCount": 901,
+    "totalTokenCount": 5690,
+    "cachedContentTokenCount": 2922,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4789
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2922
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"reference_id\": \"S001\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"P3\",\n      \"generated_quote\": \"Safety Population\",\n      \"reason\": \"The population title matches the official shell requirement exactly.\"\n    },\n    {\n      \"reference_id\": \"S002\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R11C1\",\n      \"generated_quote\": \"[DEFAULT] Sex, n (%)\",\n      \"reason\": \"The block is presented under 'Sex, n (%)' with categories 'Male' and 'Female', but lacks the 'Total' summary subcategory specified in the reference shell.\"\n    },\n    {\n      \"reference_id\": \"S003\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R14C1\",\n      \"generated_quote\": \"[DEFAULT] Race, n (%)\",\n      \"reason\": \"Race is presented, but with FDA standard categories (American Indian or Alaska Native, Asian, Black or African American, Native Hawaiian or Other Pacific Islander, White, Other) rather than the required categories (Caucasian, Black, Coloured, Other, Total).\"\n    },\n    {\n      \"reference_id\": \"S004\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R2C1\",\n      \"generated_quote\": \"[DEFAULT] Age ([REVIEW] years)\",\n      \"reason\": \"The continuous Age block is present with years as the unit.\"\n    },\n    {\n      \"reference_id\": \"S005\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R25C1\",\n      \"generated_quote\": \"[DEFAULT] Weight ([REVIEW] kg)\",\n      \"reason\": \"The continuous Weight block in kg is present.\"\n    },\n    {\n      \"reference_id\": \"S006\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R31C1\",\n      \"generated_quote\": \"[DEFAULT] Height ([REVIEW] cm)\",\n      \"reason\": \"Height is present as a continuous variable, but the specified unit in the shell is meters (m), whereas the generated table uses cm.\"\n    },\n    {\n      \"reference_id\": \"S007\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R37C1\",\n      \"generated_quote\": \"[DEFAULT] Body mass index ([REVIEW] kg/m^2)\",\n      \"reason\": \"BMI is present with unit kg/m^2 as a continuous variable.\"\n    },\n    {\n      \"reference_id\": \"S008\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R3C1\",\n      \"generated_quote\": \"  n\",\n      \"reason\": \"All required continuous statistics (n, Mean (SD), Median, Q1, Q3, Min, Max) are included across rows T1R3C1 to T1R7C1.\"\n    }\n  ],\n  \"extra_findings\": [\n    {\n      \"generated_locator\": \"T1R8C1\",\n      \"generated_quote\": \"[DEFAULT] Age group, n (%)\",\n      \"reason\": \"Categorical age group variable was not specified in the demographic shell.\"\n    },\n    {\n      \"generated_locator\": \"T1R21C1\",\n      \"generated_quote\": \"[REVIEW] Ethnicity, n (%)\",\n      \"reason\": \"Ethnicity variable block was not specified in the reference shell.\"\n    },\n    {\n      \"generated_locator\": \"T1R43C1\",\n      \"generated_quote\": \"[REVIEW] ECOG performance status, n (%)\",\n      \"reason\": \"ECOG performance status was not part of the demographic reference shell.\"\n    }\n  ]\n}",
+  "seconds": 7.266
+}

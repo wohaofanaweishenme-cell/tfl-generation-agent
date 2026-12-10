@@ -1,0 +1,25 @@
+{
+  "fingerprint": "333936b0d5161f8ad2bad2cee8b11aaaea1ec637563fdc37d08f0763b13b7d80",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 11136,
+    "candidatesTokenCount": 1164,
+    "totalTokenCount": 12300,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 10034
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1102
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"target_identified\": true,\n  \"isolated\": true,\n  \"boundary_reason\": \"Table 5 is completely contained on page 30, starting from Table 5 title through the Note row at the bottom.\",\n  \"acceptable_templates\": [\n    \"TBL_CRITERION_COUNTS\"\n  ],\n  \"template_reason\": \"The table presents predefined participant disposition criteria rows with count and percentage (n, %) across vaccination groups and an overall column.\",\n  \"elements\": [\n    {\n      \"kind\": \"other\",\n      \"requirement\": \"Table title\",\n      \"page\": 30,\n      \"quote\": \"Table 5: Participant Disposition by Vaccination Group\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"First stub column header\",\n      \"page\": 30,\n      \"quote\": \"Participant Disposition\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group column Full IHV01/A244\",\n      \"page\": 30,\n      \"quote\": \"Full IHV01/A244 (N=X)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group column Fractional IHV01/A244\",\n      \"page\": 30,\n      \"quote\": \"Fractional IHV01/A244 (N=X)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group column Full IHV01/A244 + ALFQ\",\n      \"page\": 30,\n      \"quote\": \"Full IHV01/A244 + ALFQ (N=X)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group column Fractional IHV01/A244 + ALFQ\",\n      \"page\": 30,\n      \"quote\": \"Fractional IHV01/A244 + ALFQ (N=X)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group column Placebo\",\n      \"page\": 30,\n      \"quote\": \"Placebo (N=X)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Total column All Participants\",\n      \"page\": 30,\n      \"quote\": \"All Participants (N=X)\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Sub-column statistic n\",\n      \"page\": 30,\n      \"quote\": \"n\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Sub-column statistic %\",\n      \"page\": 30,\n      \"quote\": \"%\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Disposition row Screened\",\n      \"page\": 30,\n      \"quote\": \"Screened\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Disposition row Enrolled/Randomized\",\n      \"page\": 30,\n      \"quote\": \"Enrolled/Randomized\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Disposition row Received Study Vaccination\",\n      \"page\": 30,\n      \"quote\": \"Received Study Vaccination (Visit 1, Day 0)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Disposition row Completed Visit 2\",\n      \"page\": 30,\n      \"quote\": \"Completed Visit 2 (Day 1)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Disposition row Completed Visit 3\",\n      \"page\": 30,\n      \"quote\": \"Completed Visit 3 (Day 7)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Disposition row Completed Visit 4\",\n      \"page\": 30,\n      \"quote\": \"Completed Visit 4 (Day 14)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Disposition row Completed Visit 5\",\n      \"page\": 30,\n      \"quote\": \"Completed Visit 5 (Day 168)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Disposition row Completed Follow-up\",\n      \"page\": 30,\n      \"quote\": \"Completed Follow-up (Visit 6, Day 336)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Disposition row Completed All Scheduled Blood Draws\",\n      \"page\": 30,\n      \"quote\": \"Completed All Scheduled Blood Draws\"\n    },\n    {\n      \"kind\": \"footnote\",\n      \"requirement\": \"Footnote defining N\",\n      \"page\": 30,\n      \"quote\": \"Note: N = Number of randomized participants\"\n    }\n  ]\n}",
+  "seconds": 27.71
+}

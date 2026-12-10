@@ -1,0 +1,28 @@
+{
+  "fingerprint": "a0b675b5018ab788485a67599bd99a69a268b8bfa9a66abafea908174e33aa97",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 2495,
+    "candidatesTokenCount": 1061,
+    "totalTokenCount": 3556,
+    "cachedContentTokenCount": 543,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2495
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 543
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\"reference_id\": \"S001\", \"status\": \"matched\", \"generated_locator\": \"T1R1C1\", \"generated_quote\": \"Analysis Set\", \"reason\": \"The stub header Analysis Set is present in cell T1R1C1.\"},\n    {\"reference_id\": \"S002\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"Grade 0 column is missing.\"},\n    {\"reference_id\": \"S003\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"Grade 1 column is missing.\"},\n    {\"reference_id\": \"S004\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"Grade 2 column is missing.\"},\n    {\"reference_id\": \"S005\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"Grade 3 column is missing.\"},\n    {\"reference_id\": \"S006\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"Unknown grade column is missing.\"},\n    {\"reference_id\": \"S007\", \"status\": \"matched\", \"generated_locator\": \"T1R1C3\", \"generated_quote\": \"Total\\n(N=xx)\", \"reason\": \"The Total column with sample size N is present in cell T1R1C3.\"},\n    {\"reference_id\": \"S008\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"The Selected row category with No and Yes subrows is missing.\"},\n    {\"reference_id\": \"S009\", \"status\": \"partial\", \"generated_locator\": \"T1R4C1\", \"generated_quote\": \"  [CANDIDATE] Full Analysis Set 1\", \"reason\": \"Full Analysis Set 1 is present as a row, but lacks the required No and Yes subrows.\"},\n    {\"reference_id\": \"S010\", \"status\": \"partial\", \"generated_locator\": \"T1R5C1\", \"generated_quote\": \"  [CANDIDATE] Full Analysis Set 2\", \"reason\": \"Full Analysis Set 2 is present as a row, but lacks the required No and Yes subrows.\"},\n    {\"reference_id\": \"S011\", \"status\": \"partial\", \"generated_locator\": \"T1R6C1\", \"generated_quote\": \"  [CANDIDATE] Full Analysis Set 3\", \"reason\": \"Full Analysis Set 3 is present as a row, but lacks the required No and Yes subrows.\"},\n    {\"reference_id\": \"S012\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"FAS4 row category with No and Yes subrows is missing.\"},\n    {\"reference_id\": \"S013\", \"status\": \"partial\", \"generated_locator\": \"T1R7C1\", \"generated_quote\": \"  [CANDIDATE] Safety Analysis Set\", \"reason\": \"Safety Analysis Set is present as a row, but lacks the required No and Yes subrows.\"},\n    {\"reference_id\": \"S014\", \"status\": \"partial\", \"generated_locator\": \"T1R4C2\", \"generated_quote\": \"xx (xx.x)\", \"reason\": \"Count and percentage format is present but omitted the percentage sign % (displays xx (xx.x)).\"}\n  ],\n  \"extra_findings\": [\n    {\"generated_locator\": \"T1R1C2\", \"generated_quote\": \"<<UNRESOLVED: Treatment group(s) / cohort(s) | Q001>>\\n(N=xx)\", \"reason\": \"Unresolved placeholder column for treatment groups/cohorts instead of the required Grade 0 to Grade 3 and Unknown grade columns.\"},\n    {\"generated_locator\": \"T1R2C1\", \"generated_quote\": \"[DEFAULT] Enrolled\", \"reason\": \"Added non-specified 'Enrolled' row.\"},\n    {\"generated_locator\": \"T1R8C1\", \"generated_quote\": \"[CANDIDATE] Full Analysis Set 3 – All FAS2 patients with positive scintigraphy grade 2 or 3\", \"reason\": \"Added definition/footnote text as a table body row.\"},\n    {\"generated_locator\": \"T1R9C1\", \"generated_quote\": \"[CANDIDATE] Safety Analysis Set (SAF) includes all enrolled patients\", \"reason\": \"Added definition/footnote text as a table body row.\"}\n  ]\n}",
+  "seconds": 7.461
+}

@@ -1,0 +1,25 @@
+{
+  "fingerprint": "e3bd21dc6172d097e0e296724c7a3f4966491db03d1f00847ae4ba1c3cc9dab6",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 11669,
+    "candidatesTokenCount": 527,
+    "totalTokenCount": 12196,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1102
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 10567
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"target_identified\": true,\n  \"isolated\": true,\n  \"boundary_reason\": \"The table is clearly identified on page 20 under the title header 'Table 15.2.1 Prevalence of Patients with Cardiac Fixation at the Radionuclide Bone Scintigraphy and / or SPECT Performed – FAS1' and ends prior to the subsequent title 'Table 15.2.2 Factors Associated to Positive Scintigraphy (Logistic Regression Model) – FAS1'.\",\n  \"acceptable_templates\": [\"TBL_RESPONSE_RATE\"],\n  \"template_reason\": \"The table summarizes a single binary prevalence endpoint displaying subject count, percentage (rate), and a 95% confidence interval ('IC95%') in a single Total column, matching TBL_RESPONSE_RATE.\",\n  \"elements\": [\n    {\n      \"kind\": \"population\",\n      \"requirement\": \"Target population FAS1 specified in title\",\n      \"page\": 20,\n      \"quote\": \"FAS1\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Total column with N header\",\n      \"page\": 20,\n      \"quote\": \"Total\\n(N=XX)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Variable header column\",\n      \"page\": 20,\n      \"quote\": \"Variable(s)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Primary endpoint row label\",\n      \"page\": 20,\n      \"quote\": \"Prevalence of patients with cardiac fixation at the radionuclide bone scintigraphy and \\n/or SPECT performed\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Confidence interval row label\",\n      \"page\": 20,\n      \"quote\": \"IC95%\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Subject count and percentage\",\n      \"page\": 20,\n      \"quote\": \"xx (xx.x%)\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"95% confidence interval bounds\",\n      \"page\": 20,\n      \"quote\": \"[xx.x% - xx.x%]\"\n    }\n  ]\n}",
+  "seconds": 23.71
+}

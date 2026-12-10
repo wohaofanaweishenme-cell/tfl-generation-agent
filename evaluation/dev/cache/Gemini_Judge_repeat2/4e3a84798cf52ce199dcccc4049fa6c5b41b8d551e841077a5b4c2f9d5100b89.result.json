@@ -1,0 +1,28 @@
+{
+  "fingerprint": "4e3a84798cf52ce199dcccc4049fa6c5b41b8d551e841077a5b4c2f9d5100b89",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 4789,
+    "candidatesTokenCount": 849,
+    "totalTokenCount": 5638,
+    "cachedContentTokenCount": 2922,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4789
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2922
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"reference_id\": \"S001\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"P3\",\n      \"generated_quote\": \"Safety Population\",\n      \"reason\": \"Population matches verbatim in the table header subtitle.\"\n    },\n    {\n      \"reference_id\": \"S002\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R11C1\",\n      \"generated_quote\": \"[DEFAULT] Sex, n (%)\",\n      \"reason\": \"Gender/Sex is presented with categories Male and Female, but the required Total category row is missing.\"\n    },\n    {\n      \"reference_id\": \"S003\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R14C1\",\n      \"generated_quote\": \"[DEFAULT] Race, n (%)\",\n      \"reason\": \"Race block is provided, but categories are FDA-standard (American Indian, Asian, Black or African American, Native Hawaiian, White, Other) instead of the required categories (Caucasian, Black, Coloured, Other, Total).\"\n    },\n    {\n      \"reference_id\": \"S004\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R2C1\",\n      \"generated_quote\": \"[DEFAULT] Age ([REVIEW] years)\",\n      \"reason\": \"Continuous block for Age is present.\"\n    },\n    {\n      \"reference_id\": \"S005\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R25C1\",\n      \"generated_quote\": \"[DEFAULT] Weight ([REVIEW] kg)\",\n      \"reason\": \"Continuous block for Weight (kg) is present.\"\n    },\n    {\n      \"reference_id\": \"S006\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R31C1\",\n      \"generated_quote\": \"[DEFAULT] Height ([REVIEW] cm)\",\n      \"reason\": \"Height block is present, but specified with unit 'cm' instead of required 'm'.\"\n    },\n    {\n      \"reference_id\": \"S007\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R37C1\",\n      \"generated_quote\": \"[DEFAULT] Body mass index ([REVIEW] kg/m^2)\",\n      \"reason\": \"Continuous block for BMI (kg/m^2) is present.\"\n    },\n    {\n      \"reference_id\": \"S008\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R3C1\",\n      \"generated_quote\": \"  n\",\n      \"reason\": \"Descriptive statistics rows include n, Mean (SD), Median, Q1, Q3, and Min, Max.\"\n    }\n  ],\n  \"extra_findings\": [\n    {\n      \"generated_locator\": \"T1R8C1\",\n      \"generated_quote\": \"[DEFAULT] Age group, n (%)\",\n      \"reason\": \"Extra categorical variable block not specified in reference shell.\"\n    },\n    {\n      \"generated_locator\": \"T1R21C1\",\n      \"generated_quote\": \"[REVIEW] Ethnicity, n (%)\",\n      \"reason\": \"Extra categorical variable block for Ethnicity not specified in reference shell.\"\n    },\n    {\n      \"generated_locator\": \"T1R43C1\",\n      \"generated_quote\": \"[REVIEW] ECOG performance status, n (%)\",\n      \"reason\": \"Extra categorical variable block for ECOG performance status not specified in reference shell.\"\n    }\n  ]\n}",
+  "seconds": 5.753
+}

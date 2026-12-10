@@ -1,0 +1,22 @@
+{
+  "fingerprint": "da9af4f14957bb9e1c36b11c5bd09e9a891bb5e428e8073a04810869b9f77343",
+  "status": "response_received",
+  "model": "gemini-3.6-flash",
+  "http_status": 200,
+  "model_version": "gemini-3.6-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 3552,
+    "candidatesTokenCount": 802,
+    "totalTokenCount": 4354,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3552
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"decisions\": [\n    {\n      \"claim_id\": 0,\n      \"scope\": \"target_specific\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Directly defines demographic data display requirements for this table.\"\n    },\n    {\n      \"claim_id\": 1,\n      \"scope\": \"target_specific\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Specifies column layout by treatment and overall for demographic data.\"\n    },\n    {\n      \"claim_id\": 2,\n      \"scope\": \"target_specific\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Specifies the target analysis population for demographic data.\"\n    },\n    {\n      \"claim_id\": 3,\n      \"scope\": \"target_specific\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Specifies the presentation of summary statistics for demographic variables.\"\n    },\n    {\n      \"claim_id\": 4,\n      \"scope\": \"target_specific\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Specifies the demographic variables to be displayed as table rows.\"\n    },\n    {\n      \"claim_id\": 5,\n      \"scope\": \"study_wide_applies\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"likely\",\n      \"reason\": \"General study rule for continuous variable summary statistics applicable to demographics.\"\n    },\n    {\n      \"claim_id\": 6,\n      \"scope\": \"study_wide_applies\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"likely\",\n      \"reason\": \"General study rule for categorical variable summary statistics applicable to demographics.\"\n    },\n    {\n      \"claim_id\": 7,\n      \"scope\": \"study_wide_applies\",\n      \"role\": \"method_only\",\n      \"confidence\": \"likely\",\n      \"reason\": \"General method rule describing selection of median/IQR vs mean/SD for continuous variables.\"\n    },\n    {\n      \"claim_id\": 8,\n      \"scope\": \"study_wide_applies\",\n      \"role\": \"method_only\",\n      \"confidence\": \"likely\",\n      \"reason\": \"General display rule for zero counts in categorical presentations.\"\n    },\n    {\n      \"claim_id\": 9,\n      \"scope\": \"study_wide_applies\",\n      \"role\": \"method_only\",\n      \"confidence\": \"likely\",\n      \"reason\": \"General formatting rule for rounding/decimal places.\"\n    },\n    {\n      \"claim_id\": 10,\n      \"scope\": \"study_wide_applies\",\n      \"role\": \"method_only\",\n      \"confidence\": \"likely\",\n      \"reason\": \"General formatting rule for presentation of percentages.\"\n    },\n    {\n      \"claim_id\": 11,\n      \"scope\": \"study_wide_applies\",\n      \"role\": \"method_only\",\n      \"confidence\": \"likely\",\n      \"reason\": \"General study rule regarding missing data handling.\"\n    }\n  ],\n  \"groups\": [],\n  \"total_column\": {\n    \"decision\": \"yes\",\n    \"claim_id\": 0\n  }\n}",
+  "seconds": 3.88
+}

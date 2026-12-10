@@ -1,0 +1,21 @@
+{
+  "fingerprint": "8146eafe0c034d186fe924dda1f4edaa763fa34dd230811d7351bdc8bfe8fd45",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 2029,
+    "candidatesTokenCount": 997,
+    "totalTokenCount": 3026,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2029
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"reference_id\": \"S001\",\n      \"status\": \"contradicted\",\n      \"generated_locator\": \"T1R1C1\",\n      \"generated_quote\": \"Category\",\n      \"reason\": \"The stub header is given as 'Category' instead of 'Analysis Set'.\"\n    },\n    {\n      \"reference_id\": \"S002\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Grade 0 column is missing; replaced by generic unresolved treatment group placeholders.\"\n    },\n    {\n      \"reference_id\": \"S003\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Grade 1 column is missing.\"\n    },\n    {\n      \"reference_id\": \"S004\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Grade 2 column is missing.\"\n    },\n    {\n      \"reference_id\": \"S005\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Grade 3 column is missing.\"\n    },\n    {\n      \"reference_id\": \"S006\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Unknown grade column is missing.\"\n    },\n    {\n      \"reference_id\": \"S007\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R1C3\",\n      \"generated_quote\": \"<<UNRESOLVED: Total | Q003>>\\n(N=xx)\",\n      \"reason\": \"Total column header appears only as an unresolved placeholder rather than a concrete Total column.\"\n    },\n    {\n      \"reference_id\": \"S008\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Selected row category with No and Yes subrows is missing.\"\n    },\n    {\n      \"reference_id\": \"S009\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"FAS1 row category with No and Yes subrows is missing.\"\n    },\n    {\n      \"reference_id\": \"S010\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"FAS2 row category with No and Yes subrows is missing.\"\n    },\n    {\n      \"reference_id\": \"S011\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"FAS3 row category with No and Yes subrows is missing.\"\n    },\n    {\n      \"reference_id\": \"S012\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"FAS4 row category with No and Yes subrows is missing.\"\n    },\n    {\n      \"reference_id\": \"S013\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Safety Set row category with No and Yes subrows is missing.\"\n    },\n    {\n      \"reference_id\": \"S014\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R3C2\",\n      \"generated_quote\": \"xx (xx.x)\",\n      \"reason\": \"The format is missing the percentage symbol '%' (shows 'xx (xx.x)' instead of 'xx (xx.x%)').\"\n    }\n  ],\n  \"extra_findings\": [\n    {\n      \"generated_locator\": \"T1R2C1\",\n      \"generated_quote\": \"[REVIEW] Enrolled\",\n      \"reason\": \"Introduced an unexpected 'Enrolled' row not present in the shell specifications.\"\n    }\n  ]\n}",
+  "seconds": 22.322
+}

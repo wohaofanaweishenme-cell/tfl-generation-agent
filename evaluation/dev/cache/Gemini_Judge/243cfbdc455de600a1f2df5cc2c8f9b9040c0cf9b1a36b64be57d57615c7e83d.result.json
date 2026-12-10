@@ -1,0 +1,25 @@
+{
+  "fingerprint": "243cfbdc455de600a1f2df5cc2c8f9b9040c0cf9b1a36b64be57d57615c7e83d",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 11607,
+    "candidatesTokenCount": 1204,
+    "totalTokenCount": 12811,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 10505
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1102
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"target_identified\": true,\n  \"isolated\": true,\n  \"boundary_reason\": \"Table 16 is fully contained on page 41, delimited by the title 'Table 16: Number and Percentage of Participants Experiencing Solicited Reactogenicity Events with 95% Confidence Intervals, by Event and Vaccination Group' and ending with the footnote note block before 'Tables with similar format:'.\",\n  \"acceptable_templates\": [\"TBL_RESPONSE_RATE\"],\n  \"template_reason\": \"The table displays rates with 95% confidence intervals (n, %, 95% CI) for binary solicited reactogenicity event occurrences across treatment groups, fitting TBL_RESPONSE_RATE (rate n (%) with confidence interval).\",\n  \"elements\": [\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Group column: Full IHV01/A244 (N=X)\",\n      \"page\": 41,\n      \"quote\": \"Full \\nIHV01/A244 \\n(N=X)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Group column: Fractional IHV01/A244 (N=X)\",\n      \"page\": 41,\n      \"quote\": \"Fractional \\nIHV01/A244 \\n(N=X)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Group column: Full IHV01/A244 + ALFQ (N=X)\",\n      \"page\": 41,\n      \"quote\": \"Full \\nIHV01/A244 + \\nALFQ \\n(N=X)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Group column: Fractional IHV01/A244 + ALFQ (N=X)\",\n      \"page\": 41,\n      \"quote\": \"Fractional \\nIHV01/A244 + \\nALFQ \\n(N=X)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Group column: Placebo (N=X)\",\n      \"page\": 41,\n      \"quote\": \"Placebo \\n(N=X)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Total column: All Participants (N = X)\",\n      \"page\": 41,\n      \"quote\": \"All Participants \\n(N = X)\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Count n\",\n      \"page\": 41,\n      \"quote\": \"n\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Percentage %\",\n      \"page\": 41,\n      \"quote\": \"%\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Confidence Interval: 95% CI\",\n      \"page\": 41,\n      \"quote\": \"95% CI\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Row header: Event\",\n      \"page\": 41,\n      \"quote\": \"Event\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Category row: Any Reactogenicity\",\n      \"page\": 41,\n      \"quote\": \"Any \\nReactogenicity\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Category row: Any Systemic Reactogenicity\",\n      \"page\": 41,\n      \"quote\": \"Any Systemic \\nReactogenicity\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Category row placeholder: [Systemic Event 1]\",\n      \"page\": 41,\n      \"quote\": \"[Systemic Event 1]\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Category row placeholder: [Systemic Event 2]\",\n      \"page\": 41,\n      \"quote\": \"[Systemic Event 2]\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Category row: Any Local Reactogenicity\",\n      \"page\": 41,\n      \"quote\": \"Any Local \\nReactogenicity\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Category row placeholder: [Local Event 1]\",\n      \"page\": 41,\n      \"quote\": \"[Local Event 1]\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Category row placeholder: [Local Event 2]\",\n      \"page\": 41,\n      \"quote\": \"[Local Event 2]\"\n    },\n    {\n      \"kind\": \"population\",\n      \"requirement\": \"Safety Population defined in note\",\n      \"page\": 41,\n      \"quote\": \"Safety Population\"\n    },\n    {\n      \"kind\": \"footnote\",\n      \"requirement\": \"Note explaining denominator N\",\n      \"page\": 41,\n      \"quote\": \"Note: N = Number of participants in the Safety Population\"\n    }\n  ]\n}",
+  "seconds": 46.732
+}

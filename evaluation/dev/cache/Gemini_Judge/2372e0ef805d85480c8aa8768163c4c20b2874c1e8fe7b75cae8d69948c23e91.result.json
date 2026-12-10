@@ -1,0 +1,21 @@
+{
+  "fingerprint": "2372e0ef805d85480c8aa8768163c4c20b2874c1e8fe7b75cae8d69948c23e91",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 4655,
+    "candidatesTokenCount": 772,
+    "totalTokenCount": 5427,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4655
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"claim_id\": 0,\n      \"status\": \"supported\",\n      \"reason\": \"The source context directly confirms demographic data will be summarised by treatment and overall.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 1,\n      \"status\": \"supported\",\n      \"reason\": \"The source context confirms demographic data will be summarised by treatment and overall.\",\n      \"matched_reference_ids\": [\"R002\"]\n    },\n    {\n      \"claim_id\": 2,\n      \"status\": \"supported\",\n      \"reason\": \"The source context confirms summary statistics will be calculated for the demographic variables for the Safety Population.\",\n      \"matched_reference_ids\": [\"R001\"]\n    },\n    {\n      \"claim_id\": 3,\n      \"status\": \"supported\",\n      \"reason\": \"The source context confirms summary statistics will be calculated.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 4,\n      \"status\": \"supported\",\n      \"reason\": \"The source context confirms demographic characteristics include age, race and gender, height, weight, and body mass index (BMI).\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 5,\n      \"status\": \"supported\",\n      \"reason\": \"The source context confirms continuous descriptive summaries include number (n), mean, standard deviations (SD), median, first quartile (Q1), third quartile (Q3), minimum (min), maximum (max).\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 6,\n      \"status\": \"supported\",\n      \"reason\": \"The source context confirms number and percentage n (%) will be used for categorical/discrete variables.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 7,\n      \"status\": \"supported\",\n      \"reason\": \"The source context confirms continuous variables will be expressed as median with inter-quartile range for skewed data and mean with SD for normal data.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 8,\n      \"status\": \"supported\",\n      \"reason\": \"The source context confirms percentages will not be provided for a zero count.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 9,\n      \"status\": \"supported\",\n      \"reason\": \"The source context confirms the decimal place presentation rules for mean, median, SD, Q1, Q3, min, and max.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 10,\n      \"status\": \"supported\",\n      \"reason\": \"The source context confirms percentages will not be provided for a zero count and 100% will be provided to zero dps.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 11,\n      \"status\": \"supported\",\n      \"reason\": \"The source context confirms no missing data will be replaced and it will be shown in any summaries as missing for all analyses.\",\n      \"matched_reference_ids\": [\"R007\"]\n    }\n  ]\n}",
+  "seconds": 6.876
+}

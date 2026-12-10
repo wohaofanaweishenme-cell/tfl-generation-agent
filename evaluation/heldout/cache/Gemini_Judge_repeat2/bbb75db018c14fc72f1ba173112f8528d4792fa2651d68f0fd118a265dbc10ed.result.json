@@ -1,0 +1,28 @@
+{
+  "fingerprint": "bbb75db018c14fc72f1ba173112f8528d4792fa2651d68f0fd118a265dbc10ed",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 2296,
+    "candidatesTokenCount": 889,
+    "totalTokenCount": 3185,
+    "cachedContentTokenCount": 536,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2296
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 536
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\"reference_id\": \"S001\", \"status\": \"matched\", \"generated_locator\": \"P1\", \"generated_quote\": \"Table 14.3.1.6\", \"reason\": \"Table identifier and title are present across P1 and P2.\"},\n    {\"reference_id\": \"S002\", \"status\": \"matched\", \"generated_locator\": \"P3\", \"generated_quote\": \"Safety Analysis Set\", \"reason\": \"Target population matches.\"},\n    {\"reference_id\": \"S003\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"Stub header for System Organ Class / Preferred Term is missing (replaced by generic placeholder '{level_names}').\"},\n    {\"reference_id\": \"S004\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"CTCAE Grade column/stub header is completely missing.\"},\n    {\"reference_id\": \"S005\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"Tenalisib 800 mg BID column is missing; only an unresolved generic placeholder is present.\"},\n    {\"reference_id\": \"S006\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"Tenalisib 1200 mg BID column is missing.\"},\n    {\"reference_id\": \"S007\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"Overall treatment column is represented only by an unresolved generic placeholder.\"},\n    {\"reference_id\": \"S008\", \"status\": \"matched\", \"generated_locator\": \"T1R2C1\", \"generated_quote\": \"[REVIEW] Subjects with at least one TEAE\", \"reason\": \"Draft review row provides the summary row for at least one TEAE.\"},\n    {\"reference_id\": \"S009\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"Specific SOC 'Blood and lymphatic system disorders' is not present; only generic placeholders are provided.\"},\n    {\"reference_id\": \"S010\", \"status\": \"partial\", \"generated_locator\": \"T1R2C2\", \"generated_quote\": \"xx (xx.x)\", \"reason\": \"Cell statistics only format 'xx (xx.x)' omitting event count 'xx' (missing ', E').\"},\n    {\"reference_id\": \"S011\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"Denominator and abbreviation footnote is missing (only an unresolved prompt exists).\"},\n    {\"reference_id\": \"S012\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"Maximum grade selection rule footnote is missing.\"},\n    {\"reference_id\": \"S013\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"Coding dictionary MedDRA footnote is missing.\"},\n    {\"reference_id\": \"S014\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"Sorting criteria footnote is missing.\"},\n    {\"reference_id\": \"S015\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"TEAE definition footnote is missing.\"},\n    {\"reference_id\": \"S016\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"CTCAE Grade mapping footnote is missing.\"},\n    {\"reference_id\": \"S017\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"Reference Listing 16.2.7.1 is missing.\"}\n  ],\n  \"extra_findings\": []\n}",
+  "seconds": 6.741
+}

@@ -1,0 +1,20 @@
+{
+  "fingerprint": "38e7b9a28b3a11b117671a61543b5c1926d2009a7c6a85b70d74ae1d905824b8",
+  "status": "response_received",
+  "raw_response": "{\"claims\":[{\"field\":\"endpoint\",\"value\":\"change from baseline\",\"source\":\"sap\",\"chunk_id\":\"chunk:ee6fb4f5bccbbbd106c0\",\"exact_quote\":\"The recorded values and the change from baseline will be summarized by treatment and time of collection.\",\"applicability\":\"target_specific\",\"reason\":\"States that recorded values and change from baseline are summarized; matches the target table on haematology change from baseline over time.\"},{\"field\":\"treatment_groups\",\"value\":\"by treatment\",\"source\":\"sap\",\"chunk_id\":\"chunk:ee6fb4f5bccbbbd106c0\",\"exact_quote\":\"The recorded values and the change from baseline will be summarized by treatment and time of collection.\",\"applicability\":\"target_specific\",\"reason\":\"Specifies summarization by treatment for laboratory parameters including haematology.\"},{\"field\":\"timepoints\",\"value\":\"time of collection\",\"source\":\"sap\",\"chunk_id\":\"chunk:ee6fb4f5bccbbbd106c0\",\"exact_quote\":\"The recorded values and the change from baseline will be summarized by treatment and time of collection.\",\"applicability\":\"target_specific\",\"reason\":\"Specifies summarization by time of collection for laboratory parameters.\"},{\"field\":\"endpoint\",\"value\":\"haematology\",\"source\":\"sap\",\"chunk_id\":\"chunk:ee6fb4f5bccbbbd106c0\",\"exact_quote\":\"The assessment (normal/abnormal-NCS/ abnormal-CS as well as the grade according to CTCAE) will be summarized for haematology, blood chemistry, and urinalysis by treatment and time of collection.\",\"applicability\":\"target_specific\",\"reason\":\"Identifies haematology as a laboratory domain summarized; target table is haematology.\"},{\"field\":\"statistics\",\"value\":\"normal/abnormal-NCS/ abnormal-CS\",\"source\":\"sap\",\"chunk_id\":\"chunk:ee6fb4f5bccbbbd106c0\",\"exact_quote\":\"The assessment (normal/abnormal-NCS/ abnormal-CS as well as the grade according to CTCAE) will be summarized for haematology, blood chemistry, and urinalysis by treatment and time of collection.\",\"applicability\":\"uncertain\",\"reason\":\"Assessment categories are stated for laboratory parameters generally; whether they appear in the change-from-baseline table versus the assessment table is unclear.\"},{\"field\":\"statistics\",\"value\":\"grade according to CTCAE\",\"source\":\"sap\",\"chunk_id\":\"chunk:ee6fb4f5bccbbbd106c0\",\"exact_quote\":\"The assessment (normal/abnormal-NCS/ abnormal-CS as well as the grade according to CTCAE) will be summarized for haematology, blood chemistry, and urinalysis by treatment and time of collection.\",\"applicability\":\"uncertain\",\"reason\":\"CTCAE grade summarization is stated for laboratory parameters; applicability to the change-from-baseline table specifically is unclear.\"},{\"field\":\"endpoint\",\"value\":\"Clinical Safety Laboratory Tests – Haematology Change from Baseline over time\",\"source\":\"title\",\"chunk_id\":null,\"exact_quote\":\"Clinical Safety Laboratory Tests – Haematology Change from Baseline over time\",\"applicability\":\"target_specific\",\"reason\":\"Title explicitly names the endpoint/table content: haematology change from baseline over time.\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 722,
+    "prompt_tokens": 2068,
+    "total_tokens": 2790,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 640
+    },
+    "prompt_cache_hit_tokens": 640,
+    "prompt_cache_miss_tokens": 1428
+  },
+  "response_id": "6395a10e-5aed-4493-9797-d15b9d0eb67a"
+}

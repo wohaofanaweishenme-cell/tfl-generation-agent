@@ -1,0 +1,22 @@
+{
+  "fingerprint": "ce267bbda14c94f11b3169825b1432a86a7c5195d7adca6a20a4697d2c25e3d7",
+  "status": "response_received",
+  "model": "gemini-3.6-flash",
+  "http_status": 200,
+  "model_version": "gemini-3.6-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 2971,
+    "candidatesTokenCount": 1287,
+    "totalTokenCount": 4258,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2971
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"display_groups\": [\n    {\n      \"label\": \"Tenalisib 800 mg BID\",\n      \"chunk_id\": \"chunk:b071fdce3a9fc77f68c6\",\n      \"quote\": \"Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).\"\n    },\n    {\n      \"label\": \"Tenalisib 1200 mg BID\",\n      \"chunk_id\": \"chunk:b071fdce3a9fc77f68c6\",\n      \"quote\": \"Twenty patients each, will be enrolled in Group 1 (Tenalisib 800 mg BID) and Group 2 (Tenalisib 1200 mg BID).\"\n    }\n  ],\n  \"total_label\": {\n    \"label\": \"overall\",\n    \"chunk_id\": \"chunk:256e13176cee17ccffa8\",\n    \"quote\": \"A tabular presentation of the patient disposition data will be provided by treatment group and overall.\"\n  },\n  \"visits\": [\n    {\n      \"label\": \"Screening\",\n      \"chunk_id\": \"chunk:0a35377f8ad01c8d1907\",\n      \"quote\": \"Screening -28 to 0 -\"\n    },\n    {\n      \"label\": \"C1D1\",\n      \"chunk_id\": \"chunk:0a35377f8ad01c8d1907\",\n      \"quote\": \"C1D1 1 0\"\n    },\n    {\n      \"label\": \"C1D15\",\n      \"chunk_id\": \"chunk:0a35377f8ad01c8d1907\",\n      \"quote\": \"C1D15 15 14 – 16\"\n    },\n    {\n      \"label\": \"C2D1\",\n      \"chunk_id\": \"chunk:0a35377f8ad01c8d1907\",\n      \"quote\": \"C2D1 29 28 – 30\"\n    },\n    {\n      \"label\": \"C2D15\",\n      \"chunk_id\": \"chunk:0a35377f8ad01c8d1907\",\n      \"quote\": \"C2D15 43 40 – 46\"\n    },\n    {\n      \"label\": \"C3D1\",\n      \"chunk_id\": \"chunk:0a35377f8ad01c8d1907\",\n      \"quote\": \"C3D1 57 54 – 60\"\n    },\n    {\n      \"label\": \"Monthly visits (C4 onward up to 2 year)\",\n      \"chunk_id\": \"chunk:0a35377f8ad01c8d1907\",\n      \"quote\": \"Monthly visits (C4 onward up to 2 year) - ±3\"\n    },\n    {\n      \"label\": \"Efficacy Visits (C5, C7, C9… up to 2 year)\",\n      \"chunk_id\": \"chunk:0a35377f8ad01c8d1907\",\n      \"quote\": \"Efficacy Visits (C5, C7, C9… up to 2 year)\\n- ±7\"\n    },\n    {\n      \"label\": \"EOT\",\n      \"chunk_id\": \"chunk:0a35377f8ad01c8d1907\",\n      \"quote\": \"EOT - +7\"\n    },\n    {\n      \"label\": \"EOS\",\n      \"chunk_id\": \"chunk:0a35377f8ad01c8d1907\",\n      \"quote\": \"EOS - +30\"\n    }\n  ],\n  \"analysis_sets\": [\n    {\n      \"label\": \"Safety Population\",\n      \"chunk_id\": \"chunk:b2cafa0de56c60711665\",\n      \"quote\": \"The Safety Population will include all patients who receive at least 1 dose of the study medication.\"\n    },\n    {\n      \"label\": \"Intent-to-Treat (ITT) Population\",\n      \"chunk_id\": \"chunk:f0d2178b6ba5b3713467\",\n      \"quote\": \"The ITT is the primary analysis population and will include data from patients who have received at least 1 dose of study medication.\"\n    },\n    {\n      \"label\": \"Protocol (PP) Population\",\n      \"chunk_id\": \"chunk:9e7312bd398df257b565\",\n      \"quote\": \"The PP Population is a subset of the ITT population and will include patients without major protocol deviations.\"\n    }\n  ],\n  \"coding\": [\n    {\n      \"label\": \"NCI-CTCAE Version 5.0\",\n      \"chunk_id\": \"chunk:5b46c97403faf7eda5d1\",\n      \"quote\": \"• Number of Serious adverse events (SAE) evaluated and graded using NCI-CTCAE Version 5.0.\"\n    }\n  ]\n}",
+  "seconds": 6.642
+}

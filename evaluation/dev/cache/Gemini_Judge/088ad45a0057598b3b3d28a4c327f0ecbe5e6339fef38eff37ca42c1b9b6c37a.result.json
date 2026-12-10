@@ -1,0 +1,25 @@
+{
+  "fingerprint": "088ad45a0057598b3b3d28a4c327f0ecbe5e6339fef38eff37ca42c1b9b6c37a",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 13689,
+    "candidatesTokenCount": 1045,
+    "totalTokenCount": 14734,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 2194
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 11495
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"target_identified\": true,\n  \"isolated\": true,\n  \"boundary_reason\": \"Table 15.1.2 Demography and Baseline Characteristics – FAS1, 2 starts on page 18 at title 'Table 15.1.2 Demography and Baseline Characteristics – FAS1, 2' and continues on page 19 until an ellipsis ('…') indicating a break before the start of a separate table titled 'Table 15.1.2 Demography and Baseline Characteristics – FAS 2&3'.\",\n  \"acceptable_templates\": [\"TBL_VARIABLE_SUMMARY\"],\n  \"template_reason\": \"The output presents baseline demographic and characteristics variables (Age, Gender, Weight, BMI) summarised across cohorts/grades using descriptive statistics (N, Mean ± SD, Median, Q1 ; Q3, Min. ; Max., Missing) for continuous measures and counts/percentages for categorical categories.\",\n  \"elements\": [\n    {\n      \"kind\": \"population\",\n      \"requirement\": \"Target population FAS1, 2\",\n      \"page\": 18,\n      \"quote\": \"Table 15.1.2 Demography and Baseline Characteristics – FAS1, 2\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Grade 0 column\",\n      \"page\": 18,\n      \"quote\": \"Grade 0\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"FAS 2 super-header spanning Grade 1, Grade 2, Grade 3, Grade 1 or 2 or 3\",\n      \"page\": 18,\n      \"quote\": \"FAS 2\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Grade 1 sub-column\",\n      \"page\": 18,\n      \"quote\": \"Grade 1\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Grade 2 sub-column\",\n      \"page\": 18,\n      \"quote\": \"Grade 2\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Grade 3 sub-column\",\n      \"page\": 18,\n      \"quote\": \"Grade 3\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Grade 1 or 2 or 3 sub-column\",\n      \"page\": 18,\n      \"quote\": \"Grade 1 or 2 \\nor 3\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Total (FAS 1) column\",\n      \"page\": 18,\n      \"quote\": \"Total (FAS 1)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Age (years) continuous summary block\",\n      \"page\": 18,\n      \"quote\": \"Age (years)\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Continuous summary statistics\",\n      \"page\": 18,\n      \"quote\": \"Mean ± SD\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Continuous quartiles statistic\",\n      \"page\": 18,\n      \"quote\": \"Q1 ; Q3\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Continuous range statistic\",\n      \"page\": 18,\n      \"quote\": \"Min. ; Max.\"\n    },\n    {\n      \"kind\": \"statistic\",\n      \"requirement\": \"Missing count\",\n      \"page\": 18,\n      \"quote\": \"Missing\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Age (in class) categorical summary block\",\n      \"page\": 18,\n      \"quote\": \"Age (in class)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Gender categorical summary block\",\n      \"page\": 19,\n      \"quote\": \"Gender\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Weight (kg) continuous summary block\",\n      \"page\": 19,\n      \"quote\": \"Weight (kg)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"BMI (kg/m²) continuous summary block\",\n      \"page\": 19,\n      \"quote\": \"BMI (kg/m²)\"\n    }\n  ]\n}",
+  "seconds": 33.226
+}

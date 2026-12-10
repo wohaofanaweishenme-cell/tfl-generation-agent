@@ -1,0 +1,22 @@
+{
+  "fingerprint": "4d5e4d1ea8e858ae60e9ab1db4f6e67d9cc425a3d83b63fa51fc0c607024a76e",
+  "status": "response_received",
+  "model": "gemini-3.6-flash",
+  "http_status": 200,
+  "model_version": "gemini-3.6-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 3114,
+    "candidatesTokenCount": 550,
+    "totalTokenCount": 3664,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3114
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"display_groups\": [],\n  \"total_label\": {\n    \"label\": \"overall\",\n    \"chunk_id\": \"chunk:e9b9f48c20e352a989bf\",\n    \"quote\": \"The disposition of participants, completion of the study, and reasons for withdrawal will be summarised by treatment and overall.\"\n  },\n  \"visits\": [\n    {\n      \"label\": \"Visit 1 (Days -9 to -3)\",\n      \"chunk_id\": \"chunk:89043e18caef4df69439\",\n      \"quote\": \"Eligible participants who have given written, informed consent will be screened on the trial during Visit 1 (Days -9 to -3) and will be identified by a study-generated participant identification code for anonymity (participant number).\"\n    },\n    {\n      \"label\": \"visit 19 (day 28)\",\n      \"chunk_id\": \"chunk:717d681b12746e107c59\",\n      \"quote\": \"Concomitant medication is defined as any medication taken within 14 days prior to IMP administration or during the trial until visit 19 (day 28).\"\n    }\n  ],\n  \"analysis_sets\": [\n    {\n      \"label\": \"Safety analysis population\",\n      \"chunk_id\": \"chunk:06442063efb8c1d7676d\",\n      \"quote\": \"The Safety analysis population will consist of all randomised participants who took at least one dose of study treatment.\"\n    },\n    {\n      \"label\": \"EBA population\",\n      \"chunk_id\": \"chunk:06442063efb8c1d7676d\",\n      \"quote\": \"The EBA population will consist of all participants who have baseline and at least one post baseline TTP or CFU observation.\"\n    }\n  ],\n  \"coding\": [\n    {\n      \"label\": \"Medical Dictionary for Regulatory Activities (MedDRA)\",\n      \"chunk_id\": \"chunk:f8fc2b71d970bdde9936\",\n      \"quote\": \"All adverse events will be coded using the Medical Dictionary for Regulatory Activities (MedDRA) and will be presented by preferred term within each MedDRA System Organ Class (SOC).\"\n    }\n  ]\n}",
+  "seconds": 3.481
+}

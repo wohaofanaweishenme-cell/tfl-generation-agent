@@ -1,0 +1,21 @@
+{
+  "fingerprint": "232cc27c66c4cfa5fa4daa9eaf8798952e7d7a0a187306c941713e874add2433",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 4702,
+    "candidatesTokenCount": 885,
+    "totalTokenCount": 5587,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4702
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"claim_id\": 0,\n      \"status\": \"supported\",\n      \"reason\": \"The SAP text explicitly includes '14.1.3 Safety Medical History S' as an endpoint/table title.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 1,\n      \"status\": \"supported\",\n      \"reason\": \"The source context directly states 'The results of the medical history ... will be tabulated by treatment for the Safety Population.'\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 2,\n      \"status\": \"supported\",\n      \"reason\": \"The source text states that medical history results will be tabulated for the Safety Population.\",\n      \"matched_reference_ids\": [\"R001\"]\n    },\n    {\n      \"claim_id\": 3,\n      \"status\": \"supported\",\n      \"reason\": \"The source text states that results of medical history will be tabulated by treatment.\",\n      \"matched_reference_ids\": [\"R002\"]\n    },\n    {\n      \"claim_id\": 4,\n      \"status\": \"supported\",\n      \"reason\": \"The source text states medical history at baseline/screening will be tabulated.\",\n      \"matched_reference_ids\": [\"R003\"]\n    },\n    {\n      \"claim_id\": 5,\n      \"status\": \"supported\",\n      \"reason\": \"The source text states '(refer to Adverse Events for an explanation regarding the coding of medical history)'.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 6,\n      \"status\": \"contradicted\",\n      \"reason\": \"Medical history is a categorical/discrete variable, whereas continuous summary statistics (mean, SD, median, etc.) are explicitly specified for continuous variables.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 7,\n      \"status\": \"supported\",\n      \"reason\": \"The source context specifies number and percentage n (%) for categorical/discrete variables, which applies to medical history summaries.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 8,\n      \"status\": \"contradicted\",\n      \"reason\": \"Medical history is a categorical variable; continuous expressions (median with IQR / mean with SD) do not apply to medical history.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 9,\n      \"status\": \"supported\",\n      \"reason\": \"The text states 'The percentages will not be provided for a zero count.' However, this alone only partially covers R007 and is categorized under analysis_methods rather than statistics.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 10,\n      \"status\": \"contradicted\",\n      \"reason\": \"Decimal place rules for mean, median, SD, Q1, Q3, min, and max apply only to continuous variables, not medical history.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 11,\n      \"status\": \"supported\",\n      \"reason\": \"The source text states '100% will be provided to zero dps', but this alone only partially satisfies R007 and belongs to analysis_methods.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 12,\n      \"status\": \"supported\",\n      \"reason\": \"The source context states under Handling of Dropouts or Missing Data that no missing data will be replaced, and it will be shown in any summaries as missing for all analyses.\",\n      \"matched_reference_ids\": [\"R006\"]\n    }\n  ]\n}",
+  "seconds": 7.72
+}

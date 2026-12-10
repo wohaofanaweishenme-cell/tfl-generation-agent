@@ -1,0 +1,22 @@
+{
+  "fingerprint": "7d8212ac501150df9738e85a5b7825f58df2cf6ee48a48b1e584c6d61435f195",
+  "status": "response_received",
+  "model": "gemini-3.6-flash",
+  "http_status": 200,
+  "model_version": "gemini-3.6-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 4327,
+    "candidatesTokenCount": 474,
+    "totalTokenCount": 4801,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4327
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"display_groups\": [],\n  \"total_label\": null,\n  \"visits\": [],\n  \"analysis_sets\": [\n    {\n      \"label\": \"Full Analysis Set 1\",\n      \"chunk_id\": \"chunk:bacb24cc9f8722eae58a\",\n      \"quote\": \"Full Analysis Set 1 (FAS1) includes all patients who meet eligibility (inclusion/exclusion) criteria and with a radionuclide bone scintigraphy and/or SPECT performed with 99mTc-DPD/99mTc-PYP/99mTc-HMDP.\"\n    },\n    {\n      \"label\": \"Full Analysis Set 2\",\n      \"chunk_id\": \"chunk:bacb24cc9f8722eae58a\",\n      \"quote\": \"Full Analysis Set 2 (FAS2) is a subset of FAS1 patients with grading of cardiac retention equal to grade 1, grade 2 or grade 3.\"\n    },\n    {\n      \"label\": \"Full Analysis Set 3\",\n      \"chunk_id\": \"chunk:a56266df28c333cde772\",\n      \"quote\": \"Full Analysis Set 3 (FAS3) is a subset of FAS2 patients with grading of cardiac retention equal to grade 2 or grade 3.\"\n    },\n    {\n      \"label\": \"Safety Analysis Set\",\n      \"chunk_id\": \"chunk:296e325a59d8b7a83f64\",\n      \"quote\": \"5.2 SAFETY ANALYSIS SET Safety Analysis Set (SAF) includes all enrolled patients.\"\n    }\n  ],\n  \"coding\": [\n    {\n      \"label\": \"MedDRA version 20.0\",\n      \"chunk_id\": \"chunk:99f19b3f2385ddea9114\",\n      \"quote\": \"Adverse events (AE) will be coded using MedDRA version 20.0 or later.\"\n    }\n  ]\n}",
+  "seconds": 2.299
+}

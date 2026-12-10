@@ -1,0 +1,25 @@
+{
+  "fingerprint": "498dc3563003ecd55c0410baf097d7d6fae47a0f3134dc01de787a5a662a835f",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 12856,
+    "candidatesTokenCount": 1139,
+    "totalTokenCount": 13995,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 10672
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 2184
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"target_identified\": true,\n  \"isolated\": true,\n  \"boundary_reason\": \"Table 14.2.3.1 spans page 44 (table header, column headers, all rows, initial footnotes) through page 45 (continuation footnotes, followed by instructions for other tables).\",\n  \"acceptable_templates\": [\n    \"TBL_TIME_TO_EVENT\"\n  ],\n  \"template_reason\": \"The table summarizes a time-to-event endpoint (Progression Free Survival) displaying counts/percentages of events and censored patients, reasons for censoring, and Kaplan-Meier quartiles (Q1, Median, Q3) with 95% CIs and min/max range.\",\n  \"elements\": [\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Number (%) of patients with Progressive Disease/Death header row\",\n      \"page\": 44,\n      \"quote\": \"Number (%) of patients with Progressive \\nDisease/Death\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Progressive Disease event row\",\n      \"page\": 44,\n      \"quote\": \"Progressive Disease, n (%)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Death event row\",\n      \"page\": 44,\n      \"quote\": \"Death, n (%)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Number (%) of censored patients row\",\n      \"page\": 44,\n      \"quote\": \"Number (%) of censored patients\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Reason for Censoring header row\",\n      \"page\": 44,\n      \"quote\": \"Reason for Censoring n(%)\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Time to Progressive Disease/ Death quartiles header row\",\n      \"page\": 44,\n      \"quote\": \"Time to Progressive Disease/ Death (days) \\nQuartiles (95% CI)*\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Q1 percentile row\",\n      \"page\": 44,\n      \"quote\": \"Q1\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Median percentile row\",\n      \"page\": 44,\n      \"quote\": \"Median\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Q3 percentile row\",\n      \"page\": 44,\n      \"quote\": \"Q3\"\n    },\n    {\n      \"kind\": \"row\",\n      \"requirement\": \"Range (min, max) row\",\n      \"page\": 44,\n      \"quote\": \"Range (min, max)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group column for Tenalisib 800 mg BID\",\n      \"page\": 44,\n      \"quote\": \"Tenalisib 800 mg BID  \\n(N=xx)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Treatment group column for Tenalisib 1200 mg BID\",\n      \"page\": 44,\n      \"quote\": \"Tenalisib 1200 mg BID \\n (N=xx)\"\n    },\n    {\n      \"kind\": \"column\",\n      \"requirement\": \"Overall column\",\n      \"page\": 44,\n      \"quote\": \"Overall \\n(N=xx)\"\n    },\n    {\n      \"kind\": \"population\",\n      \"requirement\": \"ITT Analysis Set definition footnote\",\n      \"page\": 44,\n      \"quote\": \"The ITT analysis set includes data from all patients who received at least 1 dose of study medication.\"\n    },\n    {\n      \"kind\": \"footnote\",\n      \"requirement\": \"Denominator rule footnote\",\n      \"page\": 44,\n      \"quote\": \"Percentages are based on the total number of patients (N) in each treatment group.\"\n    },\n    {\n      \"kind\": \"footnote\",\n      \"requirement\": \"PFS definition and censoring definition footnote\",\n      \"page\": 45,\n      \"quote\": \"Time to Progression Free Survival (PFS) is defined as the time from the first dose of the study drug to documented disease progression or death due to any cause. For \\nPatients who neither progress nor die, the duration of response is censored on the last date the patient is known to be radiologically progression free.\"\n    },\n    {\n      \"kind\": \"footnote\",\n      \"requirement\": \"Statistical estimation method for quartiles and CI footnote\",\n      \"page\": 45,\n      \"quote\": \"*Quartiles are calculated using Kaplan-Meier Estimate method. The 95% confidence intervals are calculated using Brookmeyer and Crowley Method.\"\n    }\n  ]\n}",
+  "seconds": 9.079
+}

@@ -1,0 +1,21 @@
+{
+  "fingerprint": "0497564fefe7af22a1dd39c4be5e81eae4575144b24510c5e08afdcdf40166ad",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 3588,
+    "candidatesTokenCount": 682,
+    "totalTokenCount": 4270,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3588
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"claim_id\": 0,\n      \"status\": \"supported\",\n      \"reason\": \"The source context confirms cardiac fixation at the radionuclide bone scintigraphy and/or SPECT performed with 99mTc-DPD or 99mTc-PYP or 99mTc-HMDP is the primary endpoint, but does not provide the full definition with grades required by R002.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 1,\n      \"status\": \"supported\",\n      \"reason\": \"The source text directly defines patients with cardiac fixation as those with a cardiac retention of grade 1, grade 2 or grade 3, partially meeting R002.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 2,\n      \"status\": \"supported\",\n      \"reason\": \"The source table explicitly associates the percentage of patients with cardiac fixation at radionuclide bone scintigraphy and/or SPECT with the FAS1 population.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 3,\n      \"status\": \"supported\",\n      \"reason\": \"The source directly defines Full Analysis Set 1 (FAS1) as all patients who meet eligibility criteria and have a radionuclide bone scintigraphy and/or SPECT performed with 99mTc-DPD/99mTc-PYP/99mTc-HMDP, fully satisfying R001.\",\n      \"matched_reference_ids\": [\"R001\"]\n    },\n    {\n      \"claim_id\": 4,\n      \"status\": \"supported\",\n      \"reason\": \"The source states that for each objective, a percentage/prevalence with its 95% CI will be assessed; however, it does not detail count/frequency or filled and missing data required by R003.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 5,\n      \"status\": \"supported\",\n      \"reason\": \"The source states that a 95% CI will be assessed, but does not state the Wilson score method for binomial proportions required by R004.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 6,\n      \"status\": \"supported\",\n      \"reason\": \"The source confirms that analyses will be provided overall and by subgroup defined in section 5.3, though this does not match any of the reference requirements.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 7,\n      \"status\": \"supported\",\n      \"reason\": \"The source specifically notes that the percentage and its 95% CI will be provided in sensitivity analyses of this endpoint, but does not cover the complete general requirements of R003 or R004.\",\n      \"matched_reference_ids\": []\n    }\n  ]\n}",
+  "seconds": 8.864
+}

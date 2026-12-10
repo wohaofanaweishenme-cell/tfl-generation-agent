@@ -1,0 +1,21 @@
+{
+  "fingerprint": "77af8ae45afc92f3894e901576f598ff2bfa1114e1f54f567dbbf7a5ce31fcfc",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 1962,
+    "candidatesTokenCount": 916,
+    "totalTokenCount": 2878,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1962
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\"reference_id\": \"S001\", \"status\": \"matched\", \"generated_locator\": \"P1, P2\", \"generated_quote\": \"Table 14.3.2.1.2\\nClinical Safety Laboratory Tests – Haematology Change from Baseline over time\", \"reason\": \"The table number and title match the reference text across P1 and P2.\"},\n    {\"reference_id\": \"S002\", \"status\": \"partial\", \"generated_locator\": \"P3\", \"generated_quote\": \"[DEFAULT] Safety Analysis Set\", \"reason\": \"The safety population is indicated as Safety Analysis Set rather than Safety Population, and marked with [DEFAULT].\"},\n    {\"reference_id\": \"S003\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"The column header 'All participants' is absent.\"},\n    {\"reference_id\": \"S004\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"The treatment column 'RESP301tds' is absent.\"},\n    {\"reference_id\": \"S005\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"The treatment column 'RESP301qd' is absent.\"},\n    {\"reference_id\": \"S006\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"The treatment column 'RESP301bd' is absent.\"},\n    {\"reference_id\": \"S007\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"The treatment column 'RESP301tdsHR' is absent.\"},\n    {\"reference_id\": \"S008\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"The specific parameter 'Basophils (%)' is missing; generic placeholders are used.\"},\n    {\"reference_id\": \"S009\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"The specific visit/timepoint 'Day 1' is missing.\"},\n    {\"reference_id\": \"S010\", \"status\": \"matched\", \"generated_locator\": \"T1R4C1\", \"generated_quote\": \"    n\", \"reason\": \"The sample size statistic row 'n' is present.\"},\n    {\"reference_id\": \"S011\", \"status\": \"partial\", \"generated_locator\": \"T1R5C1\", \"generated_quote\": \"    Mean (SD)\", \"reason\": \"Mean is presented combined with SD rather than as a separate row.\"},\n    {\"reference_id\": \"S012\", \"status\": \"partial\", \"generated_locator\": \"T1R5C1\", \"generated_quote\": \"    Mean (SD)\", \"reason\": \"SD is presented combined with Mean rather than as a separate row.\"},\n    {\"reference_id\": \"S013\", \"status\": \"matched\", \"generated_locator\": \"T1R6C1\", \"generated_quote\": \"    Median\", \"reason\": \"The Median statistic row is present.\"},\n    {\"reference_id\": \"S014\", \"status\": \"missing\", \"generated_locator\": \"\", \"generated_quote\": \"\", \"reason\": \"The first and third quartiles statistic row ('Q1-Q3') is missing.\"},\n    {\"reference_id\": \"S015\", \"status\": \"matched\", \"generated_locator\": \"T1R7C1\", \"generated_quote\": \"    Min, Max\", \"reason\": \"The minimum and maximum statistic row ('Min, Max') matches the requirement.\"},\n    {\"reference_id\": \"S016\", \"status\": \"partial\", \"generated_locator\": \"T1R8C1\", \"generated_quote\": \"  ...\", \"reason\": \"Repetition is indicated by ellipsis and a repeated template block rather than explicit parameter repetition instruction.\"}\n  ],\n  \"extra_findings\": []\n}",
+  "seconds": 6.719
+}
