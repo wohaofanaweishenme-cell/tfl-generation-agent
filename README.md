@@ -101,6 +101,8 @@ On 2026-12-10 the final-agent set gave 65 passed, 1 skipped (the skip needs `gra
 
 ## Reproduce the reported results
 
+All results (per case, per element, judge variance, ablation, success and failure examples) are collected in **[evaluation/results/](evaluation/results/README.md)** as Markdown and CSV.
+
 ### Held-out test (RP6530-2101, 7 tables)
 
 Reported in `Heldout_Summary.md` (run of 2026-12-10, 3 judgings per shell):
@@ -143,7 +145,7 @@ generic_template_library/   approved generic template library v1.0.0 (read-only 
 library/                    six-study source library: 431 shells + the source SAP PDFs
 knowledge/                  clinical convention KB (YAML)
 prompts/, schemas/          prompts and JSON schemas
-evaluation/                 data manifest, dev and test sets, freeze manifest
+evaluation/                 data manifest, dev and test sets, freeze manifest, results/ (all evaluation results)
 demo_cache/                 cached model responses for key-free replay
 notebooks/                  Colab notebooks (34, 35, 36 are the final ones; 01–33 are earlier phases)
 tests/                      pytest suite
