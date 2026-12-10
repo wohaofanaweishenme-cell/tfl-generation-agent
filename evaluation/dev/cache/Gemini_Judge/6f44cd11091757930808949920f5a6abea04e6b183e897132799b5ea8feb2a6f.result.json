@@ -1,0 +1,21 @@
+{
+  "fingerprint": "6f44cd11091757930808949920f5a6abea04e6b183e897132799b5ea8feb2a6f",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 9080,
+    "candidatesTokenCount": 395,
+    "totalTokenCount": 9475,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 9080
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"requirements\": [\n    {\n      \"field\": \"statistics\",\n      \"requirement\": \"Report the number and percentage of patients for each analysis set\",\n      \"source_id\": \"TITLE\",\n      \"quote\": \"Number and Percentage of Patients in Each Analysis Set\"\n    },\n    {\n      \"field\": \"row_requirements\",\n      \"requirement\": \"Report categories for each analysis set including Full Analysis Set 1 (FAS1), Full Analysis Set 2 (FAS2), Full Analysis Set 3 (FAS3 with FAS 3.1 and FAS 3.2), and Safety Analysis Set (SAF)\",\n      \"source_id\": \"chunk:bacb24cc9f8722eae58a\",\n      \"quote\": \"5 ANALYSIS SETS/POPULATIONS 5.1 FULL ANALYSIS SET Full Analysis Set 1 – Primary population Full Analysis Set 1 (FAS1) includes all patients who meet eligibility (inclusion/exclusion) criteria and with a radionuclide bone scintigraphy and/or SPECT performed with 99mTc-DPD/99mTc-PYP/99mTc-HMDP. Full Analysis Set 2 – All FAS1 patients with positive scintigraphy (grade 1, 2 or 3) Full Analysis Set 2 (FAS2) is a subset of FAS1 patients with grading of cardiac retention equal to grade 1, grade 2 or grade 3.\"\n    },\n    {\n      \"field\": \"missing_data\",\n      \"requirement\": \"Missing data will not be imputed\",\n      \"source_id\": \"chunk:4d77519a2078e61ac00b\",\n      \"quote\": \"Missing data will not be imputed.\"\n    }\n  ]\n}",
+  "seconds": 5.683
+}

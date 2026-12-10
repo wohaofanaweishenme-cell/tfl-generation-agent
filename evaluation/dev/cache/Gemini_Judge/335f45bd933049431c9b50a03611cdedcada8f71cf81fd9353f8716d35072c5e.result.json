@@ -1,0 +1,21 @@
+{
+  "fingerprint": "335f45bd933049431c9b50a03611cdedcada8f71cf81fd9353f8716d35072c5e",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 4325,
+    "candidatesTokenCount": 691,
+    "totalTokenCount": 5016,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4325
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"claim_id\": 0,\n      \"status\": \"supported\",\n      \"reason\": \"The table covers FAS1 and FAS2, and FAS1 is a correct analysis population component.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 1,\n      \"status\": \"contradicted\",\n      \"reason\": \"The table title specifies FAS1, 2, not FAS2 & 3 (including 3.1, 3.1(ATTRv), 3.1(ATTRwt) and 3.2).\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 2,\n      \"status\": \"supported\",\n      \"reason\": \"Supported by the statistical methods section for quantitative variables.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 3,\n      \"status\": \"supported\",\n      \"reason\": \"Supported by the general statistical methodology for quantitative variables.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 4,\n      \"status\": \"supported\",\n      \"reason\": \"Supported by the statistical methodology for quantitative variables.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 5,\n      \"status\": \"supported\",\n      \"reason\": \"Supported by the statistical methodology for qualitative variables.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 6,\n      \"status\": \"supported\",\n      \"reason\": \"Supported by the statistical methodology for qualitative variables.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 7,\n      \"status\": \"supported\",\n      \"reason\": \"Supported by the statistical methodology for qualitative variables (binomial proportions).\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 8,\n      \"status\": \"supported\",\n      \"reason\": \"Supported by the statistical methodology stating Wilson score method will be used for binomial proportions.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 9,\n      \"status\": \"supported\",\n      \"reason\": \"Missing data handling states that missing data will not be imputed.\",\n      \"matched_reference_ids\": [\"R005\"]\n    },\n    {\n      \"claim_id\": 10,\n      \"status\": \"supported\",\n      \"reason\": \"Percentages for qualitative variables refer to filled data.\",\n      \"matched_reference_ids\": [\"R010\"]\n    },\n    {\n      \"claim_id\": 11,\n      \"status\": \"supported\",\n      \"reason\": \"Section 8.2 states that analyses will be provided overall and by subgroup defined in section 5.3.\",\n      \"matched_reference_ids\": []\n    }\n  ]\n}",
+  "seconds": 8.327
+}

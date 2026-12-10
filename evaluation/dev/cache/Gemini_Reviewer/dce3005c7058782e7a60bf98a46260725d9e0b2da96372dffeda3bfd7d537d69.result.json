@@ -1,0 +1,22 @@
+{
+  "fingerprint": "dce3005c7058782e7a60bf98a46260725d9e0b2da96372dffeda3bfd7d537d69",
+  "status": "response_received",
+  "model": "gemini-3.6-flash",
+  "http_status": 200,
+  "model_version": "gemini-3.6-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 2557,
+    "candidatesTokenCount": 721,
+    "totalTokenCount": 3278,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2557
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"decisions\": [\n    {\n      \"claim_id\": 0,\n      \"scope\": \"target_specific\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Matches the target table title directly.\"\n    },\n    {\n      \"claim_id\": 1,\n      \"scope\": \"target_specific\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Specifies summary statistics required for the analysis sets summary table.\"\n    },\n    {\n      \"claim_id\": 2,\n      \"scope\": \"target_specific\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Defines FAS1 population row for the analysis sets table.\"\n    },\n    {\n      \"claim_id\": 3,\n      \"scope\": \"target_specific\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Defines FAS2 population row for the analysis sets table.\"\n    },\n    {\n      \"claim_id\": 4,\n      \"scope\": \"target_specific\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Defines FAS3 population row for the analysis sets table.\"\n    },\n    {\n      \"claim_id\": 5,\n      \"scope\": \"target_specific\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Defines SAF population row for the analysis sets table.\"\n    },\n    {\n      \"claim_id\": 6,\n      \"scope\": \"study_wide_applies\",\n      \"role\": \"method_only\",\n      \"confidence\": \"likely\",\n      \"reason\": \"General rule for categorical/qualitative variable calculation.\"\n    },\n    {\n      \"claim_id\": 7,\n      \"scope\": \"study_wide_applies\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"likely\",\n      \"reason\": \"General rule for reporting qualitative variables, applicable to categorical summaries.\"\n    },\n    {\n      \"claim_id\": 8,\n      \"scope\": \"study_wide_applies\",\n      \"role\": \"method_only\",\n      \"confidence\": \"likely\",\n      \"reason\": \"General CI calculation methodology rule.\"\n    },\n    {\n      \"claim_id\": 9,\n      \"scope\": \"study_wide_applies\",\n      \"role\": \"method_only\",\n      \"confidence\": \"likely\",\n      \"reason\": \"General study-wide rule for missing data handling.\"\n    },\n    {\n      \"claim_id\": 10,\n      \"scope\": \"study_wide_applies\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"likely\",\n      \"reason\": \"General reporting breakdown instruction.\"\n    }\n  ],\n  \"groups\": [],\n  \"total_column\": {\n    \"decision\": \"unknown\",\n    \"claim_id\": null\n  }\n}",
+  "seconds": 3.123
+}

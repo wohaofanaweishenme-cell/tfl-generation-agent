@@ -1,0 +1,28 @@
+{
+  "fingerprint": "a0b675b5018ab788485a67599bd99a69a268b8bfa9a66abafea908174e33aa97",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 2495,
+    "candidatesTokenCount": 1137,
+    "totalTokenCount": 3632,
+    "cachedContentTokenCount": 773,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2495
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 773
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"reference_id\": \"S001\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R1C1\",\n      \"generated_quote\": \"Analysis Set\",\n      \"reason\": \"The stub header matches the required analysis set label.\"\n    },\n    {\n      \"reference_id\": \"S002\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Grade 0 column is missing.\"\n    },\n    {\n      \"reference_id\": \"S003\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Grade 1 column is missing.\"\n    },\n    {\n      \"reference_id\": \"S004\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Grade 2 column is missing.\"\n    },\n    {\n      \"reference_id\": \"S005\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Grade 3 column is missing.\"\n    },\n    {\n      \"reference_id\": \"S006\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Unknown grade column is missing.\"\n    },\n    {\n      \"reference_id\": \"S007\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R1C3\",\n      \"generated_quote\": \"Total\\n(N=xx)\",\n      \"reason\": \"The Total column with sample size N is present.\"\n    },\n    {\n      \"reference_id\": \"S008\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Selected row category with No and Yes subrows is missing.\"\n    },\n    {\n      \"reference_id\": \"S009\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R4C1\",\n      \"generated_quote\": \"  [CANDIDATE] Full Analysis Set 1\",\n      \"reason\": \"Full Analysis Set 1 is present as a row, but lacks the required No and Yes subrows.\"\n    },\n    {\n      \"reference_id\": \"S010\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R5C1\",\n      \"generated_quote\": \"  [CANDIDATE] Full Analysis Set 2\",\n      \"reason\": \"Full Analysis Set 2 is present as a row, but lacks the required No and Yes subrows.\"\n    },\n    {\n      \"reference_id\": \"S011\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R6C1\",\n      \"generated_quote\": \"  [CANDIDATE] Full Analysis Set 3\",\n      \"reason\": \"Full Analysis Set 3 is present as a row, but lacks the required No and Yes subrows.\"\n    },\n    {\n      \"reference_id\": \"S012\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"FAS4 row category is missing.\"\n    },\n    {\n      \"reference_id\": \"S013\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R7C1\",\n      \"generated_quote\": \"  [CANDIDATE] Safety Analysis Set\",\n      \"reason\": \"Safety Analysis Set is present as a row, but lacks the required No and Yes subrows.\"\n    },\n    {\n      \"reference_id\": \"S014\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R4C2\",\n      \"generated_quote\": \"xx (xx.x)\",\n      \"reason\": \"The statistic format is present as xx (xx.x) rather than xx (xx.x%).\"\n    }\n  ],\n  \"extra_findings\": [\n    {\n      \"generated_locator\": \"T1R1C2\",\n      \"generated_quote\": \"<<UNRESOLVED: Treatment group(s) / cohort(s) | Q001>>\\n(N=xx)\",\n      \"reason\": \"Unresolved placeholder column for treatment group/cohort is added instead of the grade columns specified in the shell.\"\n    },\n    {\n      \"generated_locator\": \"T1R2C1\",\n      \"generated_quote\": \"[DEFAULT] Enrolled\",\n      \"reason\": \"Enrolled row is not part of the reference shell.\"\n    }\n  ]\n}",
+  "seconds": 7.277
+}

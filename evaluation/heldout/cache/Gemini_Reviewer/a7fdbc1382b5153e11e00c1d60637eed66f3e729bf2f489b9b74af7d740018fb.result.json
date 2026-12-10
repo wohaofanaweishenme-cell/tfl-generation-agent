@@ -1,0 +1,22 @@
+{
+  "fingerprint": "a7fdbc1382b5153e11e00c1d60637eed66f3e729bf2f489b9b74af7d740018fb",
+  "status": "response_received",
+  "model": "gemini-3.6-flash",
+  "http_status": 200,
+  "model_version": "gemini-3.6-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 3569,
+    "candidatesTokenCount": 832,
+    "totalTokenCount": 4401,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3569
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\"decisions\": [{\"claim_id\": 0, \"scope\": \"target_specific\", \"role\": \"display_requirement\", \"confidence\": \"confirmed\", \"reason\": \"Target endpoint specified in table title.\"}, {\"claim_id\": 1, \"scope\": \"target_specific\", \"role\": \"display_requirement\", \"confidence\": \"confirmed\", \"reason\": \"Target endpoint specified in table title.\"}, {\"claim_id\": 2, \"scope\": \"target_specific\", \"role\": \"display_requirement\", \"confidence\": \"confirmed\", \"reason\": \"Target analysis population specified in table title.\"}, {\"claim_id\": 3, \"scope\": \"target_specific\", \"role\": \"definition_only\", \"confidence\": \"confirmed\", \"reason\": \"Definition of Objective/Overall Response Rate.\"}, {\"claim_id\": 4, \"scope\": \"target_specific\", \"role\": \"display_requirement\", \"confidence\": \"confirmed\", \"reason\": \"Specific statistics and method for ORR summary.\"}, {\"claim_id\": 6, \"scope\": \"target_specific\", \"role\": \"definition_only\", \"confidence\": \"confirmed\", \"reason\": \"Definition of Clinical Benefit Rate.\"}, {\"claim_id\": 7, \"scope\": \"target_specific\", \"role\": \"display_requirement\", \"confidence\": \"confirmed\", \"reason\": \"Specific statistics and method for CBR summary.\"}, {\"claim_id\": 8, \"scope\": \"target_specific\", \"role\": \"display_requirement\", \"confidence\": \"confirmed\", \"reason\": \"Explicit requirement for 95% CIs for CBR.\"}, {\"claim_id\": 9, \"scope\": \"target_specific\", \"role\": \"definition_only\", \"confidence\": \"confirmed\", \"reason\": \"Definition of ITT population.\"}, {\"claim_id\": 10, \"scope\": \"study_wide_applies\", \"role\": \"definition_only\", \"confidence\": \"likely\", \"reason\": \"General rule regarding ITT usage for efficacy assessments.\"}, {\"claim_id\": 11, \"scope\": \"study_wide_applies\", \"role\": \"display_requirement\", \"confidence\": \"likely\", \"reason\": \"General rule applying ITT analysis set to efficacy tables.\"}, {\"claim_id\": 12, \"scope\": \"study_wide_applies\", \"role\": \"display_requirement\", \"confidence\": \"likely\", \"reason\": \"Duplicate general rule for ITT analysis set.\"}, {\"claim_id\": 13, \"scope\": \"study_wide_applies\", \"role\": \"method_only\", \"confidence\": \"likely\", \"reason\": \"General calculation rule for percentage denominators.\"}, {\"claim_id\": 14, \"scope\": \"study_wide_applies\", \"role\": \"display_requirement\", \"confidence\": \"likely\", \"reason\": \"General rule specifying treatment group breakdown and overall column.\"}, {\"claim_id\": 15, \"scope\": \"study_wide_applies\", \"role\": \"display_requirement\", \"confidence\": \"likely\", \"reason\": \"General summary statistics rule for discrete data.\"}, {\"claim_id\": 16, \"scope\": \"study_wide_applies\", \"role\": \"display_requirement\", \"confidence\": \"likely\", \"reason\": \"General rule for presenting 95% CIs for categorical data.\"}, {\"claim_id\": 17, \"scope\": \"study_wide_applies\", \"role\": \"method_only\", \"confidence\": \"likely\", \"reason\": \"Formatting rule regarding zero counts.\"}, {\"claim_id\": 18, \"scope\": \"study_wide_applies\", \"role\": \"display_requirement\", \"confidence\": \"likely\", \"reason\": \"General display rule for missing data row.\"}], \"groups\": [], \"total_column\": {\"decision\": \"yes\", \"claim_id\": 14}}",
+  "seconds": 4.477
+}

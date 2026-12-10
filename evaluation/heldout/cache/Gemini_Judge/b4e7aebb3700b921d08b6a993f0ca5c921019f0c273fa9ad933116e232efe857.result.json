@@ -1,0 +1,21 @@
+{
+  "fingerprint": "b4e7aebb3700b921d08b6a993f0ca5c921019f0c273fa9ad933116e232efe857",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 3493,
+    "candidatesTokenCount": 736,
+    "totalTokenCount": 4229,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3493
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"claim_id\": 0,\n      \"status\": \"supported\",\n      \"reason\": \"The title confirms the analysis population is the Safety Analysis Set, which is explicitly supported by the context.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 1,\n      \"status\": \"supported\",\n      \"reason\": \"The definition of the Safety Population as all patients who receive at least 1 dose of study medication is directly supported by the context.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 2,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by the text: all demographic and baseline summaries will be based on all the patients in the Safety analysis Set, matching requirement R001.\",\n      \"matched_reference_ids\": [\"R001\"]\n    },\n    {\n      \"claim_id\": 3,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by the SAP text stating continuous variables will be summarized using descriptive statistics (n, mean, Standard Deviation, median, minimum, maximum), satisfying R007.\",\n      \"matched_reference_ids\": [\"R007\"]\n    },\n    {\n      \"claim_id\": 4,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by the SAP text stating categorical variables will be summarized using frequencies and percentages, satisfying R008.\",\n      \"matched_reference_ids\": [\"R008\"]\n    },\n    {\n      \"claim_id\": 5,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by the SAP text specifying summaries will be presented by treatment groups and overall, satisfying R002.\",\n      \"matched_reference_ids\": [\"R002\"]\n    },\n    {\n      \"claim_id\": 6,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by the SAP context which states demographic and baseline characteristics will also be summarized by metastasis type (de novo metastasis, recurrent (loco regional/distal) metastasis) and overall.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 7,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by the text defining the denominator for percentages as the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest, matching R010.\",\n      \"matched_reference_ids\": [\"R010\"]\n    },\n    {\n      \"claim_id\": 8,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by the SAP general methodology section stating that where appropriate, 95% Confidence Intervals (CIs) will be presented for discrete data.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 9,\n      \"status\": \"supported\",\n      \"reason\": \"Directly supported by the SAP general methodology section specifying that a row denoted 'Missing' will be included in count tabulations.\",\n      \"matched_reference_ids\": []\n    }\n  ]\n}",
+  "seconds": 5.704
+}

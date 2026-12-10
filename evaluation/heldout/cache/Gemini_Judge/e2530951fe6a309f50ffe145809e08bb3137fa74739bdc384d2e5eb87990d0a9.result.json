@@ -1,0 +1,21 @@
+{
+  "fingerprint": "e2530951fe6a309f50ffe145809e08bb3137fa74739bdc384d2e5eb87990d0a9",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 2696,
+    "candidatesTokenCount": 672,
+    "totalTokenCount": 3368,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2696
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"claim_id\": 0,\n      \"status\": \"supported\",\n      \"reason\": \"The source context explicitly defines duration of treatment exposure as the time from first dose to last dose of drug.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 1,\n      \"status\": \"supported\",\n      \"reason\": \"The source context explicitly states that for each patient, treatment compliance is captured for each cycle in the eCRF and expressed as a percentage.\",\n      \"matched_reference_ids\": [\"R004\"]\n    },\n    {\n      \"claim_id\": 2,\n      \"status\": \"supported\",\n      \"reason\": \"The source context explicitly states that treatment compliance and treatment exposure will be summarized descriptively using n, mean, median, standard deviation, minimum and maximum values.\",\n      \"matched_reference_ids\": [\"R005\"]\n    },\n    {\n      \"claim_id\": 3,\n      \"status\": \"supported\",\n      \"reason\": \"The source context confirms that summaries will be provided for each treatment group.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 4,\n      \"status\": \"supported\",\n      \"reason\": \"The source context explicitly mentions that a descriptive summary of duration of treatment (days) will be provided by type of metastasis.\",\n      \"matched_reference_ids\": [\"R006\"]\n    },\n    {\n      \"claim_id\": 5,\n      \"status\": \"supported\",\n      \"reason\": \"The source context states that treatment compliance will be summarized descriptively per Cycle for each treatment group.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 6,\n      \"status\": \"supported\",\n      \"reason\": \"The title explicitly identifies the population as the Safety Analysis Set.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 7,\n      \"status\": \"supported\",\n      \"reason\": \"The source context notes that the population will include data from patients who have received at least 1 dose of study medication, and notes that per definition ITT and Safety population are similar.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 8,\n      \"status\": \"supported\",\n      \"reason\": \"The source context explicitly states that a row denoted 'Missing' will be included in count tabulations.\",\n      \"matched_reference_ids\": []\n    },\n    {\n      \"claim_id\": 9,\n      \"status\": \"supported\",\n      \"reason\": \"The source context explicitly specifies that unless otherwise specified, the denominator for percentages will be the number of patients with a non-missing assessment in a given treatment group within the analysis population of interest.\",\n      \"matched_reference_ids\": []\n    }\n  ]\n}",
+  "seconds": 5.91
+}

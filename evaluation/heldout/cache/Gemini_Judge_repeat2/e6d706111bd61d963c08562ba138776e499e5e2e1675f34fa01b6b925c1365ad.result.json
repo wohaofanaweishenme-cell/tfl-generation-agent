@@ -1,0 +1,28 @@
+{
+  "fingerprint": "e6d706111bd61d963c08562ba138776e499e5e2e1675f34fa01b6b925c1365ad",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 3547,
+    "candidatesTokenCount": 1343,
+    "totalTokenCount": 4890,
+    "cachedContentTokenCount": 1738,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3547
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1738
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"reference_id\": \"S001\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R2C1\",\n      \"generated_quote\": \"Hemoglobin\",\n      \"reason\": \"Hematology parameters are presented as rows without units, omitting the required 'Parmeter (unit): xxxxxxx (xxx)' header specification.\"\n    },\n    {\n      \"reference_id\": \"S002\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"P3\",\n      \"generated_quote\": \"Safety Analysis Set\",\n      \"reason\": \"Analysis population statement is correctly present.\"\n    },\n    {\n      \"reference_id\": \"S003\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R1C2\",\n      \"generated_quote\": \"Tenalisib 800 mg BID\\n(N=xx)\",\n      \"reason\": \"Treatment column header matches specification.\"\n    },\n    {\n      \"reference_id\": \"S004\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R1C3\",\n      \"generated_quote\": \"Tenalisib 1200 mg BID\\n(N=xx)\",\n      \"reason\": \"Treatment column header matches specification.\"\n    },\n    {\n      \"reference_id\": \"S005\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R1C4\",\n      \"generated_quote\": \"overall\\n(N=xx)\",\n      \"reason\": \"Total/Overall column header matches specification.\"\n    },\n    {\n      \"reference_id\": \"S006\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Sub-column for 'Actual values' under treatment groups is not present.\"\n    },\n    {\n      \"reference_id\": \"S007\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Sub-column for 'Change from baseline values' under treatment groups is not present.\"\n    },\n    {\n      \"reference_id\": \"S008\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"The visit block 'Baseline' is missing; replaced by generic 'for each cycle'.\"\n    },\n    {\n      \"reference_id\": \"S009\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"The visit block 'Cycle 1 Day 1' is missing; replaced by generic 'for each cycle'.\"\n    },\n    {\n      \"reference_id\": \"S010\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R4C1\",\n      \"generated_quote\": \"    n\",\n      \"reason\": \"Presented as lowercase 'n' instead of summary statistic 'N'.\"\n    },\n    {\n      \"reference_id\": \"S011\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R5C1\",\n      \"generated_quote\": \"    Mean (SD)\",\n      \"reason\": \"Mean is combined with SD as 'Mean (SD)' rather than a separate row.\"\n    },\n    {\n      \"reference_id\": \"S012\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R5C1\",\n      \"generated_quote\": \"    Mean (SD)\",\n      \"reason\": \"SD is combined with Mean as 'Mean (SD)' rather than a separate row.\"\n    },\n    {\n      \"reference_id\": \"S013\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R6C1\",\n      \"generated_quote\": \"    Median\",\n      \"reason\": \"Summary statistic Median is present.\"\n    },\n    {\n      \"reference_id\": \"S014\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R7C1\",\n      \"generated_quote\": \"    Min, Max\",\n      \"reason\": \"Summary statistic Min, Max is present.\"\n    },\n    {\n      \"reference_id\": \"S015\",\n      \"status\": \"contradicted\",\n      \"generated_locator\": \"P5\",\n      \"generated_quote\": \"[DEFAULT] Baseline is defined as the last non-missing value on or before the first dose of study treatment.\",\n      \"reason\": \"Footnote defines baseline as 'on or before the first dose of study treatment' instead of 'the last pre-treatment measurement taken on or before Cycle 1 Day 1'.\"\n    },\n    {\n      \"reference_id\": \"S016\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Footnote 'Only scheduled visits are included in the table.' is missing.\"\n    },\n    {\n      \"reference_id\": \"S017\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"Footnote 'EOT: End of Treatment; NE: Non-Estimable.' is missing.\"\n    },\n    {\n      \"reference_id\": \"S018\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R8C1\",\n      \"generated_quote\": \"  ...\",\n      \"reason\": \"Instruction/continuation ellipsis indicates continuation for visits and parameters.\"\n    }\n  ],\n  \"extra_findings\": []\n}",
+  "seconds": 9.059
+}

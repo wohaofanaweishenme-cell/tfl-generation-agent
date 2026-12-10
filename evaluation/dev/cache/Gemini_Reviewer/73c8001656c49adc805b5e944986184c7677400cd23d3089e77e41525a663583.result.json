@@ -1,0 +1,22 @@
+{
+  "fingerprint": "73c8001656c49adc805b5e944986184c7677400cd23d3089e77e41525a663583",
+  "status": "response_received",
+  "model": "gemini-3.6-flash",
+  "http_status": 200,
+  "model_version": "gemini-3.6-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 3276,
+    "candidatesTokenCount": 818,
+    "totalTokenCount": 4094,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3276
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"decisions\": [\n    {\n      \"claim_id\": 0,\n      \"scope\": \"target_specific\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Explicitly identifies the target table shell for Safety Medical History.\"\n    },\n    {\n      \"claim_id\": 1,\n      \"scope\": \"target_specific\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Explicitly specifies tabulation of medical history results.\"\n    },\n    {\n      \"claim_id\": 2,\n      \"scope\": \"target_specific\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Specifies Safety Population as the analysis population for the medical history table.\"\n    },\n    {\n      \"claim_id\": 3,\n      \"scope\": \"target_specific\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Directs that medical history results be tabulated by treatment.\"\n    },\n    {\n      \"claim_id\": 4,\n      \"scope\": \"target_specific\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Specifies baseline/screening timepoint for medical history data display.\"\n    },\n    {\n      \"claim_id\": 5,\n      \"scope\": \"target_specific\",\n      \"role\": \"method_only\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Refers to coding explanation for medical history, suitable for a table footnote or method note.\"\n    },\n    {\n      \"claim_id\": 6,\n      \"scope\": \"study_wide_applies\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"likely\",\n      \"reason\": \"General continuous statistics rule applicable if continuous medical history variables are summarized.\"\n    },\n    {\n      \"claim_id\": 7,\n      \"scope\": \"study_wide_applies\",\n      \"role\": \"display_requirement\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"General rule for categorical variables directly applies to medical history categories.\"\n    },\n    {\n      \"claim_id\": 9,\n      \"scope\": \"study_wide_applies\",\n      \"role\": \"method_only\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Formatting rule regarding zero counts applies study-wide to categorical summaries.\"\n    },\n    {\n      \"claim_id\": 10,\n      \"scope\": \"study_wide_applies\",\n      \"role\": \"method_only\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Decimal place precision rule for continuous summary statistics across tables.\"\n    },\n    {\n      \"claim_id\": 11,\n      \"scope\": \"study_wide_applies\",\n      \"role\": \"method_only\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"Formatting rule regarding 100% percentages applies study-wide.\"\n    },\n    {\n      \"claim_id\": 12,\n      \"scope\": \"study_wide_applies\",\n      \"role\": \"method_only\",\n      \"confidence\": \"confirmed\",\n      \"reason\": \"General missing data handling rule applicable to all summary tables.\"\n    }\n  ],\n  \"groups\": [],\n  \"total_column\": {\n    \"decision\": \"unknown\",\n    \"claim_id\": null\n  }\n}",
+  "seconds": 3.198
+}

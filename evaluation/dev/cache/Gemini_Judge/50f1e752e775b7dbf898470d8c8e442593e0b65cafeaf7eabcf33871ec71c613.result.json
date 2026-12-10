@@ -1,0 +1,21 @@
+{
+  "fingerprint": "50f1e752e775b7dbf898470d8c8e442593e0b65cafeaf7eabcf33871ec71c613",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 1805,
+    "candidatesTokenCount": 722,
+    "totalTokenCount": 2527,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1805
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"reference_id\": \"S001\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"P2\",\n      \"generated_quote\": \"Prevalence of Patients with Cardiac Fixation at the Radionuclide Bone Scintigraphy and / or SPECT Performed – FAS1\",\n      \"reason\": \"The population FAS1 is explicitly identified in the title paragraph (and also confirmed in paragraph P3).\"\n    },\n    {\n      \"reference_id\": \"S002\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R1C3\",\n      \"generated_quote\": \"Total\\n(N=xx)\",\n      \"reason\": \"The Total column with an N header is present.\"\n    },\n    {\n      \"reference_id\": \"S003\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R1C1\",\n      \"generated_quote\": \"Variable\",\n      \"reason\": \"The column header 'Variable' matches 'Variable(s)' in semantic function and location.\"\n    },\n    {\n      \"reference_id\": \"S004\",\n      \"status\": \"missing\",\n      \"generated_locator\": \"\",\n      \"generated_quote\": \"\",\n      \"reason\": \"The required row label 'Prevalence of patients with cardiac fixation at the radionuclide bone scintigraphy and /or SPECT performed' is not present in the table body.\"\n    },\n    {\n      \"reference_id\": \"S005\",\n      \"status\": \"contradicted\",\n      \"generated_locator\": \"T1R7C1\",\n      \"generated_quote\": \"  [REVIEW] 95% CI\",\n      \"reason\": \"The table specifies '[REVIEW] 95% CI' instead of the required row label 'IC95%' and marks it as an unconfirmed review item.\"\n    },\n    {\n      \"reference_id\": \"S006\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R3C3\",\n      \"generated_quote\": \"xx (xx.x)\",\n      \"reason\": \"The format 'xx (xx.x)' lacks the required percent symbol '%' specified in 'xx (xx.x%)'.\"\n    },\n    {\n      \"reference_id\": \"S007\",\n      \"status\": \"contradicted\",\n      \"generated_locator\": \"T1R7C3\",\n      \"generated_quote\": \"(xx.x, xx.x)\",\n      \"reason\": \"The format '(xx.x, xx.x)' contradicts the required format '[xx.x% - xx.x%]' with square brackets, hyphen separator, and percent signs.\"\n    }\n  ],\n  \"extra_findings\": [\n    {\n      \"generated_locator\": \"T1R1C2\",\n      \"generated_quote\": \"<<UNRESOLVED: Treatment group(s) / cohort(s) | Q001>>\\n(N=xx)\",\n      \"reason\": \"Unresolved placeholder column for treatment group/cohort added where only Total column is specified.\"\n    }\n  ]\n}",
+  "seconds": 5.905
+}

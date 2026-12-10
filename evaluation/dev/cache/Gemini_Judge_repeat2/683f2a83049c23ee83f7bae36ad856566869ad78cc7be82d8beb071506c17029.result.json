@@ -1,0 +1,28 @@
+{
+  "fingerprint": "683f2a83049c23ee83f7bae36ad856566869ad78cc7be82d8beb071506c17029",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 4789,
+    "candidatesTokenCount": 901,
+    "totalTokenCount": 5690,
+    "cachedContentTokenCount": 2922,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4789
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2922
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"assessments\": [\n    {\n      \"reference_id\": \"S001\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"P3\",\n      \"generated_quote\": \"Safety Population\",\n      \"reason\": \"The safety population requirement is fully matched in the document title/header paragraphs.\"\n    },\n    {\n      \"reference_id\": \"S002\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R11C1\",\n      \"generated_quote\": \"[DEFAULT] Sex, n (%)\",\n      \"reason\": \"The table includes Male and Female under Sex, but labels the variable 'Sex' instead of 'Gender' and lacks the categorical Total subrow.\"\n    },\n    {\n      \"reference_id\": \"S003\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R14C1\",\n      \"generated_quote\": \"[DEFAULT] Race, n (%)\",\n      \"reason\": \"The generated Race block uses FDA standard race categories (e.g. American Indian or Alaska Native, Asian, Black or African American, White, Other) instead of the required categories Caucasian, Black, Coloured, Other, Total.\"\n    },\n    {\n      \"reference_id\": \"S004\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R2C1\",\n      \"generated_quote\": \"[DEFAULT] Age ([REVIEW] years)\",\n      \"reason\": \"Continuous variable block for Age is present with descriptive statistics.\"\n    },\n    {\n      \"reference_id\": \"S005\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R25C1\",\n      \"generated_quote\": \"[DEFAULT] Weight ([REVIEW] kg)\",\n      \"reason\": \"Continuous variable block for Weight (kg) is present with descriptive statistics.\"\n    },\n    {\n      \"reference_id\": \"S006\",\n      \"status\": \"contradicted\",\n      \"generated_locator\": \"T1R31C1\",\n      \"generated_quote\": \"[DEFAULT] Height ([REVIEW] cm)\",\n      \"reason\": \"The specification requires Height in meters (m), but the generated table specifies Height in cm.\"\n    },\n    {\n      \"reference_id\": \"S007\",\n      \"status\": \"matched\",\n      \"generated_locator\": \"T1R37C1\",\n      \"generated_quote\": \"[DEFAULT] Body mass index ([REVIEW] kg/m^2)\",\n      \"reason\": \"Continuous variable block for Body mass index / BMI (kg/m^2) is present with descriptive statistics.\"\n    },\n    {\n      \"reference_id\": \"S008\",\n      \"status\": \"partial\",\n      \"generated_locator\": \"T1R4C1\",\n      \"generated_quote\": \"  Mean (SD)\",\n      \"reason\": \"Statistics are grouped as Mean (SD), Q1, Q3, and Min, Max rather than having individual rows for Mean, SD, and Q1-Q3 / Min-Max.\"\n    }\n  ],\n  \"extra_findings\": [\n    {\n      \"generated_locator\": \"T1R8C1\",\n      \"generated_quote\": \"[DEFAULT] Age group, n (%)\",\n      \"reason\": \"Categorical Age group variable block was added beyond the specified shell requirements.\"\n    },\n    {\n      \"generated_locator\": \"T1R21C1\",\n      \"generated_quote\": \"[REVIEW] Ethnicity, n (%)\",\n      \"reason\": \"Ethnicity categorical block was added beyond the specified shell requirements.\"\n    },\n    {\n      \"generated_locator\": \"T1R43C1\",\n      \"generated_quote\": \"[REVIEW] ECOG performance status, n (%)\",\n      \"reason\": \"ECOG performance status categorical block was added beyond the specified shell requirements.\"\n    }\n  ]\n}",
+  "seconds": 6.53
+}

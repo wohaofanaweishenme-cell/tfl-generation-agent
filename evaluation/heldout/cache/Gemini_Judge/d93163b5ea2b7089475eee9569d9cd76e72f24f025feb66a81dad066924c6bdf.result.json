@@ -1,0 +1,21 @@
+{
+  "fingerprint": "d93163b5ea2b7089475eee9569d9cd76e72f24f025feb66a81dad066924c6bdf",
+  "status": "response_received",
+  "http_status": 200,
+  "model_version": "gemini-3.8-flash",
+  "finish_reason": "STOP",
+  "usage": {
+    "promptTokenCount": 13737,
+    "candidatesTokenCount": 752,
+    "totalTokenCount": 14489,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 13737
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "raw_text": "{\n  \"requirements\": [\n    {\n      \"field\": \"analysis_population\",\n      \"requirement\": \"The analysis will be conducted using the Safety Analysis Set, which includes all patients who receive at least 1 dose of study medication.\",\n      \"source_id\": \"chunk:b2cafa0de56c60711665\",\n      \"quote\": \"The Safety Population will include all patients who receive at least 1 dose of the study medication. This population will be used for safety analysis.\"\n    },\n    {\n      \"field\": \"treatment_groups\",\n      \"requirement\": \"Summaries will be presented by treatment group (Group 1: Tenalisib 800 mg BID, Group 2: Tenalisib 1200 mg BID) and overall.\",\n      \"source_id\": \"chunk:155df904e1679db814d8\",\n      \"quote\": \"All the patient data will be summarized by treatment group and overall.\"\n    },\n    {\n      \"field\": \"endpoint\",\n      \"requirement\": \"Duration of treatment exposure is calculated as: Treatment Exposure (day) = Last day of dosing – First Day of dosing + 1.\",\n      \"source_id\": \"chunk:d342cfd01c1c18d7417d\",\n      \"quote\": \"The duration of treatment (Treatment exposure) to the study medication for patient will be calculated as:\\nTreatment Exposure (day) = Last day of dosing – First Day of dosing + 1\"\n    },\n    {\n      \"field\": \"endpoint\",\n      \"requirement\": \"Treatment compliance is captured for each cycle in the eCRF and expressed as a percentage.\",\n      \"source_id\": \"chunk:d342cfd01c1c18d7417d\",\n      \"quote\": \"For each patient, the treatment compliance is captured for each cycle in the eCRF and is expressed as percentage.\"\n    },\n    {\n      \"field\": \"statistics\",\n      \"requirement\": \"Treatment exposure and compliance will be summarized descriptively using n, mean, median, standard deviation, minimum, and maximum values.\",\n      \"source_id\": \"chunk:5a165c5c7c70c1214a61\",\n      \"quote\": \"Treatment compliance and the treatment exposure will be summarized descriptively (n, mean, median, standard deviation, minimum and maximum values)\"\n    },\n    {\n      \"field\": \"row_requirements\",\n      \"requirement\": \"A descriptive summary of duration of treatment (days) will be provided for each treatment group and by type of metastasis.\",\n      \"source_id\": \"chunk:d342cfd01c1c18d7417d\",\n      \"quote\": \"A descriptive summary of duration of treatment (days) will be provided for each treatment group and by type of metastasis.\"\n    },\n    {\n      \"field\": \"timepoints\",\n      \"requirement\": \"Treatment compliance will be summarized descriptively per cycle for each treatment group.\",\n      \"source_id\": \"chunk:d342cfd01c1c18d7417d\",\n      \"quote\": \"The treatment compliance, will be summarized descriptively per Cycle for each treatment group.\"\n    }\n  ]\n}",
+  "seconds": 5.991
+}
