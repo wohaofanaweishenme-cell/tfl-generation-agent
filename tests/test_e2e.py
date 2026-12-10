@@ -23,3 +23,15 @@ def test_compare_retrieval():
     assert compare_retrieval(a, a)[0] == {"case_id": "c", "identical_evidence": True, "evidence_jaccard": 1.0}
     b = {"c": {"primary_ids": ["1"], "supplementary_ids": ["4"]}}
     assert compare_retrieval(a, b)[0]["evidence_jaccard"] == 0.25
+
+
+def test_colab_notebooks_compile():
+    import ast
+    from pathlib import Path
+    import nbformat
+    root = Path(__file__).resolve().parents[1] / "notebooks"
+    for name in ("33_Validation_v2_KB_Ablation_Colab.ipynb", "34_E2E_Full_Pipeline_Colab.ipynb"):
+        nb = nbformat.read(root / name, 4)
+        for cell in nb.cells:
+            if cell.cell_type == "code":
+                ast.parse(cell.source)
