@@ -50,6 +50,9 @@ def _columns(spec, style):
         subs = _vals(coded["split_categories"])
     if cfg.get("event_counts"):
         subs = [x for s in subs for x in ((s or "n (%)"), "E")]
+    if cfg.get("ci_subcolumn"):
+        # A required CI gets its own sub-column under each group (n (%) | 95% CI).
+        subs = [x for s in subs for x in (((s or "n (%)"), "95% CI") if s != "E" else (s,))]
     cols, spans = [], []
     for label, ntext in groups:
         for s in subs:
@@ -69,6 +72,8 @@ def _ph(kind, col, style):
     fmt = style["statistic_formats"]
     if col.sub == "E":
         return "xx"
+    if col.sub == "95% CI":
+        return "x.x, x.x"  # compact: one CI sub-column per group
     if kind in fmt:
         return fmt[kind]["placeholder"]
     return fmt["n_pct"]["placeholder"]
@@ -207,7 +212,11 @@ def render(spec, style, out_path):
     table = doc.add_table(rows=nhead + len(rows), cols=ncols)
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     no_table_borders(table)
-    stub_w = min(3.6, usable * (0.30 if ncols > 6 else 0.38))
+    stub_w = min(3.6, usable * (0.22 if ncols > 10 else 0.30 if ncols > 6 else 0.38))
+    page_style = style
+    if ncols > 10:
+        # Wide tables (e.g. n (%) | 95% CI under each group): smaller table font only.
+        style = dict(style, page=dict(style["page"], font_size_pt=max(6, style["page"]["font_size_pt"] - 2)))
     other_w = (usable - stub_w) / max(1, ncols - 1)
     widths = [stub_w] + [other_w] * (ncols - 1)
 
@@ -292,6 +301,7 @@ def render(spec, style, out_path):
         set_cell_border(table.rows[-1].cells[ci], bottom="single")
     fix_table_layout(table, widths, nhead)
 
+    style = page_style
     tight(doc.add_paragraph())
     last = notes_block(doc, spec, style) or doc.paragraphs[-1]
     name = bookmark(first, last, spec["output_id"])

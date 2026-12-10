@@ -31,3 +31,8 @@ Design notes
 - Footnotes (enhanced mode): one note per SAP sentence (`sentence_of` expands the verbatim quote to its sentence) instead of concatenated fragments; KB `global_footnotes` add N / n / Events abbreviation notes with the population name.
 - `agent/e2e_experiment.py` + `notebooks/34_E2E_Full_Pipeline_Colab.ipynb`: fresh BGE retrieval, fresh DeepSeek calls in a new cache directory, validation v2, study profile, KB, judge with 2 repeat judgings. Judge reference extraction is reused from the formal cache when found (agent-independent).
 - Colab paths: notebooks look in `Colab Notebooks/agent/ultra` first, then `final presentation`; outputs go to `ultra/`.
+
+## A+B round
+- A: `parse_schedule` reads a schedule-of-events header ("Visit S1 1 2 ... Visit Day -45 to -16 0 1 ...") deterministically into "Visit 4 (Day 14)" style visits (verbatim header as quote; screening and undated visits left out); it replaces prose visits when found. Profile prompt v3: dosing regimens become groups when no arm names exist.
+- B: a target-specific CI (or a CI named in the title) gets its own "95% CI" sub-column under each group (`config.ci_subcolumn`, renderer); event counts named in the SAP add the E sub-column for coded-term tables. Wide tables use a 2 pt smaller table font. Study-wide CI rules do not add CI columns.
+- Finding: RESP30X arm names (RESP301tds etc.) and its visit schedule are not in the SAP body text (only in the shells / an unextracted table), so they cannot be recovered from evidence.

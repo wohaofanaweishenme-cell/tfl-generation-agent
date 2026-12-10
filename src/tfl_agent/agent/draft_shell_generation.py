@@ -651,6 +651,20 @@ def build_draft_spec(result, library, *, kb=None, enhanced=False, profile=None):
         config["comparison"]="none"
         issue("columns.comparison_columns","Confirm whether comparison columns/rows are needed; not rendered.","needs_review")
     if tid=="TBL_SHIFT_CROSSTAB": config["layout"]="matrix"
+    if enhanced and tid in ("TBL_CRITERION_COUNTS","TBL_RESPONSE_RATE","TBL_CODED_TERM_HIERARCHY") \
+            and not columns.get("statistic_columns"):
+        row_kinds={i.get("kind") for b in blocks for i in ((b.get("items") or {}).get("value") or [])}
+        # Only a target-specific CI (or one named in the title) changes the layout; a study-wide
+        # CI rule (e.g. 'binomial proportions get Wilson CIs') does not put a CI in every table.
+        ci_cs=[c for c in select("confidence_intervals",350) if c.get("applicability")=="target_specific"]
+        if (ci_cs or re.search(r"confidence interval|\b95\s*%\s*CI\b",title,re.I)) and not row_kinds&{"ci","rate_ci","estimate_ci"}:
+            config["ci_subcolumn"]=True  # a required CI needs a place in the layout
+            issue("columns.groups","Confirm CI sub-column placement under each group.","needs_review")
+        ev_cs=[c for c in claims if re.search(r"number of (?:adverse )?events|\bevents?\s*\(E\)|\bevent counts?\b",
+                                            str(c.get("value",""))+" "+str(c.get("exact_quote","")),re.I)]
+        if tid=="TBL_CODED_TERM_HIERARCHY" and ev_cs:
+            config["event_counts"]=True
+            issue("columns.groups","Confirm event-count (E) sub-column; SAP mentions event counts.","needs_review")
     for f in template["required_fields"]:
         if f["path"] not in ("title","population"):
             issue(f["path"],"Confirm required library field: "+f["label"],"needs_review")

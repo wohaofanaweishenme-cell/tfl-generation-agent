@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-VERSION = "study-profile-v2.1"
+VERSION = "study-profile-v3"
 MAX_CHUNKS = 16
 MAX_CHARS = 30000
 KEYWORDS = {
@@ -42,7 +42,7 @@ SYSTEM = """Extract STUDY-LEVEL facts from statistical analysis plan passages. T
 Use only the supplied passages. Every item needs chunk_id and an exact verbatim quote copied from that chunk; the label must be copied verbatim from the quote (case and spacing unchanged). Do not invent, translate or normalize names.
 The quote must give context: the whole sentence or table line that states the item (at least the label plus its surrounding words), never just the label alone.
 Return JSON with:
-- display_groups: treatment/vaccination groups as they should appear as column headers in summary tables, in protocol order, AFTER applying any pooling rule stated in the SAP (e.g. placebo recipients pooled across groups become one 'Placebo' group). When the SAP gives both a bare identifier and a descriptive name (e.g. a design table line 'Group 1 16 Full Drug X 4 placebo'), label = the descriptive intervention name ('Full Drug X'), not the bare identifier ('Group 1'). [] if not stated.
+- display_groups: treatment/vaccination groups as they should appear as column headers in summary tables, in protocol order, AFTER applying any pooling rule stated in the SAP (e.g. placebo recipients pooled across groups become one 'Placebo' group). When the SAP gives both a bare identifier and a descriptive name (e.g. a design table line 'Group 1 16 Full Drug X 4 placebo'), label = the descriptive intervention name ('Full Drug X'), not the bare identifier ('Group 1'). If no arm names are given, use the dosing regimens or interventions that define the randomized groups, each copied verbatim (e.g. from 'Drug X administered qd, bd, and tds alone or tds in combination with Y': 'qd', 'bd', 'tds', 'tds in combination with Y'). [] if not stated.
 - total_label: the SAP's own wording for an all-subjects column (e.g. 'All Participants', 'Total', 'Overall'), or null.
 - visits: scheduled visits/timepoints in order, each label as one complete designation as written (e.g. 'Visit 2', 'Day 7', 'Visit 1 (Days -9 to -3)'). Never a bare number, and do not split a range into two visits. [] if not stated.
 - analysis_sets: analysis sets/populations DEFINED in the SAP (a sentence saying who is included), in order, each once: use the full name and do not list its abbreviation as a separate set. [] if none.
@@ -191,11 +191,49 @@ def validate_profile(raw, chunks):
     return _tidy_lists(prof)
 
 
+_SCHED = re.compile(r"\bVisit\s+((?:S?\d+[A-Za-z]?(?:\s*\([A-Za-z ]{1,12}\))?\s+){3,})Visit\s+Day\s+"
+                    r"((?:-?\d+(?:\s+to\s+-?\d+)?\s+){3,})")
+_VID = re.compile(r"S?\d+[A-Za-z]?(?:\s*\([A-Za-z ]{1,12}\))?")
+_DAY = re.compile(r"-?\d+\s+to\s+-?\d+|-?\d+")
+
+
+def parse_schedule(corpus):
+    """Deterministic visit list from a schedule-of-events header such as
+    'Visit S1 1 2 3 4 5 6 (Exit) 7 Visit Day -45 to -16 0 1 7 14 168 336'.
+    Screening (S*) visits and visits without a day are left out. The quote is the
+    verbatim header; labels are composed from it ('Visit 4 (Day 14)')."""
+    for c in corpus:
+        flat = " ".join(str(c.get("text", "")).split())
+        m = _SCHED.search(flat + " ")
+        if not m:
+            continue
+        ids = _VID.findall(m.group(1))
+        days = _DAY.findall(m.group(2))
+        out = []
+        for vid, day in zip(ids, days):
+            vid, day = vid.strip(), " ".join(day.split())
+            if vid.upper().startswith("S") or day.startswith("-"):
+                continue
+            num, _, note = vid.partition("(")
+            note = note.rstrip(")").strip()
+            label = f"Visit {num.strip()} ({note + ', ' if note else ''}Day {day})"
+            out.append({"label": label, "chunk_id": c["chunk_id"], "quote": m.group(0).strip(),
+                        "pages": c.get("pages"), "composed_from": {"visit": vid, "day": day},
+                        "source": "schedule_table"})
+        if len(out) >= 3:
+            return out
+    return []
+
+
 def extract_profile(study_id, corpus, caller):
     """caller: GeminiReviewer-like object with call(payload, system, schema)."""
     chunks = select_chunks(corpus)
     raw, record = caller.call(payload(chunks), SYSTEM, SCHEMA) if chunks else (None, {"status": "no_chunks"})
     prof = validate_profile(raw, chunks)
+    sched = parse_schedule(corpus)
+    if sched:
+        # A parsed schedule of events is more complete than visits named in prose.
+        prof["visits_llm"], prof["visits"] = prof["visits"], sched[:MAX_ITEMS["visits"]]
     prof.update(study_id=study_id, status=record.get("status"), usage=record.get("usage"),
                 chunk_ids=[c["chunk_id"] for c in chunks], model=getattr(caller, "model", None))
     return prof

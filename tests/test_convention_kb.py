@@ -160,3 +160,20 @@ def test_abbreviation_footnotes_and_sentence_notes():
     claim = {"chunk_id": "c", "exact_quote": "referring to filled data", "value": "filled data"}
     assert sentence_of(claim, [chunk]) == ("Qualitative variables will be described using frequency and "
                                            "percentage (referring to filled data).")
+
+
+def test_target_specific_ci_gets_subcolumn(tmp_path):
+    from tfl_agent.agent.draft_shell_generation import generate_editable_draft
+    lib = load_generic_library(Path(__file__).resolve().parents[1] / "generic_template_library")
+    r = {"complete_candidate_pipeline": True, "recommended_template": "TBL_CRITERION_COUNTS", "proposed_preset": None,
+         "generation_authorized": False, "confirmed_template": None, "matching_protocol_valid": True,
+         "matching": {"rank_prefix": []}, "entry_id": "16", "sap_sha256": "a" * 64,
+         "target": {"title": "Number and Percentage of Participants Experiencing Solicited Reactogenicity Events with 95% Confidence Intervals",
+                    "output_type": "table"}, "source_chunks": [], "claim_audit": []}
+    spec, _, _ = build_draft_spec(r, lib, kb=load_convention_kb(), enhanced=True)
+    assert spec["config"].get("ci_subcolumn") is True
+    spec0, _, _ = build_draft_spec(r, lib, kb=load_convention_kb(), enhanced=False)
+    assert "ci_subcolumn" not in spec0["config"]  # baseline unchanged
+    g = generate_editable_draft(r, lib, tmp_path, kb=load_convention_kb(), enhanced=True)
+    doc = Document(tmp_path / g["file"])
+    assert "95% CI" in [c.text for c in doc.tables[0].rows[1].cells]

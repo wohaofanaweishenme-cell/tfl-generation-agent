@@ -114,3 +114,14 @@ def test_reviewer_cap_counts_this_run_only(tmp_path, monkeypatch):
     assert rv.new_attempts == 1  # five old attempts do not exhaust this run's cap
     out, rec = rv.call({"x": 2})
     assert rv.new_attempts == 1 and rec["status"] == "not_attempted"
+
+
+def test_parse_schedule_of_events_header():
+    from tfl_agent.agent.study_profile import parse_schedule
+    corpus = [{"chunk_id": "x", "pages": [1], "text": "no schedule here"},
+              {"chunk_id": "s", "pages": [12], "text": "Table 2: Schedule of Events\nVisit S1 1 2 3 4 5 6 (Exit) 7 Visit Day -45 to -16 0 1 7 14 168 336 Post Database\nLock Visit Week 0 1"}]
+    v = parse_schedule(corpus)
+    assert [x["label"] for x in v] == ["Visit 1 (Day 0)", "Visit 2 (Day 1)", "Visit 3 (Day 7)", "Visit 4 (Day 14)",
+                                       "Visit 5 (Day 168)", "Visit 6 (Exit, Day 336)"]
+    assert v[0]["quote"] in " ".join(corpus[1]["text"].split()) and v[0]["chunk_id"] == "s"
+    assert parse_schedule(corpus[:1]) == []
