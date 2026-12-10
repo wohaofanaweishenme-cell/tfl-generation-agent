@@ -30,7 +30,8 @@ def test_colab_notebooks_compile():
     from pathlib import Path
     import nbformat
     root = Path(__file__).resolve().parents[1] / "notebooks"
-    for name in ("33_Validation_v2_KB_Ablation_Colab.ipynb", "34_E2E_Full_Pipeline_Colab.ipynb"):
+    for name in ("33_Validation_v2_KB_Ablation_Colab.ipynb", "34_E2E_Full_Pipeline_Colab.ipynb",
+                 "35_Heldout_Test_Colab.ipynb"):
         nb = nbformat.read(root / name, 4)
         for cell in nb.cells:
             if cell.cell_type == "code":

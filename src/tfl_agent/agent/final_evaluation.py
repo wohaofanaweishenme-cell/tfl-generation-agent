@@ -290,7 +290,9 @@ def compare_spec(case,result,ref,judge,out):
     return metrics
 
 def reference_locations(case):
-    for s in STUDIES:
+    # Development cohort, then the held-out test study (evaluation only).
+    from tfl_agent.agent.heldout_dataset import HELDOUT_STUDIES
+    for s in STUDIES+HELDOUT_STUDIES:
         if s["study_id"]==case["study_id"]:
             for e,t,pages in s["targets"]:
                 if e==case["entry_id"] and t==case["target_title"]:return pages,s["targets"]
