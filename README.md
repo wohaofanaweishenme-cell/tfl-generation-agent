@@ -1,149 +1,164 @@
-# TFL Generation Agent (Midterm MVP)
+# TFL Shell Generation Agent
 
-[![Open Midterm Demo in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/wohaofanaweishenme-cell/tfl-generation-agent/blob/main/notebooks/02_Midterm_Demo_GitHub_Colab.ipynb)
+An agent that reads a clinical-trial **Statistical Analysis Plan (SAP)** and drafts an **editable Word table shell** for a requested TFL (Table, Figure, Listing), with every study-specific element traced to a verbatim SAP quote and every gap left as an open review question.
 
-A **Python package plus Jupyter/Colab notebooks** for a clinical-trial TFL (Tables, Figures, Listings) shell-generation research project. The current *midterm MVP* demonstrates the pipeline from a Statistical Analysis Plan (SAP) to **one editable Table shell**, with evidence references, template retrieval, and automated checks.
+> Research prototype. Shells are drafts for a statistician to review; nothing here is validated for clinical or regulatory use.
 
-> **Research prototype — not validated for clinical or regulatory use.** The included SAP, template library, and default LLM response are **synthetic fixtures**. A successful fixture run demonstrates software integration, **not** real-world model extraction accuracy or statistical correctness.
+## What it does
 
-## At a glance
+```
+SAP PDF + target table (number | title)
+  1. Parse & chunk the SAP body (PyMuPDF; you choose the body pages)
+  2. Retrieve evidence: BGE-small embeddings + BM25, fused with RRF
+  3. Match a template from the generic library (DeepSeek)
+  4. Extract a specification: population, columns, rows, statistics, footnotes, each with a SAP quote (DeepSeek)
+  5. Validate claims: literal quote check + one Gemini review per table
+  6. Study profile: treatment groups, visits, analysis sets from the SAP (one Gemini call per SAP)
+  7. Adapt the template with the clinical convention KB and render a native Word table (DOCX)
+```
 
-**Input:** SAP PDF + a target TFL ID/title + an indexed template library  
-**Pipeline:** Parse SAP → Extract evidence-backed specification → Retrieve template → Generate DOCX → Validate/export  
-**Outputs:** TFL specification JSON, retrieval and rationale records, editable `.docx` table shell, validation report.
+Outputs per table: `Generated_TFL_<id>.docx`, `Adapted_Shell_Spec.json`, `Adaptation_Audit.json` (where every cell came from), `Generation_Summary.json`, plus the retrieved evidence and validation reports.
 
-The package (`src/tfl_agent/`) contains the implementation; notebooks only configure and call it.
+Main code: `src/tfl_agent/agent/` (`unified_pipeline.py`, `extraction_v2.py`, `validation_v2.py`, `study_profile.py`, `convention_kb.py`, `draft_shell_generation.py`), the template library in `generic_template_library/`, the KB in `knowledge/clinical_convention_kb.yaml`, and the web interface in `interface/`.
 
-## Quick start: Google Colab (recommended for the presentation)
+## Requirements
 
-1. [Open the short Midterm Demo notebook](https://colab.research.google.com/github/wohaofanaweishenme-cell/tfl-generation-agent/blob/main/notebooks/02_Midterm_Demo_GitHub_Colab.ipynb).
-2. Choose **Runtime → Run all** or execute the cells one by one. The setup cell clones this repository and installs the Python package automatically.
-3. Keep `MODE = "fixture"` for a fully reproducible **synthetic integration demo**, no API key required.
-4. Inspect the extracted specification, template match, generated Table shell, and validation report. Download the DOCX from the final cell.
+- Python 3.11 or newer, Git. A GPU is optional (retrieval runs on CPU).
+- Python packages: listed in `pyproject.toml` (`PyMuPDF`, `python-docx`, `jsonschema`, `openai`, `PyYAML`; extras `retrieval` = `sentence-transformers`, `numpy`; `test` = `pytest`, `nbformat`, `nbclient`). The notebooks pin `transformers==4.57.6`, `sentence-transformers==5.7.0`, `PyMuPDF==1.28.2`; the interface also needs `gradio>=5`.
+- The embedding model `BAAI/bge-small-en-v1.5` (revision `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a`) is downloaded from Hugging Face on first use.
+- Internet access to ClinicalTrials.gov, to download the dev and test SAPs (see [Data](#data)).
 
-**No ZIP upload is required** when opening the notebook from GitHub. Fresh Colab runtimes still need to rerun the setup cell. The direct Colab link works after this repository is populated and its default branch is `main`. See [GitHub and Colab setup (中文)](GITHUB_COLAB_SETUP.md) for upload and troubleshooting details.
+### API access (only for live runs)
 
-For the optional **real LLM call**, change the notebook to `MODE = "api"` and provide an `OPENAI_API_KEY` through Colab Secrets. This does not automatically turn the included **synthetic SAP and Library** into clinical validation data; you must configure actual SAPs and an independently reviewed library and inspect the resulting evidence.
+| Service | Used for | Model | Key name |
+|---|---|---|---|
+| DeepSeek (`https://api.deepseek.com`, OpenAI-compatible) | template matching + specification extraction, 2 calls per table | `deepseek-flash` | `DEEPSEEK_API_KEY` |
+| Google Gemini (`generativelanguage.googleapis.com`) | claim review (1 per table), study profile (1 per SAP) | `gemini-3.6-flash` | `GEMINI_API_KEY` |
+| Google Gemini | evaluation judge only (notebooks 34 and 35) | `gemini-3.8-flash` | `GEMINI_API_KEY` |
 
-## Interactive interface (final agent)
+**No keys are in this repository and none are needed to replay cached runs.** For live runs, put keys in Colab Secrets (key icon in the Colab sidebar) or in environment variables. Never commit them. Every paid call is off by default (`AUTHORIZE_DEEPSEEK = False`, `AUTHORIZE_GEMINI = False`) and is capped per run.
 
-[Open notebook 36 in Colab](https://colab.research.google.com/github/wohaofanaweishenme-cell/tfl-generation-agent/blob/feature/convention-kb-mapping/notebooks/36_Interactive_Interface_Colab.ipynb) → run cell 1, then cell 2, and open the `*.gradio.live` link.
+## Quick start: Google Colab
 
-In the browser: pick the bundled example SAP (RP6530-2101) or upload a SAP PDF, set the body pages, choose or type target tables
-(`number | title`), choose **Replay** (no API calls, cached model responses) or **Live** (DeepSeek + Gemini), and press **Run**.
-For each table the app shows the generated shell, the specification claims with verbatim SAP quotes, the retrieved evidence
-chunks, the open review questions and the study profile, with the DOCX and a ZIP of all outputs to download.
+The final notebooks live in Google Drive under `Colab Notebooks/agent/ultra/` and are also in `notebooks/` here. Each one clones this repository (branch `feature/convention-kb-mapping`), installs it and runs the tests it depends on, so you only need to open it and run the cells in order. Outputs go to `ultra/` in your Drive.
 
-Code: `interface/pipeline.py` (wraps the frozen agent, same calls as notebooks 34/35) and `interface/app.py` (Gradio UI).
-Locally: `pip install -e ".[retrieval]" gradio`, then `python -m interface.app --out App_Outputs`.
-`demo_cache/` holds model responses for key-free replay (export them from the app).
+| Notebook | What it does | Paid calls |
+|---|---|---|
+| [`36_Interactive_Interface_Colab.ipynb`](https://colab.research.google.com/github/wohaofanaweishenme-cell/tfl-generation-agent/blob/feature/convention-kb-mapping/notebooks/36_Interactive_Interface_Colab.ipynb) | **Start here.** Launches the web interface: pick the bundled example SAP or upload one, choose tables, Run, and download the DOCX/ZIP | None in Replay mode |
+| [`35_Heldout_Test_Colab.ipynb`](https://colab.research.google.com/github/wohaofanaweishenme-cell/tfl-generation-agent/blob/feature/convention-kb-mapping/notebooks/35_Heldout_Test_Colab.ipynb) | Held-out test on 7 tables of RP6530-2101: leakage checks, baseline arm A vs full system arm E, Gemini judge with 2 repeats, report | ≈ 21 DeepSeek + ≈ 78 Gemini when switched on |
+| [`34_E2E_Full_Pipeline_Colab.ipynb`](https://colab.research.google.com/github/wohaofanaweishenme-cell/tfl-generation-agent/blob/feature/convention-kb-mapping/notebooks/34_E2E_Full_Pipeline_Colab.ipynb) | Full end-to-end run on the 9 dev tables with fresh retrieval and fresh model calls, judged | ≈ 18 DeepSeek + ≈ 48 Gemini when switched on |
 
-## Real-study + DeepSeek compatibility demo (new)
+### Run the interface (notebook 36)
 
-[Open Real-Study / DeepSeek Colab notebook](https://colab.research.google.com/github/wohaofanaweishenme-cell/tfl-generation-agent/blob/main/notebooks/03_Real_Study_DeepSeek_Colab.ipynb) · [Detailed steps](REAL_STUDY_DEEPSEEK_GUIDE.md)
+1. Open notebook 36 in Colab. Leave `USE_DRIVE = True` to keep outputs and reuse the held-out cache, or set it to `False` to run without Drive.
+2. Run cell 1 (setup, about 3 minutes), then cell 2. Open the `*.gradio.live` link it prints.
+3. In the app choose **Bundled example: RP6530-2101**, keep body pages **4–21**, keep the 7 preset tables, mode **Replay**, and press **Run**.
+4. For each table you get the shell preview, specification claims with SAP quotes, the retrieved evidence, open review questions and the study profile, plus the DOCX and a ZIP of all outputs.
 
-The source-only study library at `library/studies/P-VCNA-003/` is read-only.
-The loader supports its `Study_Metadata.json` + `TFL_Template_Library/` layout.
-This first **Stage-A** run makes real DeepSeek calls to extract target SAP requirements,
-then shows evidence, ranked templates, and adaptation feasibility.
-**Authentic bookmarked source DOCX files cannot yet be safely adapted by the old placeholder editor;
-these are flagged `needs_review`, not claimed as generated documents.**
-Revoke exposed API keys; store a new key only in Colab Secrets as `DEEPSEEK_API_KEY`.
+Replay serves model responses from `demo_cache/` (committed) and needs no key. A table whose inputs differ from the cached run (other body pages, other titles, a new SAP) shows `incomplete: cache miss`; switch to **Live** and enter keys for it. Live mode makes 2 DeepSeek + 1 Gemini calls per table plus 1 Gemini call per SAP.
 
-## Local development
-
-Requires **Python 3.11+** and Git. From the **repository root**:
+## Local install
 
 ```bash
-git clone https://github.com/wohaofanaweishenme-cell/tfl-generation-agent.git
+git clone --branch feature/convention-kb-mapping https://github.com/wohaofanaweishenme-cell/tfl-generation-agent.git
 cd tfl-generation-agent
-python -m pip install -e ".[notebook,test]"
-python -m pytest -q
-jupyter lab
+python -m venv .venv && source .venv/bin/activate          # Windows: .venv\Scripts\activate
+python -m pip install -e ".[retrieval,test]" gradio requests
 ```
 
-Open `notebooks/01_TFL_Generation_MVP.ipynb` for more detailed step-by-step debugging. For a concise presentation, use `notebooks/02_Midterm_Demo_GitHub_Colab.ipynb` instead. The first notebook's original Colab initialization may still offer ZIP upload; the second is tailored to GitHub cloning.
+Run the interface locally (replay works with no key):
 
-### Example package usage
+```bash
+python -m interface.app --out App_Outputs                   # add --share for a public link
+# live mode: export DEEPSEEK_API_KEY=... GEMINI_API_KEY=...  before starting
+```
+
+The example SAP is looked up as `SAP_001_00.pdf` in the folders given with `--example-dir` and otherwise downloaded from ClinicalTrials.gov.
+
+Use the agent from Python:
 
 ```python
-from tfl_agent import TFLSession
-from tfl_agent.tools.llm_client import FixtureJSONClient
+from interface.pipeline import Backend, find_example_pdf, example_study
 
-session = TFLSession(
-    sap_path="input/synthetic_sap.pdf",
-    library_path="library",
-    schema_path="schemas/TFL_Specification.schema.json",
-    prompts_dir="prompts",
-    output_dir="output/demo",
-    llm=FixtureJSONClient("examples/demo_llm_output.json"),
-    tfl_id="14.2.1",
-    title="Summary of Overall Survival",
-)
-
-session.step1_parse()
-session.step2_build_specification()
-session.step3_retrieve_templates()
-session.preview_modification_plan()
-session.step4_generate_shell()
-report = session.step5_validate_and_export()
-print(report)
+backend = Backend("App_Outputs", replay_dirs=["demo_cache"])          # keys: deepseek_key=..., gemini_key=...
+study = example_study()                                              # RP6530-2101, 7 targets, pages 4-21
+pdf = find_example_pdf(["."])                                        # looks for SAP_001_00.pdf here, else downloads it
+run = backend.run(pdf, study["targets"], body_pages=study["body_pages"], mode="replay", study_id=study["study_id"])
 ```
+
+## Test
+
+```bash
+# tests for the final agent (offline, about 10 s; the same set the notebooks run)
+python -m pytest -q tests/test_heldout.py tests/test_draft_shell_generation.py tests/test_convention_kb.py \
+  tests/test_validation_v2.py tests/test_study_profile.py tests/test_e2e.py tests/test_interface.py
+
+# check that no agent file changed since the test set was frozen
+python -c "from tfl_agent.agent.heldout_dataset import freeze_check; print(freeze_check())"
+```
+
+On 2026-12-10 the final-agent set gave 65 passed, 1 skipped (the skip needs `gradio`), and the freeze check gave `unchanged_since_freeze: True` (combined SHA-256 `f526ceda…`, 670 files). The full suite (`python -m pytest -q`, also run by GitHub Actions) gave 237 passed, 1 skipped. Nine midterm-MVP tests that depended on the old single-template fixture library were removed.
+
+## Reproduce the reported results
+
+### Held-out test (RP6530-2101, 7 tables)
+
+Reported in `Heldout_Summary.md` (run of 2026-12-10, 3 judgings per shell):
+
+| Subset | Arm | Shell strict (mean) | SD | Shell partial | Claim precision |
+|---|---|---|---|---|---|
+| All 7 cases | A baseline | 23.8% | 2.4% | 34.9% | 100.0% |
+| All 7 cases | E full system | 45.6% | 0.3% | 55.6% | 98.0% |
+| 5 never-targeted cases | A baseline | 25.3% | 0.6% | 33.3% | 100.0% |
+| 5 never-targeted cases | E full system | 45.7% | 1.1% | 54.8% | 98.2% |
+
+Scores are Gemini-judge estimates against the SAP's own mock shells, not expert gold. Two of the 7 cases (14.1.3.1, 14.3.1.6) had no shell score in that run, so the means cover the scored cases.
+
+**With no API cost:** run notebook 35 with both switches **off**. Every DeepSeek, Gemini-review, profile and judge call is read from the response cache (keyed by a hash of the exact request), so cells 2–7 rebuild the dataset, retrieval, shells and report and print the table above without new calls. The cache is looked up in `ultra/Heldout_Test/heldout_cache` in Drive; if `evaluation/heldout/cache/` exists in the repository it is copied in first. A request whose inputs changed (different code, pages or retrieval result) is a cache miss and is skipped, not paid for. Retrieval is deterministic for a fixed model revision, but CPU and GPU can differ in the last digits; if a case misses, rerun on the same device type as the original run (Colab GPU).
+
+**Live:** turn on `AUTHORIZE_DEEPSEEK` and `AUTHORIZE_GEMINI` with keys in Colab Secrets. Cached calls are reused; only missing ones are paid for, up to the caps in cell 1.
+
+### Dev set (9 tables)
+
+Notebook 34, same procedure; its cache is `ultra/E2E_Outputs/e2e_cache` (or `evaluation/dev/cache/` in the repository).
+
+## Data
+
+See **[evaluation/DATA_MANIFEST.md](evaluation/DATA_MANIFEST.md)** for every SAP with its ClinicalTrials.gov link, SHA-256, role and tables. In short:
+
+| Role | SAPs | Cases | Labels |
+|---|---|---|---|
+| Template library | 6 (P-VCNA-003, ARV-471-BC-201, CPX-POM-001, OMO-103-01, WTX-330x2101, SP11631) | 431 source shells → 16 templates / 66 presets | `library/`, `generic_template_library/` |
+| Dev | 3 (RV546, RESP30X-EBA, B3461058) | 9 tables | [`evaluation/dev/Dev_Set.json`](evaluation/dev/Dev_Set.json) |
+| Test (held-out) | 1 (RP6530-2101) | 7 tables | [`evaluation/heldout/RP6530-2101_Test_Set.json`](evaluation/heldout/RP6530-2101_Test_Set.json) |
+
+All splits as one list: [`evaluation/cases.csv`](evaluation/cases.csv). The dev cases were used during development; only the test set is held out, and it was frozen with SHA-256 hashes of every agent file before it was run.
 
 ## Repository layout
 
 ```text
-.
-├── src/tfl_agent/                      # Installable Python package
-│   ├── session.py                       # Five-step orchestration
-│   ├── agent/                           # Parser/spec/retriever/generator/validator
-│   └── tools/                           # PDF, search, LLM, DOCX, JSON helpers
-├── notebooks/
-│   ├── 01_TFL_Generation_MVP.ipynb       # Full developer notebook
-│   └── 02_Midterm_Demo_GitHub_Colab.ipynb # Short presentation notebook
-├── library/                             # Synthetic library and metadata
-├── input/synthetic_sap.pdf              # Synthetic demonstration SAP
-├── examples/                            # Synthetic LLM fixture and examples
-├── prompts/                             # Extraction prompts
-├── schemas/                             # Output specification schema
-├── tests/                               # Tests; run with pytest
-├── pyproject.toml                       # Installable package configuration
-├── requirements.txt
-└── GITHUB_COLAB_SETUP.md                # GitHub/Colab setup + demo checklist
+src/tfl_agent/              agent package (pipeline, extraction, validation, profile, KB, rendering, evaluation)
+interface/                  Gradio app (app.py) and pipeline wrapper (pipeline.py)
+generic_template_library/   approved generic template library v1.0.0 (read-only at run time)
+library/                    six-study source library: 431 shells + the source SAP PDFs
+knowledge/                  clinical convention KB (YAML)
+prompts/, schemas/          prompts and JSON schemas
+evaluation/                 data manifest, dev and test sets, freeze manifest
+demo_cache/                 cached model responses for key-free replay
+notebooks/                  Colab notebooks (34, 35, 36 are the final ones; 01–33 are earlier phases)
+tests/                      pytest suite
+docs/                       design notes (ABLATION_V2.md), checkpoints, the midterm README
 ```
 
-## Workflow and what the current MVP does
+## Limitations
 
-| Stage | Purpose | Current scope |
-| --- | --- | --- |
-| 1. Parse SAP | Read PDF blocks and identify target context | Text-selectable PDFs, one selected target |
-| 2. Build specification | Extract populations, endpoint, statistics and cited SAP snippets | Fixture response or API; evidence checks are limited |
-| 3. Retrieve template | Match specification to a metadata/keyword-indexed library | Simple ranking, synthetic example library |
-| 4. Generate shell | Safely fill supported placeholders in a DOCX template | One **Table**; figure/listing not implemented |
-| 5. Validate/export | Check schemas, source quotes, document structure and generate reports | Structural checks, **not** clinical correctness |
+- Tables only; figures and listings are not generated. Body page ranges are chosen by the user, not detected.
+- Comparison columns (hazard ratio, p-value, differences) are not mapped to their own columns yet.
+- The study profile can only recover what is in the SAP body text; arm names that appear only in shells stay unresolved.
+- The evaluation judge and the reviewer are both Gemini models; the test set is small (7 tables, one study) and was used in early retrieval demos.
 
-The optional Content List is **not required** for the current workflow. The current demonstration takes a single predefined target TFL rather than automatically generating all TFLs for an entire study. Source templates in `library/` are not modified.
+## Responsible use
 
-## Current limitations and planned work
+Do not commit API keys, `.env` files, proprietary SAPs or patient data. All SAPs used here are public ClinicalTrials.gov documents. Generated shells must be reviewed by a statistician.
 
-- **Fixture mode** uses a prewritten LLM output, so it is not evidence of model performance. API mode requires separate testing and evaluation.
-- Scanned PDFs without extractable text are not supported (no OCR); cross-section retrieval and inference may fail on longer SAPs.
-- Current generator handles **Table DOCX placeholders only**. Unsupported or mismatched templates are flagged for review rather than silently rewritten.
-- Footnotes are represented as ordinary document paragraphs, not Word's native footnote XML. Verify they match the source SAP.
-- Validation does not guarantee the correct population, statistical methods, denominator, censoring rules or medical interpretation.
-- Planned: real reviewed library, systematic success/failure evaluation, broader TFL coverage, retrieval improvements, polished outputs.
-
-## Testing and responsible data handling
-
-```bash
-python -m pip install -e ".[notebook,test]"
-python -m pytest -q
-```
-
-The repository includes tests for the package and notebook workflow. Local checks on the prepared midterm package passed **11 tests**; GitHub CI results (if configured) should be evaluated separately. Generated files belong in ignored `output/`.
-
-**Do not commit** API keys, tokens, `.env` files, proprietary SAPs, identifiable patient information or unreviewed private study data. Keep real inputs in a separately managed private location and configure paths at runtime. No code in this repository is intended to replace statistical review or regulatory validation.
-
-## Real Study DeepSeek Demo: targeted evidence repair and safe template selection
-
-Notebook: [03_Real_Study_DeepSeek_Colab.ipynb](notebooks/03_Real_Study_DeepSeek_Colab.ipynb). One extra DeepSeek call is attempted only when required Step 2 fields are missing. Step 3 reports best match separately from an automatically eligible template; mismatched populations and endpoints require manual adaptation review. See [REAL_STUDY_DEEPSEEK_GUIDE.md](REAL_STUDY_DEEPSEEK_GUIDE.md).
+The midterm MVP instructions (synthetic fixture demo, notebooks 01–03) are in [docs/MIDTERM_README.md](docs/MIDTERM_README.md).

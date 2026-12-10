@@ -1,0 +1,255 @@
+{
+  "split": "dev",
+  "description": "Development set: 9 tables from 3 public SAPs. Used during development (prompt contract, token-limit compatibility fixes, retrieval preparation, KB/validation/profile ablation and the end-to-end round). Results on these cases are development results, not an independent test.",
+  "source": "tfl_agent.agent.evaluation_dataset.STUDIES (same cases, pages and SHA-256)",
+  "library_overlap": "No study overlaps the six template-library studies (checked by evaluation_dataset.check_registry).",
+  "agent_input_rule": "Agent sees only body_pages. Reference pages start at or after boundary_page and never enter the agent.",
+  "case_id_note": "B3461058__15.1.2-FAS1-2 is an evaluation case ID (the shell covers FAS1 and FAS2); its printed table number must be checked against the shell page and is not used as a renderer table number.",
+  "cases": [
+    {
+      "case_id": "RV546__5",
+      "study_id": "RV546",
+      "nct": "NCT04658667",
+      "entry_id": "5",
+      "title": "Participant Disposition by Vaccination Group",
+      "sap_url": "https://cdn.clinicaltrials.gov/large-docs/67/NCT04658667/SAP_001.pdf",
+      "sap_sha256": "2212bc226a0ac72f8f37b82d8d870781e223582eb678916e844356f8f9f5192b",
+      "agent_input": {
+        "body_pages": [
+          8,
+          26
+        ],
+        "title": "Participant Disposition by Vaccination Group"
+      },
+      "reference_source": {
+        "kind": "SAP appendix table shell (official shell in the public SAP)",
+        "boundary_page": 28,
+        "boundary_marker": "APPENDIX 1. TABLE SHELLS",
+        "reference_pages": [
+          30
+        ]
+      },
+      "reference": null,
+      "reference_status": "elicited per run by the Gemini judge from the shell page images (Shell_Reference.json) and the full SAP body (Spec_Reference.json); not manually reviewed; not yet exported into this file",
+      "supporting_evidence": null
+    },
+    {
+      "case_id": "RV546__14",
+      "study_id": "RV546",
+      "nct": "NCT04658667",
+      "entry_id": "14",
+      "title": "Adverse Events Occurring in 5% of Participants in Any Vaccination Group by MedDRA System Organ Class and Preferred Term, and Vaccination Group",
+      "sap_url": "https://cdn.clinicaltrials.gov/large-docs/67/NCT04658667/SAP_001.pdf",
+      "sap_sha256": "2212bc226a0ac72f8f37b82d8d870781e223582eb678916e844356f8f9f5192b",
+      "agent_input": {
+        "body_pages": [
+          8,
+          26
+        ],
+        "title": "Adverse Events Occurring in 5% of Participants in Any Vaccination Group by MedDRA System Organ Class and Preferred Term, and Vaccination Group"
+      },
+      "reference_source": {
+        "kind": "SAP appendix table shell (official shell in the public SAP)",
+        "boundary_page": 28,
+        "boundary_marker": "APPENDIX 1. TABLE SHELLS",
+        "reference_pages": [
+          39
+        ]
+      },
+      "reference": null,
+      "reference_status": "elicited per run by the Gemini judge from the shell page images (Shell_Reference.json) and the full SAP body (Spec_Reference.json); not manually reviewed; not yet exported into this file",
+      "supporting_evidence": null
+    },
+    {
+      "case_id": "RV546__16",
+      "study_id": "RV546",
+      "nct": "NCT04658667",
+      "entry_id": "16",
+      "title": "Number and Percentage of Participants Experiencing Solicited Reactogenicity Events with 95% Confidence Intervals, by Event and Vaccination Group",
+      "sap_url": "https://cdn.clinicaltrials.gov/large-docs/67/NCT04658667/SAP_001.pdf",
+      "sap_sha256": "2212bc226a0ac72f8f37b82d8d870781e223582eb678916e844356f8f9f5192b",
+      "agent_input": {
+        "body_pages": [
+          8,
+          26
+        ],
+        "title": "Number and Percentage of Participants Experiencing Solicited Reactogenicity Events with 95% Confidence Intervals, by Event and Vaccination Group"
+      },
+      "reference_source": {
+        "kind": "SAP appendix table shell (official shell in the public SAP)",
+        "boundary_page": 28,
+        "boundary_marker": "APPENDIX 1. TABLE SHELLS",
+        "reference_pages": [
+          41
+        ]
+      },
+      "reference": null,
+      "reference_status": "elicited per run by the Gemini judge from the shell page images (Shell_Reference.json) and the full SAP body (Spec_Reference.json); not manually reviewed; not yet exported into this file",
+      "supporting_evidence": null
+    },
+    {
+      "case_id": "RESP30X-EBA__14.1.2",
+      "study_id": "RESP30X-EBA",
+      "nct": "NCT06041919",
+      "entry_id": "14.1.2",
+      "title": "Demographic Data",
+      "sap_url": "https://cdn.clinicaltrials.gov/large-docs/19/NCT06041919/SAP_001.pdf",
+      "sap_sha256": "a761ce97ee702acef9a457bb5b39c4d2a82eab5009885cec9f4f562a1887e93e",
+      "agent_input": {
+        "body_pages": [
+          1,
+          36
+        ],
+        "title": "Demographic Data"
+      },
+      "reference_source": {
+        "kind": "SAP appendix table shell (official shell in the public SAP)",
+        "boundary_page": 37,
+        "boundary_marker": "12.1 Table Shells",
+        "reference_pages": [
+          38,
+          39
+        ]
+      },
+      "reference": null,
+      "reference_status": "elicited per run by the Gemini judge from the shell page images (Shell_Reference.json) and the full SAP body (Spec_Reference.json); not manually reviewed; not yet exported into this file",
+      "supporting_evidence": null
+    },
+    {
+      "case_id": "RESP30X-EBA__14.1.3",
+      "study_id": "RESP30X-EBA",
+      "nct": "NCT06041919",
+      "entry_id": "14.1.3",
+      "title": "Medical History",
+      "sap_url": "https://cdn.clinicaltrials.gov/large-docs/19/NCT06041919/SAP_001.pdf",
+      "sap_sha256": "a761ce97ee702acef9a457bb5b39c4d2a82eab5009885cec9f4f562a1887e93e",
+      "agent_input": {
+        "body_pages": [
+          1,
+          36
+        ],
+        "title": "Medical History"
+      },
+      "reference_source": {
+        "kind": "SAP appendix table shell (official shell in the public SAP)",
+        "boundary_page": 37,
+        "boundary_marker": "12.1 Table Shells",
+        "reference_pages": [
+          40
+        ]
+      },
+      "reference": null,
+      "reference_status": "elicited per run by the Gemini judge from the shell page images (Shell_Reference.json) and the full SAP body (Spec_Reference.json); not manually reviewed; not yet exported into this file",
+      "supporting_evidence": null
+    },
+    {
+      "case_id": "RESP30X-EBA__14.3.2.1.2",
+      "study_id": "RESP30X-EBA",
+      "nct": "NCT06041919",
+      "entry_id": "14.3.2.1.2",
+      "title": "Clinical Safety Laboratory Tests – Haematology Change from Baseline over time",
+      "sap_url": "https://cdn.clinicaltrials.gov/large-docs/19/NCT06041919/SAP_001.pdf",
+      "sap_sha256": "a761ce97ee702acef9a457bb5b39c4d2a82eab5009885cec9f4f562a1887e93e",
+      "agent_input": {
+        "body_pages": [
+          1,
+          36
+        ],
+        "title": "Clinical Safety Laboratory Tests – Haematology Change from Baseline over time"
+      },
+      "reference_source": {
+        "kind": "SAP appendix table shell (official shell in the public SAP)",
+        "boundary_page": 37,
+        "boundary_marker": "12.1 Table Shells",
+        "reference_pages": [
+          51
+        ]
+      },
+      "reference": null,
+      "reference_status": "elicited per run by the Gemini judge from the shell page images (Shell_Reference.json) and the full SAP body (Spec_Reference.json); not manually reviewed; not yet exported into this file",
+      "supporting_evidence": null
+    },
+    {
+      "case_id": "B3461058__15.1.1",
+      "study_id": "B3461058",
+      "nct": "NCT03842163",
+      "entry_id": "15.1.1",
+      "title": "Number and Percentage of Patients in Each Analysis Set",
+      "sap_url": "https://cdn.clinicaltrials.gov/large-docs/63/NCT03842163/SAP_001.pdf",
+      "sap_sha256": "ea04be230aa6d79e40bbc2cef6a1048b7915ae8e9f5d3077cf8177959be11a6e",
+      "agent_input": {
+        "body_pages": [
+          1,
+          17
+        ],
+        "title": "Number and Percentage of Patients in Each Analysis Set"
+      },
+      "reference_source": {
+        "kind": "SAP appendix table shell (official shell in the public SAP)",
+        "boundary_page": 18,
+        "boundary_marker": "LIST OF TABLES AND TABLE SHELLS",
+        "reference_pages": [
+          18
+        ]
+      },
+      "reference": null,
+      "reference_status": "elicited per run by the Gemini judge from the shell page images (Shell_Reference.json) and the full SAP body (Spec_Reference.json); not manually reviewed; not yet exported into this file",
+      "supporting_evidence": null
+    },
+    {
+      "case_id": "B3461058__15.1.2-FAS1-2",
+      "study_id": "B3461058",
+      "nct": "NCT03842163",
+      "entry_id": "15.1.2-FAS1-2",
+      "title": "Demography and Baseline Characteristics – FAS1, 2",
+      "sap_url": "https://cdn.clinicaltrials.gov/large-docs/63/NCT03842163/SAP_001.pdf",
+      "sap_sha256": "ea04be230aa6d79e40bbc2cef6a1048b7915ae8e9f5d3077cf8177959be11a6e",
+      "agent_input": {
+        "body_pages": [
+          1,
+          17
+        ],
+        "title": "Demography and Baseline Characteristics – FAS1, 2"
+      },
+      "reference_source": {
+        "kind": "SAP appendix table shell (official shell in the public SAP)",
+        "boundary_page": 18,
+        "boundary_marker": "LIST OF TABLES AND TABLE SHELLS",
+        "reference_pages": [
+          18,
+          19
+        ]
+      },
+      "reference": null,
+      "reference_status": "elicited per run by the Gemini judge from the shell page images (Shell_Reference.json) and the full SAP body (Spec_Reference.json); not manually reviewed; not yet exported into this file",
+      "supporting_evidence": null
+    },
+    {
+      "case_id": "B3461058__15.2.1",
+      "study_id": "B3461058",
+      "nct": "NCT03842163",
+      "entry_id": "15.2.1",
+      "title": "Prevalence of Patients with Cardiac Fixation at the Radionuclide Bone Scintigraphy and / or SPECT Performed – FAS1",
+      "sap_url": "https://cdn.clinicaltrials.gov/large-docs/63/NCT03842163/SAP_001.pdf",
+      "sap_sha256": "ea04be230aa6d79e40bbc2cef6a1048b7915ae8e9f5d3077cf8177959be11a6e",
+      "agent_input": {
+        "body_pages": [
+          1,
+          17
+        ],
+        "title": "Prevalence of Patients with Cardiac Fixation at the Radionuclide Bone Scintigraphy and / or SPECT Performed – FAS1"
+      },
+      "reference_source": {
+        "kind": "SAP appendix table shell (official shell in the public SAP)",
+        "boundary_page": 18,
+        "boundary_marker": "LIST OF TABLES AND TABLE SHELLS",
+        "reference_pages": [
+          20
+        ]
+      },
+      "reference": null,
+      "reference_status": "elicited per run by the Gemini judge from the shell page images (Shell_Reference.json) and the full SAP body (Spec_Reference.json); not manually reviewed; not yet exported into this file",
+      "supporting_evidence": null
+    }
+  ]
+}
