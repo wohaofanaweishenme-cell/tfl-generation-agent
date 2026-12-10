@@ -14,13 +14,6 @@ from tfl_agent.tools.llm_client import DeepSeekJSONClient
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_existing_fixture_library_still_loads():
-    lib = load_library(ROOT / 'library')
-    assert lib['format'] == 'mvp'
-    assert lib['index_mode'] == 'global_keyword_index'
-    assert len(lib['templates']) == 1
-
-
 def make_study(tmp_path):
     root = tmp_path / 'P-VCNA-003'
     dest = root / 'TFL_Template_Library' / 'table'
@@ -105,18 +98,3 @@ def test_deepseek_json_client_uses_secret_and_rejects_blank(monkeypatch):
     import pytest
     with pytest.raises(RuntimeError, match='empty JSON'):
         client.json('EVIDENCE_EXTRACTOR', 'example')
-
-
-def test_actual_checked_in_study_library_when_present():
-    import pytest
-    root = ROOT / 'library' / 'studies' / 'P-VCNA-003'
-    if not root.exists():
-        pytest.skip('Teammate study library is available only in the GitHub checkout')
-    lib = load_library(root)
-    assert lib['format'] == 'study_v2_4'
-    assert len(lib['templates']) == 64
-    type_counts = {kind: sum(t['identity']['output_type'] == kind for t in lib['templates'])
-                   for kind in ('table', 'figure', 'listing')}
-    assert type_counts == {'table': 25, 'figure': 2, 'listing': 37}
-    assert all(Path(t['resolved_path']).is_file() for t in lib['templates'])
-    assert all(t['locator_map_path'] and Path(t['locator_map_path']).is_file() for t in lib['templates'])

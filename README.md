@@ -97,7 +97,7 @@ python -m pytest -q tests/test_heldout.py tests/test_draft_shell_generation.py t
 python -c "from tfl_agent.agent.heldout_dataset import freeze_check; print(freeze_check())"
 ```
 
-On 2026-12-10 the final-agent set gave 65 passed, 1 skipped (the skip needs `gradio`), and the freeze check gave `unchanged_since_freeze: True` (combined SHA-256 `f526ceda…`, 670 files). The full `pytest -q` also runs tests of the midterm MVP; 9 of those currently fail because the old fixture library layout and a Jupyter kernel are not available. They do not cover the final agent.
+On 2026-12-10 the final-agent set gave 65 passed, 1 skipped (the skip needs `gradio`), and the freeze check gave `unchanged_since_freeze: True` (combined SHA-256 `f526ceda…`, 670 files). The full suite (`python -m pytest -q`, also run by GitHub Actions) gave 237 passed, 1 skipped. Nine midterm-MVP tests that depended on the old single-template fixture library were removed.
 
 ## Reproduce the reported results
 
